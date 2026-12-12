@@ -56,7 +56,7 @@ textarea {
 @media (max-width: 480px) { .field { grid-template-columns: minmax(0, 1fr); } }
 .field label { font-weight: 500; font-size: 13px; color: var(--muted); }
 .field .row { display: flex; gap: 6px; min-width: 0; }
-input[type="text"], input[type="date"] {
+input[type="text"], input[type="date"], input[type="datetime-local"], select {
   flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--surface);
   border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px;
 }
@@ -75,6 +75,9 @@ button {
 button:hover { border-color: var(--accent); }
 button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 button.small { padding: 5px 10px; font-size: 12px; }
+.prototype-banner { margin-bottom: 16px; padding: 10px 14px; border-left: 4px solid #f47721; background: #fff7ed; color: var(--fg); border-radius: 6px; }
+.prototype-banner strong { color: #a34a00; }
+.prototype-banner p { margin: 2px 0 0; font-size: 13px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .status { font-size: 13px; color: var(--muted); min-height: 1.4em; }
 .status.ok { color: var(--ok); }
@@ -94,6 +97,17 @@ dl.facts dt { color: var(--muted); }
 dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; }
 .missing { font-family: var(--font-body); font-size: 12px; padding: 1px 6px; border-radius: 4px; background: var(--manual); border: 1px solid var(--manual-line); }
 #view-portability { display: block; }
+.credit-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+.credit-result { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 14px 16px; border-radius: 6px; }
+.credit-result.credit-result-no { border-left-color: #c0392b; background: #fff0ee; color: #7f241c; }
+.credit-result.credit-result-no .credit-output dt { color: #9b5149; }
+.credit-result h3 { margin: 0 0 10px; font-size: 14px; }
+.credit-output { margin: 0; display: grid; grid-template-columns: 135px minmax(0, 1fr); gap: 6px 12px; }
+.credit-output dt { color: var(--muted); }
+.credit-output dd { margin: 0; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.credit-output .credit-yes { color: var(--ok); font-weight: 600; }
+.credit-output .credit-no { color: #c0392b; font-weight: 600; }
+@media (max-width: 760px) { .credit-grid { grid-template-columns: minmax(0, 1fr); } }
 .portability-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 18px; align-items: start; }
 .portability-preview-column { display: flex; flex-direction: column; gap: 18px; }
 .portability-preview { position: sticky; top: 18px; }
@@ -160,11 +174,11 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     </ul>
   </nav>
 
-
   <div class="tabs" role="tablist" aria-label="Tools">
-    <button class="tab" id="tab-customer" role="tab" type="button" aria-selected="true" aria-controls="view-customer">Customer data</button>
-    <button class="tab" id="tab-notice" role="tab" type="button" aria-selected="false" aria-controls="view-notice" tabindex="-1">Copyright notice</button>
-    <button class="tab" id="tab-portability" role="tab" type="button" aria-selected="false" aria-controls="view-portability" tabindex="-1">Number portability (prototype only)</button>
+    <button class="tab" id="tab-customer" role="tab" type="button" aria-selected="true" aria-controls="view-customer">Customer Data</button>
+    <button class="tab" id="tab-notice" role="tab" type="button" aria-selected="false" aria-controls="view-notice" tabindex="-1">Copyright Notice</button>
+    <button class="tab" id="tab-credit" role="tab" type="button" aria-selected="false" aria-controls="view-credit" tabindex="-1">Credit Request</button>
+    <button class="tab" id="tab-portability" role="tab" type="button" aria-selected="false" aria-controls="view-portability" tabindex="-1">Number Portability</button>
   </div>
 
   <div class="grid" id="view-customer" role="tabpanel" aria-labelledby="tab-customer">
@@ -229,7 +243,48 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     </section>
   </div>
 
+  <div id="view-credit" role="tabpanel" aria-labelledby="tab-credit" hidden>
+    <div class="credit-grid">
+      <section class="panel" aria-labelledby="h-credit-input">
+        <h2 id="h-credit-input"><span>Credit request details</span></h2>
+        <p class="hint">Enter the outage details to calculate downtime and credit eligibility.</p>
+        <div class="field"><label for="c-ticket">Ticket</label><div class="row"><input type="text" id="c-ticket" class="mono" autocomplete="off" placeholder="214946"></div></div>
+        <div class="field"><label for="c-client">Client type</label><div class="row"><select id="c-client"><option value="RESIDENTIAL">Residential</option><option value="COMMERCIAL">Commercial</option></select></div></div>
+        <div class="field"><label for="c-start">Start time</label><div class="row"><input type="datetime-local" id="c-start"></div></div>
+        <div class="field"><label for="c-end">End time</label><div class="row"><input type="datetime-local" id="c-end"></div></div>
+        <div class="actions">
+          <button class="primary" id="c-calculate" type="button">Calculate</button>
+          <button id="c-clear" type="button">Clear</button>
+          <span class="status" id="c-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="hint">Commercial accounts qualify at 4 or more hours. Residential accounts qualify at 8 or more hours.</p>
+      </section>
+      <section class="panel" aria-labelledby="h-credit-result">
+        <h2 id="h-credit-result"><span>Result</span></h2>
+        <div class="credit-result" id="c-result" hidden>
+          <h3>Credit request summary</h3>
+          <dl class="credit-output">
+            <dt>Ticket</dt><dd id="c-out-ticket"></dd>
+            <dt>Start Time</dt><dd id="c-out-start"></dd>
+            <dt>End Time</dt><dd id="c-out-end"></dd>
+            <dt>Down Time</dt><dd id="c-out-down"></dd>
+            <dt>Eligible for Credit</dt><dd id="c-out-eligible"></dd>
+          </dl>
+          <div class="actions">
+            <button id="c-copy" type="button">Copy Result</button>
+            <span class="status" id="c-copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <p class="hint" id="c-empty">Enter the details and select Calculate to see the result.</p>
+      </section>
+    </div>
+  </div>
+
   <div id="view-portability" role="tabpanel" aria-labelledby="tab-portability" hidden>
+    <div class="prototype-banner" role="note">
+      <strong>Prototype</strong>
+      <p>This number portability workflow is for demonstration only and is not connected to production systems.</p>
+    </div>
     <div class="portability-grid">
       <div class="portability-preview-column">
         <section class="panel portability-preview" aria-labelledby="h-port-preview">
@@ -450,7 +505,8 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
   var tabs = [
     { btn: $('tab-customer'), view: $('view-customer') },
     { btn: $('tab-notice'), view: $('view-notice') },
-    { btn: $('tab-portability'), view: $('view-portability') }
+    { btn: $('tab-portability'), view: $('view-portability') },
+    { btn: $('tab-credit'), view: $('view-credit') }
   ];
   function showTab(i) {
     tabs.forEach(function (t, j) {
@@ -647,6 +703,75 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
   noticeEl.addEventListener('paste', function () { setTimeout(function () { if (noticeEl.value.trim()) generate(); }, 0); });
 })();
 </script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ticket = $('c-ticket'), client = $('c-client'), start = $('c-start'), end = $('c-end');
+  var result = $('c-result'), empty = $('c-empty'), status = $('c-status'), copyStatus = $('c-copy-status');
+  var output = { ticket: $('c-out-ticket'), start: $('c-out-start'), end: $('c-out-end'), down: $('c-out-down'), eligible: $('c-out-eligible') };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function formatDate(value) {
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '';
+    var hours = d.getHours(), suffix = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12 || 12;
+    return pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + String(d.getFullYear()).slice(-2) + ' ' + hours + ':' + pad(d.getMinutes()) + ' ' + suffix;
+  }
+  function setStatus(message, kind) {
+    status.textContent = message;
+    status.className = 'status' + (kind ? ' ' + kind : '');
+  }
+  function calculate() {
+    var s = new Date(start.value), e = new Date(end.value);
+    if (!start.value || !end.value || isNaN(s.getTime()) || isNaN(e.getTime())) {
+      setStatus('Enter both a start time and an end time.', 'err'); return;
+    }
+    var elapsedMs = e.getTime() - s.getTime();
+    if (elapsedMs < 0) { setStatus('End time must be after start time.', 'err'); return; }
+    var totalMinutes = Math.floor(elapsedMs / 60000);
+    var days = Math.floor(totalMinutes / 1440);
+    var hours = Math.floor((totalMinutes % 1440) / 60);
+    var minutes = totalMinutes % 60;
+    var threshold = client.value === 'COMMERCIAL' ? 4 : 8;
+    var eligible = elapsedMs / 3600000 >= threshold;
+    output.ticket.textContent = ticket.value.trim() || '—';
+    output.start.textContent = formatDate(start.value);
+    output.end.textContent = formatDate(end.value);
+    output.down.textContent = days + ' days, ' + hours + ' hours, ' + minutes + ' minutes';
+    output.eligible.textContent = eligible ? 'Yes' : 'No';
+    output.eligible.className = eligible ? 'credit-yes' : 'credit-no';
+    result.classList.toggle('credit-result-no', !eligible);
+    result.hidden = false;
+    empty.hidden = true;
+    setStatus('Credit eligibility calculated.', 'ok');
+  }
+  function copyResult() {
+    if (result.hidden) { copyStatus.textContent = 'Calculate a result first.'; copyStatus.className = 'status err'; return; }
+    var text = 'Ticket: ' + output.ticket.textContent + '\n' +
+      'Start Time: ' + output.start.textContent + '\n' +
+      'End Time: ' + output.end.textContent + '\n' +
+      'Down Time: ' + output.down.textContent;
+    function copied() { copyStatus.textContent = 'Result copied.'; copyStatus.className = 'status ok'; }
+    function fallback() {
+      var area = document.createElement('textarea');
+      area.value = text; area.style.position = 'fixed'; area.style.opacity = '0';
+      document.body.appendChild(area); area.focus(); area.select();
+      var done = false; try { done = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(area);
+      if (done) copied(); else { copyStatus.textContent = 'Copy was blocked. Select the result manually.'; copyStatus.className = 'status err'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(copied, fallback); else fallback();
+  }
+  function clearAll() {
+    ticket.value = ''; start.value = ''; end.value = '';
+    client.value = 'RESIDENTIAL'; result.hidden = true; empty.hidden = false; setStatus(''); copyStatus.textContent = ''; copyStatus.className = 'status'; ticket.focus();
+  }
+  $('c-calculate').addEventListener('click', calculate);
+  $('c-copy').addEventListener('click', copyResult);
+  $('c-clear').addEventListener('click', clearAll);
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
 (function () {
@@ -719,7 +844,7 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
 
   // --- PDF ---
   function safe(t) {
-    return String(t).replace(/ /g, ' ').replace(/\s+/g, ' ').trim().replace(/[^\x20-\x7E\xA1-\xFF]/g, '?');
+    return String(t).replace(/ /g, ' ').replace(/\s+/g, ' ').trim().replace(/[^\x20-\x7E\xA1-\xFF]/g, '?');
   }
   function wrap(font, text, size, maxW) {
     var words = text.split(' '), lines = [], cur = '';
