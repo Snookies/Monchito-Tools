@@ -2,18 +2,18 @@
 // Fields for plans: n = name, mrc = monthly price, on = enabled (true/false), d = download Mbps, u = upload Mbps
 
 const ZHONES = [
-  { model: "2402",   ports: "2x 1G",          bw: 1,   wifi: "No",                 phone: false },
-  { model: "2424",   ports: "4x 1G",          bw: 1,   wifi: "No",                 phone: true  },
-  { model: "2428",   ports: "4x 1G",          bw: 1,   wifi: "Yes (WiFi 5)",       phone: true  },
-  { model: "2426A1", ports: "4x 1G",          bw: 1,   wifi: "Yes (WiFi 5, 2.4 GHz only)", phone: true },
-  { model: "2466GN", ports: "4x 1G",          bw: 1,   wifi: "Yes (WiFi 6)",       phone: true  },
-  { model: "2624A",  ports: "4x 1G",          bw: 1,   wifi: "No",                 phone: true  },
-  { model: "2644A",  ports: "4x 1G",          bw: 1,   wifi: "No",                 phone: true  },
-  { model: "5211",   ports: "1x 2.5G",        bw: 2.5, wifi: "No",                 phone: true  },
-  { model: "5222",   ports: "1x 10G, 2x 1G",  bw: 10,  wifi: "No",                 phone: true  },
-  { model: "5225A",  ports: "1x 10G, 4x 1G",  bw: 10,  wifi: "No",                 phone: true  },
-  { model: "5228",   ports: "1x 2.5G, 4x 1G", bw: 2.5, wifi: "Yes (WiFi 6)",       phone: true  },
-  { model: "5302",   ports: "1x 10G, 1x 2.5G",bw: 10,  wifi: "No",                 phone: false }
+  { model: "2402",   ports: "2x 1G",          bw: 1,   wifi: "No",                 phone: false, tech: "GPON" },
+  { model: "2424",   ports: "4x 1G",          bw: 1,   wifi: "No",                 phone: true,  tech: "GPON" },
+  { model: "2428",   ports: "4x 1G",          bw: 1,   wifi: "Yes (WiFi 5)",       phone: true,  tech: "GPON" },
+  { model: "2426A1", ports: "4x 1G",          bw: 1,   wifi: "Yes (WiFi 5, 2.4 GHz only)", phone: true, tech: "GPON" },
+  { model: "2466GN", ports: "4x 1G",          bw: 1,   wifi: "Yes (WiFi 6)",       phone: true,  tech: "GPON" },
+  { model: "2624A",  ports: "4x 1G",          bw: 1,   wifi: "No",                 phone: true,  tech: "GPON" },
+  { model: "2644A",  ports: "4x 1G",          bw: 1,   wifi: "No",                 phone: true,  tech: "GPON" },
+  { model: "5211",   ports: "1x 2.5G",        bw: 2.5, wifi: "No",                 phone: true,  tech: "XGS-PON" },
+  { model: "5222",   ports: "1x 10G, 2x 1G",  bw: 10,  wifi: "No",                 phone: true,  tech: "XGS-PON" },
+  { model: "5225A",  ports: "1x 10G, 4x 1G",  bw: 10,  wifi: "No",                 phone: true,  tech: "XGS-PON" },
+  { model: "5228",   ports: "1x 2.5G, 4x 1G", bw: 2.5, wifi: "Yes (WiFi 6)",       phone: true,  tech: "XGS-PON" },
+  { model: "5302",   ports: "1x 10G, 1x 2.5G",bw: 10,  wifi: "No",                 phone: false, tech: "XGS-PON" }
 ];
 
 // Order in which compatible Zhones are suggested (first match wins), per plan family.
@@ -29,11 +29,11 @@ const PLANS = [
   { n: "Gigabit-24m", mrc: 70, on: false, d: 1000, u: 1000 },
   { n: "Gigabit-NC", mrc: 70, on: false, d: 1000, u: 1000 },
   { n: "LifeLine-24m", mrc: 50, on: true, d: 1000, u: 1000 },
-  { n: "Optico Connext 200Mbps (v7)", mrc: 40, on: true, d: 200, u: 200 },
-  { n: "Optico Connext 700Mbps (v7)", mrc: 55, on: true, d: 700, u: 700 },
-  { n: "Optico Connext 2Gbps (v7)", mrc: 75, on: true, d: 2000, u: 2000 },
-  { n: "Optico Connext 3Gbps (v7)", mrc: 120, on: true, d: 3000, u: 3000 },
-  { n: "Optico Connext 4Gbps (v7)", mrc: 150, on: true, d: 4000, u: 4000 },
+  { n: "Optico Connext 200Mbps (v7)", mrc: 40, on: true, d: 200, u: 200, eero: "eero 7" },
+  { n: "Optico Connext 700Mbps (v7)", mrc: 55, on: true, d: 700, u: 700, eero: "eero 7" },
+  { n: "Optico Connext 2Gbps (v7)", mrc: 75, on: true, d: 2000, u: 2000, eero: "eero 7" },
+  { n: "Optico Connext 3Gbps (v7)", mrc: 120, on: true, d: 3000, u: 3000, eero: "eero Pro 7" },
+  { n: "Optico Connext 4Gbps (v7)", mrc: 150, on: true, d: 4000, u: 4000, eero: "eero Pro 7" },
   { n: "Optico Ethernet 200Mbps (v7)", mrc: 39, on: true, d: 200, u: 200 },
   { n: "Optico Ethernet 700Mbps (v7)", mrc: 54, on: true, d: 700, u: 700 },
   { n: "Optico Ethernet 2Gbps (v7)", mrc: 74, on: true, d: 2000, u: 2000 },
