@@ -844,7 +844,7 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
 
   // --- PDF ---
   function safe(t) {
-    return String(t).replace(/ /g, ' ').replace(/\s+/g, ' ').trim().replace(/[^\x20-\x7E\xA1-\xFF]/g, '?');
+    return String(t).replace(/ /g, ' ').replace(/\s+/g, ' ').trim().replace(/[^\x20-\x7E\xA1-\xFF]/g, '?');
   }
   function wrap(font, text, size, maxW) {
     var words = text.split(' '), lines = [], cur = '';
