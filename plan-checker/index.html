@@ -126,9 +126,28 @@ function fillZ() {
 }
 function fillPlans() {
   const keepC = $("#curP").value, keepN = $("#newP").value;
-  $("#curP").innerHTML = planOptions(PLANS);
+
+  // Filter current plans by selected Zhone's bandwidth
+  const zmName = $("#curZ").value;
+  let curPlans = PLANS;
+  if (zmName) {
+    const zm = ZHONES.find(x => x.model === zmName);
+    if (zm) {
+      const maxMbps = zm.bw * 1000;
+      curPlans = PLANS.filter(p => Math.max(p.d, p.u) <= maxMbps);
+    }
+  }
+
+  $("#curP").innerHTML = planOptions(curPlans);
   $("#newP").innerHTML = planOptions(PLANS.filter(p => p.on || $("#showOff").checked));
-  $("#curP").value = keepC; $("#newP").value = keepN;
+
+  // Reset current plan if it's no longer in the filtered list
+  if (keepC && !curPlans.some((p, i) => PLANS.indexOf(p) == keepC)) {
+    $("#curP").value = "";
+  } else {
+    $("#curP").value = keepC;
+  }
+  $("#newP").value = keepN;
 }
 
 /* ---------- the rules ---------- */
@@ -137,19 +156,39 @@ function evaluate(zm, cur, nw, wantsPhone) {
   const needSpeed = needGig(nw);
   const speedOk = zm.bw >= needSpeed;
   const phoneOk = !wantsPhone || zm.phone;
-  const zhoneChange = !(speedOk && phoneOk);
-  if (!speedOk) reasons.push(`Zhone ${zm.model} tops out at ${zm.bw}G, but the desired plan (${spd(peak(nw))}) needs a ${needSpeed}G port or better.`);
-  if (!phoneOk) reasons.push(`Customer wants a phone line, but Zhone ${zm.model} has no telephony.`);
 
   const fc = family(cur), fn = family(nw);
   let eero = "none";
   if (fc === "ethernet" && fn === "connext") { eero = "add"; reasons.push("Moving from an Ethernet plan to a Connext plan: an eero must be added."); }
   if (fc === "connext" && fn === "ethernet") { eero = "remove"; reasons.push("Moving from a Connext plan to an Ethernet plan: the eero is no longer included and must be removed."); }
 
-  // Zhone suggestions
-  const ok = ZHONES.filter(x => x.bw >= needSpeed && (!wantsPhone || x.phone));
+  // Connext plans require XGS-PON (tech field), not GPON
+  const zhoneTechOk = !(fn === "connext" && zm.tech === "GPON");
+  if (!zhoneTechOk) reasons.push(`Connext plans require XGS-PON Zhones. Current Zhone ${zm.model} is ${zm.tech} and must be replaced.`);
+
+  // When moving Ethernet -> Connext, Zhone must NOT have WiFi (eero provides WiFi)
+  const wifiOk = !(fc === "ethernet" && fn === "connext" && zm.wifi !== "No");
+  if (!wifiOk) reasons.push(`Moving to a Connext plan: Zhone ${zm.model} has WiFi (${zm.wifi}), but the included eero will provide WiFi. Select a Zhone without WiFi.`);
+
+  const zhoneChange = !(speedOk && phoneOk && wifiOk && zhoneTechOk);
+  if (!speedOk) reasons.push(`Zhone ${zm.model} tops out at ${zm.bw}G, but the desired plan (${spd(peak(nw))}) needs a ${needSpeed}G port or better.`);
+  if (!phoneOk) reasons.push(`Customer wants a phone line, but Zhone ${zm.model} has no telephony.`);
+
+  // Zhone suggestions: Connext plans require XGS-PON (tech field), no WiFi (eero provides it)
+  const isConnext = fn === "connext";
+  const ok = ZHONES.filter(x => x.bw >= needSpeed
+    && (!wantsPhone || x.phone)
+    && (!isConnext || x.tech === "XGS-PON")              // No GPON for Connext
+    && (!isConnext || x.wifi === "No"));                 // No WiFi for Connext (eero provides it)
   const order = PREFERRED[fn];
-  ok.sort((a, b) => order.indexOf(a.model) - order.indexOf(b.model));
+  // Sort by: 1) closest bandwidth to needSpeed (avoid over-provisioning), 2) phone preference, 3) PREFERRED order
+  ok.sort((a, b) => {
+    const diffA = Math.abs(a.bw - needSpeed);
+    const diffB = Math.abs(b.bw - needSpeed);
+    if (diffA !== diffB) return diffA - diffB;
+    if (!wantsPhone && a.phone !== b.phone) return a.phone ? 1 : -1;
+    return order.indexOf(a.model) - order.indexOf(b.model);
+  });
 
   return { change: zhoneChange || eero !== "none", zhoneChange, eero, reasons, ok, needSpeed, fn };
 }
@@ -199,7 +238,8 @@ function render() {
   out.innerHTML = html;
 }
 
-["curZ", "curP", "newP"].forEach(id => $("#" + id).onchange = render);
+$("#curZ").onchange = () => { fillPlans(); render(); };
+["curP", "newP"].forEach(id => $("#" + id).onchange = render);
 $("#showOff").onchange = () => { fillPlans(); render(); };
 $("#phoneT").querySelectorAll("button").forEach(b => b.onclick = () => {
   phone = b.dataset.v === "1";
@@ -208,8 +248,18 @@ $("#phoneT").querySelectorAll("button").forEach(b => b.onclick = () => {
 });
 
 /* ---------- reference tables ---------- */
-$("#zhTable").innerHTML = "<tr><th>Zhone</th><th>Ethernet ports</th><th>Max bandwidth</th><th>WiFi</th><th>Phone</th></tr>" +
-  ZHONES.map(x => `<tr><td><strong>${x.model}</strong></td><td>${x.ports}</td><td>${x.bw}G</td><td>${x.wifi}</td><td>${x.phone ? "Yes" : "No"}</td></tr>`).join("");
+$("#zhTable").innerHTML = "<tr><th>Zhone</th><th>Technology</th><th>Ethernet ports</th><th>Max bandwidth</th><th>WiFi</th><th>Phone</th></tr>" +
+  ZHONES.map(x => `<tr><td><strong>${x.model}</strong></td><td>${x.tech}</td><td>${x.ports}</td><td>${x.bw}G</td><td>${x.wifi}</td><td>${x.phone ? "Yes" : "No"}</td></tr>`).join("");
+
+// Connext plans with included eero
+const connextPlans = PLANS.filter(p => family(p) === "connext" && p.eero);
+if (connextPlans.length) {
+  const eeroTable = `<div class="card tablewrap" style="margin-top:16px"><label style="margin-bottom:8px">Connext Plans — Included eero</label>
+    <table><tr><th>Plan</th><th>Down / Up</th><th>MRC</th><th>Included eero</th></tr>` +
+    connextPlans.map(p => `<tr><td>${p.n}</td><td>${spd(p.d)} / ${spd(p.u)}</td><td>${usd(p.mrc)}</td><td><strong>${p.eero}</strong></td></tr>`).join("") +
+    `</table></div>`;
+  $("#zh").insertAdjacentHTML("beforeend", eeroTable);
+}
 
 function renderPlans() {
   const q = $("#q").value.toLowerCase(), f = $("#fam").value, e = $("#en").value;
