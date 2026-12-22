@@ -3,79 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plan Change Checker</title>
+<title>Plan Change Checker · Monchito Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-  :root { --bg:#f5f6f8; --card:#fff; --ink:#1c2430; --mute:#6b7685; --line:#dde1e7;
-          --yes:#c0392b; --yesbg:#fdecea; --no:#1e8449; --nobg:#e8f6ee; --accent:#2557d6; }
+  /* Same colors and type as the main Monchito Tools page, including dark mode. */
+  :root {
+    --bg:#f3f5f6; --card:#fff; --ink:#172023; --mute:#5c6a6e; --line:#d5dcde; --head:#f7f9f9;
+    --accent:#0b6e7a; --accent-fg:#fff; --accent-soft:#dff0f2;
+    --yes:#b4281d; --yesbg:#fff0ee; --yesline:#f1b9b2;
+    --no:#1d7a3e; --nobg:#eef8f1; --noline:#a9dfbf;
+    --eth:#6b3fb0; --ethbg:#efeaf8;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#101719; --card:#182124; --ink:#e5ecee; --mute:#9bacb0; --line:#2c393d; --head:#1d282b;
+      --accent:#4fc3d1; --accent-fg:#06262b; --accent-soft:#17383d;
+      --yes:#ff8a7d; --yesbg:#3a1d1a; --yesline:#6b2f29;
+      --no:#5cc785; --nobg:#15291d; --noline:#2b5a3b;
+      --eth:#c3a6f0; --ethbg:#2a2238;
+      color-scheme: dark;
+    }
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:18px 20px 0; max-width:980px; margin:0 auto; }
-  h1 { font-size:22px; margin:0 0 4px; }
-  .sub { color:var(--mute); margin:0 0 14px; }
-  nav { display:flex; gap:4px; max-width:980px; margin:0 auto; padding:0 20px; border-bottom:1px solid var(--line); }
-  nav button { background:none; border:0; padding:10px 14px; font:inherit; color:var(--mute); cursor:pointer; border-bottom:3px solid transparent; }
-  nav button.on { color:var(--accent); border-color:var(--accent); font-weight:600; }
-  main { max-width:980px; margin:0 auto; padding:18px 20px 40px; }
-  .tab { display:none; } .tab.on { display:block; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
-  label { display:block; font-weight:600; font-size:13px; margin-bottom:4px; }
-  select, input[type=search] { width:100%; padding:9px; font:inherit; border:1px solid var(--line); border-radius:6px; background:#fff; }
-  .toggle { display:flex; gap:0; } .toggle button { flex:1; padding:9px; font:inherit; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  body { margin:0; font:14px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:1040px; margin:0 auto; padding:24px 16px 48px; }
+  header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:12px; }
+  h1 { font-size:20px; font-weight:600; margin:0; letter-spacing:-0.01em; }
+  .sub { color:var(--mute); margin:2px 0 0; font-size:13px; }
+  .back { color:var(--accent); font-weight:500; font-size:13px; text-decoration:none; }
+  .back:hover { text-decoration:underline; }
+  [role=tablist] { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:16px; overflow-x:auto; }
+  [role=tab] { background:none; border:0; padding:9px 12px; font:inherit; font-weight:500; color:var(--mute); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+  [role=tab][aria-selected=true] { color:var(--ink); border-color:var(--accent); }
+  [role=tab]:hover { color:var(--ink); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+  label, .label { display:block; font-weight:500; font-size:13px; color:var(--mute); margin-bottom:4px; }
+  select, input[type=search] { width:100%; padding:8px 9px; font:inherit; color:var(--ink); border:1px solid var(--line); border-radius:6px; background:var(--card); }
+  .toggle { display:flex; } .toggle button { flex:1; padding:8px; font:inherit; font-weight:500; color:var(--ink); border:1px solid var(--line); background:var(--card); cursor:pointer; }
   .toggle button:first-child { border-radius:6px 0 0 6px; } .toggle button:last-child { border-radius:0 6px 6px 0; border-left:0; }
-  .toggle button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .toggle button[aria-pressed=true] { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
   .small { font-size:12.5px; color:var(--mute); margin-top:5px; }
-  .banner { border-radius:10px; padding:16px 18px; font-size:20px; font-weight:700; margin-bottom:14px; }
-  .banner.yes { background:var(--yesbg); color:var(--yes); border:1px solid #f1b9b2; }
-  .banner.no  { background:var(--nobg);  color:var(--no);  border:1px solid #a9dfbf; }
-  .banner.idle{ background:#eef0f4; color:var(--mute); font-weight:500; font-size:15px; }
-  ul.reasons { margin:8px 0 0; padding-left:20px; font-weight:400; font-size:15px; color:var(--ink); }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
+  .chk { display:flex; align-items:center; gap:6px; font-weight:400; color:var(--ink); margin:6px 0 0; }
+  .chk input { accent-color:var(--accent); margin:0; }
+  .actions { margin-top:12px; display:flex; justify-content:flex-end; }
+  .link-btn { background:none; border:0; padding:0; font:inherit; font-size:13px; color:var(--accent); cursor:pointer; }
+  .banner { border-radius:8px; padding:14px 16px; font-size:18px; font-weight:700; margin-bottom:16px; }
+  .banner.yes { background:var(--yesbg); color:var(--yes); border:1px solid var(--yesline); }
+  .banner.no  { background:var(--nobg);  color:var(--no);  border:1px solid var(--noline); }
+  .banner.idle{ background:var(--card); border:1px dashed var(--line); color:var(--mute); font-weight:500; font-size:14px; }
+  .banner .detail { font-size:14px; font-weight:400; margin-top:4px; color:var(--ink); }
+  ul.reasons { margin:8px 0 0; padding-left:20px; font-weight:400; font-size:14px; color:var(--ink); }
+  ul.reasons li + li { margin-top:3px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
   th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--mute); background:#fafbfc; position:sticky; top:0; }
-  .tablewrap { overflow-x:auto; }
-  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600; }
+  th { font-size:12px; font-weight:600; color:var(--mute); background:var(--head); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .tablewrap { overflow-x:auto; padding:0; }
+  .tablewrap h2 { font-size:13px; font-weight:600; margin:0; padding:12px 12px 8px; }
+  .count { font-size:12.5px; color:var(--mute); padding:8px 12px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600; white-space:nowrap; }
   .pill.t { background:var(--nobg); color:var(--no); } .pill.f { background:var(--yesbg); color:var(--yes); }
-  .pill.c { background:#e6edfb; color:var(--accent); } .pill.e { background:#efeaf8; color:#6b3fb0; }
-  .sug { font-size:18px; font-weight:700; }
-  .compare { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .pill.c { background:var(--accent-soft); color:var(--accent); } .pill.e { background:var(--ethbg); color:var(--eth); }
+  .sug { font-size:17px; font-weight:700; }
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   @media (max-width:620px){ .compare{grid-template-columns:1fr;} }
-  .rowline { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px dashed var(--line); } .rowline:last-child{border:0;}
+  .compare .card { margin:0; }
+  .rowline { display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed var(--line); } .rowline:last-child{border:0;}
+  .rowline strong { text-align:right; }
   .up { color:var(--yes); } .down { color:var(--no); }
-  .chk { display:flex; align-items:center; gap:6px; font-weight:400; margin-top:6px; }
+  .tab[hidden] { display:none; }
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-  <h1>Plan Change Checker</h1>
-  <p class="sub">Does this plan change need an equipment change? Prototype.</p>
+  <div>
+    <h1>Plan Change Checker</h1>
+    <p class="sub">Check whether a plan change needs a different Zhone or eero. Prototype.</p>
+  </div>
+  <a class="back" href="../">Back to Monchito Tools</a>
 </header>
-<nav>
-  <button class="on" data-tab="calc">Checker</button>
-  <button data-tab="zh">Zhone models</button>
-  <button data-tab="pl">Plans</button>
-</nav>
-<main>
 
-<section id="calc" class="tab on">
+<div role="tablist" aria-label="Plan checker sections">
+  <button role="tab" id="t-calc" aria-controls="calc" aria-selected="true">Checker</button>
+  <button role="tab" id="t-zh" data-hash="zhones" aria-controls="zh" aria-selected="false" tabindex="-1">Zhone models</button>
+  <button role="tab" id="t-pl" data-hash="plans" aria-controls="pl" aria-selected="false" tabindex="-1">Plans</button>
+</div>
+
+<section id="calc" class="tab" role="tabpanel" aria-labelledby="t-calc">
   <div class="card">
     <div class="grid">
       <div><label for="curZ">Current Zhone</label><select id="curZ"></select></div>
       <div><label for="curP">Current plan</label><select id="curP"></select><div class="small">Includes disabled plans (legacy customers).</div></div>
       <div><label for="newP">Desired plan</label><select id="newP"></select>
         <label class="chk"><input type="checkbox" id="showOff"> Show disabled plans</label></div>
-      <div><label>Wants a phone line?</label>
-        <div class="toggle" id="phoneT"><button data-v="0" class="on">No</button><button data-v="1">Yes</button></div></div>
+      <div><span class="label" id="phoneL">Wants a phone line?</span>
+        <div class="toggle" id="phoneT" role="group" aria-labelledby="phoneL"><button type="button" data-v="0" aria-pressed="true">No</button><button type="button" data-v="1" aria-pressed="false">Yes</button></div></div>
     </div>
+    <div class="actions"><button type="button" class="link-btn" id="reset">Start over</button></div>
   </div>
-  <div id="result"></div>
+  <div id="result" aria-live="polite"></div>
 </section>
 
-<section id="zh" class="tab">
+<section id="zh" class="tab" role="tabpanel" aria-labelledby="t-zh" hidden>
   <div class="card tablewrap"><table id="zhTable"></table></div>
 </section>
 
-<section id="pl" class="tab">
+<section id="pl" class="tab" role="tabpanel" aria-labelledby="t-pl" hidden>
   <div class="card">
     <div class="grid">
       <div><label for="q">Search</label><input type="search" id="q" placeholder="e.g. 2500, Ethernet, v7"></div>
@@ -83,10 +122,10 @@
       <div><label for="en">Status</label><select id="en"><option value="">All</option><option value="1">Enabled</option><option value="0">Disabled</option></select></div>
     </div>
   </div>
-  <div class="card tablewrap"><table id="plTable"></table></div>
+  <div class="card tablewrap"><table id="plTable"></table><div class="count" id="plCount" aria-live="polite"></div></div>
 </section>
+</div>
 
-</main>
 <script src="data.js"></script>
 <script>
 /* ---------- helpers ---------- */
@@ -100,21 +139,43 @@ const famLabel = f => f === "connext" ? "Connext (eero included)" : "Ethernet / 
 const z = model => ZHONES.find(x => x.model === model);
 let phone = false;
 
-/* ---------- tabs ---------- */
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === b.dataset.tab));
+/* ---------- tabs (arrow keys move between them; the open tab is kept in the address) ---------- */
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function showTab(btn, focus, fromHash) {
+  tabs.forEach(t => {
+    const on = t === btn;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) btn.focus();
+  if (!fromHash) history.replaceState(null, "", btn.id === "t-calc" ? location.pathname : "#" + btn.dataset.hash);
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => showTab(t);
+  t.onkeydown = e => {
+    const n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+    if (n === null) return;
+    e.preventDefault();
+    showTab(tabs[(n + tabs.length) % tabs.length], true);
+  };
 });
+function tabFromHash() {
+  const t = tabs.find(x => x.dataset.hash && "#" + x.dataset.hash === location.hash);
+  showTab(t || tabs[0], false, true);
+}
+addEventListener("hashchange", tabFromHash);
 
 /* ---------- dropdowns ---------- */
 function planOptions(list) {
   const groups = { connext: [], ethernet: [] };
-  list.forEach((p, i) => groups[family(p)].push(p));
+  list.forEach(p => groups[family(p)].push(p));
   let html = '<option value="">Select a plan…</option>';
   for (const f of ["connext", "ethernet"]) {
+    if (!groups[f].length) continue;
     html += `<optgroup label="${famLabel(f)}">`;
     groups[f].sort((a, b) => peak(a) - peak(b) || a.mrc - b.mrc).forEach(p => {
-      html += `<option value="${PLANS.indexOf(p)}">${p.n} — ${usd(p.mrc)} (${spd(p.d)}/${spd(p.u)})${p.on ? "" : " [disabled]"}</option>`;
+      html += `<option value="${PLANS.indexOf(p)}">${p.n} (${usd(p.mrc)}, ${spd(p.d)}/${spd(p.u)})${p.on ? "" : " [disabled]"}</option>`;
     });
     html += "</optgroup>";
   }
@@ -122,32 +183,20 @@ function planOptions(list) {
 }
 function fillZ() {
   $("#curZ").innerHTML = '<option value="">Select a Zhone…</option>' +
-    ZHONES.map(x => `<option>${x.model}</option>`).join("");
+    ZHONES.map(x => `<option value="${x.model}">${x.model} (${x.tech}, ${x.bw}G${x.wifi === "No" ? "" : ", WiFi"})</option>`).join("");
 }
 function fillPlans() {
   const keepC = $("#curP").value, keepN = $("#newP").value;
 
-  // Filter current plans by selected Zhone's bandwidth
-  const zmName = $("#curZ").value;
-  let curPlans = PLANS;
-  if (zmName) {
-    const zm = ZHONES.find(x => x.model === zmName);
-    if (zm) {
-      const maxMbps = zm.bw * 1000;
-      curPlans = PLANS.filter(p => Math.max(p.d, p.u) <= maxMbps);
-    }
-  }
+  // A customer's current plan can't be faster than their current Zhone, so hide those.
+  const zm = z($("#curZ").value);
+  const curPlans = zm ? PLANS.filter(p => peak(p) <= zm.bw * 1000) : PLANS;
+  const newPlans = PLANS.filter(p => p.on || $("#showOff").checked);
 
   $("#curP").innerHTML = planOptions(curPlans);
-  $("#newP").innerHTML = planOptions(PLANS.filter(p => p.on || $("#showOff").checked));
-
-  // Reset current plan if it's no longer in the filtered list
-  if (keepC && !curPlans.some((p, i) => PLANS.indexOf(p) == keepC)) {
-    $("#curP").value = "";
-  } else {
-    $("#curP").value = keepC;
-  }
-  $("#newP").value = keepN;
+  $("#newP").innerHTML = planOptions(newPlans);
+  $("#curP").value = curPlans.some(p => String(PLANS.indexOf(p)) === keepC) ? keepC : "";
+  $("#newP").value = newPlans.some(p => String(PLANS.indexOf(p)) === keepN) ? keepN : "";
 }
 
 /* ---------- the rules ---------- */
@@ -161,30 +210,33 @@ function evaluate(zm, cur, nw, wantsPhone) {
   let eero = "none";
   if (fc === "ethernet" && fn === "connext") { eero = "add"; reasons.push("Moving from an Ethernet plan to a Connext plan: an eero must be added."); }
   if (fc === "connext" && fn === "ethernet") { eero = "remove"; reasons.push("Moving from a Connext plan to an Ethernet plan: the eero is no longer included and must be removed."); }
+  // Connext to Connext: when both plans name their included eero and they differ, it must be swapped.
+  if (fc === "connext" && fn === "connext" && cur.eero && nw.eero && cur.eero !== nw.eero) {
+    eero = "swap"; reasons.push(`The desired plan includes an ${nw.eero} instead of the ${cur.eero}: swap the eero.`);
+  }
 
   // Connext plans require XGS-PON (tech field), not GPON
   const zhoneTechOk = !(fn === "connext" && zm.tech === "GPON");
-  if (!zhoneTechOk) reasons.push(`Connext plans require XGS-PON Zhones. Current Zhone ${zm.model} is ${zm.tech} and must be replaced.`);
+  if (!zhoneTechOk) reasons.push(`Connext plans require an XGS-PON Zhone. Zhone ${zm.model} is ${zm.tech} and must be replaced.`);
 
   // When moving Ethernet -> Connext, Zhone must NOT have WiFi (eero provides WiFi)
   const wifiOk = !(fc === "ethernet" && fn === "connext" && zm.wifi !== "No");
-  if (!wifiOk) reasons.push(`Moving to a Connext plan: Zhone ${zm.model} has WiFi (${zm.wifi}), but the included eero will provide WiFi. Select a Zhone without WiFi.`);
+  if (!wifiOk) reasons.push(`Moving to a Connext plan: Zhone ${zm.model} has WiFi (${zm.wifi}), but the included eero provides WiFi. Use a Zhone without WiFi.`);
 
-  const zhoneChange = !(speedOk && phoneOk && wifiOk && zhoneTechOk);
   if (!speedOk) reasons.push(`Zhone ${zm.model} tops out at ${zm.bw}G, but the desired plan (${spd(peak(nw))}) needs a ${needSpeed}G port or better.`);
-  if (!phoneOk) reasons.push(`Customer wants a phone line, but Zhone ${zm.model} has no telephony.`);
+  if (!phoneOk) reasons.push(`The customer wants a phone line, but Zhone ${zm.model} has no telephony.`);
+  const zhoneChange = !(speedOk && phoneOk && wifiOk && zhoneTechOk);
 
-  // Zhone suggestions: Connext plans require XGS-PON (tech field), no WiFi (eero provides it)
+  // Zhone suggestions: Connext plans require XGS-PON and no WiFi (eero provides it)
   const isConnext = fn === "connext";
   const ok = ZHONES.filter(x => x.bw >= needSpeed
     && (!wantsPhone || x.phone)
-    && (!isConnext || x.tech === "XGS-PON")              // No GPON for Connext
-    && (!isConnext || x.wifi === "No"));                 // No WiFi for Connext (eero provides it)
+    && (!isConnext || x.tech === "XGS-PON")
+    && (!isConnext || x.wifi === "No"));
   const order = PREFERRED[fn];
   // Sort by: 1) closest bandwidth to needSpeed (avoid over-provisioning), 2) phone preference, 3) PREFERRED order
   ok.sort((a, b) => {
-    const diffA = Math.abs(a.bw - needSpeed);
-    const diffB = Math.abs(b.bw - needSpeed);
+    const diffA = Math.abs(a.bw - needSpeed), diffB = Math.abs(b.bw - needSpeed);
     if (diffA !== diffB) return diffA - diffB;
     if (!wantsPhone && a.phone !== b.phone) return a.phone ? 1 : -1;
     return order.indexOf(a.model) - order.indexOf(b.model);
@@ -198,7 +250,8 @@ function render() {
   const zmName = $("#curZ").value, ci = $("#curP").value, ni = $("#newP").value;
   const out = $("#result");
   if (!zmName || ci === "" || ni === "") {
-    out.innerHTML = '<div class="banner idle">Pick the current Zhone, the current plan and the desired plan to see the result.</div>';
+    const missing = [!zmName && "the current Zhone", ci === "" && "the current plan", ni === "" && "the desired plan"].filter(Boolean);
+    out.innerHTML = `<div class="banner idle">Pick ${missing.length > 1 ? missing.slice(0, -1).join(", ") + " and " + missing[missing.length - 1] : missing[0]} to see the result.</div>`;
     return;
   }
   const zm = z(zmName), cur = PLANS[ci], nw = PLANS[ni];
@@ -206,46 +259,55 @@ function render() {
   const diff = nw.mrc - cur.mrc;
 
   let html = `<div class="banner ${r.change ? "yes" : "no"}">
-    Equipment change needed: ${r.change ? "YES" : "NO"}
+    Equipment change needed: ${r.change ? "Yes" : "No"}
     ${r.reasons.length ? "<ul class='reasons'>" + r.reasons.map(x => `<li>${x}</li>`).join("") + "</ul>"
-                       : "<div style='font-size:15px;font-weight:400;margin-top:4px'>Current Zhone and eero setup already cover the desired plan" + (phone ? " and the phone line." : ".") + "</div>"}
+                       : "<div class='detail'>The current Zhone and eero setup already cover the desired plan" + (phone ? " and the phone line." : ".") + "</div>"}
   </div>`;
 
   // equipment card
-  const eeroTxt = r.eero === "add" ? "Add at least 1 eero" : r.eero === "remove" ? "Remove eero (customer uses own router or Zhone WiFi)" : (r.fn === "connext" ? "Keep existing eero(s)" : "No eero");
-  html += `<div class="card"><label>Equipment</label>
+  const eeroTxt = r.eero === "add" ? "Add at least 1 eero" + (nw.eero ? ` (${nw.eero})` : "")
+    : r.eero === "remove" ? "Remove eero (customer uses own router or Zhone WiFi)"
+    : r.eero === "swap" ? `Replace ${cur.eero} with ${nw.eero}`
+    : (r.fn === "connext" ? "Keep existing eero(s)" : "No eero");
+  html += `<div class="card"><span class="label">Equipment</span>
     <div class="rowline"><span>Zhone</span><strong>${r.zhoneChange ? "Replace " + zm.model : "Keep " + zm.model}</strong></div>
     <div class="rowline"><span>eero</span><strong>${eeroTxt}</strong></div>`;
   if (r.zhoneChange) {
     if (r.ok.length) {
       html += `<div style="margin-top:12px">Suggested Zhone: <span class="sug">${r.ok[0].model}</span> <span class="small">(${r.ok[0].ports}, WiFi: ${r.ok[0].wifi}, phone: ${r.ok[0].phone ? "yes" : "no"})</span></div>`;
       if (r.ok.length > 1) html += `<div class="small">Also compatible: ${r.ok.slice(1).map(x => x.model).join(", ")}</div>`;
-      if (r.fn === "ethernet") html += `<div class="small">Ethernet plan: no eero, customer uses their own router.</div>`;
+      if (r.fn === "ethernet") html += `<div class="small">Ethernet plan: no eero, the customer uses their own router.</div>`;
     } else html += `<div class="small">No Zhone in the list meets these requirements.</div>`;
   }
   html += "</div>";
 
   // plan comparison
-  const col = (title, p) => `<div class="card" style="margin:0"><label>${title}</label>
-    <div style="font-weight:700;margin-bottom:6px">${p.n}</div>
+  const col = (title, p) => `<div class="card"><span class="label">${title}</span>
+    <div style="font-weight:600;margin-bottom:6px">${p.n}</div>
     <div class="rowline"><span>Family</span><span>${famLabel(family(p))}</span></div>
-    <div class="rowline"><span>MRC</span><span>${usd(p.mrc)}</span></div>
+    <div class="rowline"><span>Monthly price</span><span>${usd(p.mrc)}</span></div>
     <div class="rowline"><span>Down / Up</span><span>${spd(p.d)} / ${spd(p.u)}</span></div>
+    ${p.eero ? `<div class="rowline"><span>Included eero</span><span>${p.eero}</span></div>` : ""}
     <div class="rowline"><span>Status</span><span>${p.on ? "Enabled" : "Disabled"}</span></div></div>`;
   html += `<div class="compare">${col("Current plan", cur)}${col("Desired plan", nw)}</div>
-    <div class="card" style="margin-top:14px"><label>Price difference</label>
-    <span class="sug ${diff > 0 ? "up" : diff < 0 ? "down" : ""}">${diff > 0 ? "+" : diff < 0 ? "-" : ""}${usd(Math.abs(diff))} / month</span></div>`;
+    <div class="card" style="margin-top:16px"><span class="label">Price difference</span>
+    <span class="sug ${diff > 0 ? "up" : diff < 0 ? "down" : ""}">${diff > 0 ? "+" : diff < 0 ? "−" : ""}${usd(Math.abs(diff))} / month</span></div>`;
   out.innerHTML = html;
 }
 
 $("#curZ").onchange = () => { fillPlans(); render(); };
 ["curP", "newP"].forEach(id => $("#" + id).onchange = render);
 $("#showOff").onchange = () => { fillPlans(); render(); };
-$("#phoneT").querySelectorAll("button").forEach(b => b.onclick = () => {
-  phone = b.dataset.v === "1";
-  $("#phoneT").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-  render();
-});
+function setPhone(on) {
+  phone = on;
+  $("#phoneT").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", (x.dataset.v === "1") === on));
+}
+$("#phoneT").querySelectorAll("button").forEach(b => b.onclick = () => { setPhone(b.dataset.v === "1"); render(); });
+$("#reset").onclick = () => {
+  $("#curZ").value = ""; $("#showOff").checked = false; setPhone(false);
+  $("#curP").value = ""; $("#newP").value = "";
+  fillPlans(); render(); $("#curZ").focus();
+};
 
 /* ---------- reference tables ---------- */
 $("#zhTable").innerHTML = "<tr><th>Zhone</th><th>Technology</th><th>Ethernet ports</th><th>Max bandwidth</th><th>WiFi</th><th>Phone</th></tr>" +
@@ -254,26 +316,27 @@ $("#zhTable").innerHTML = "<tr><th>Zhone</th><th>Technology</th><th>Ethernet por
 // Connext plans with included eero
 const connextPlans = PLANS.filter(p => family(p) === "connext" && p.eero);
 if (connextPlans.length) {
-  const eeroTable = `<div class="card tablewrap" style="margin-top:16px"><label style="margin-bottom:8px">Connext Plans — Included eero</label>
-    <table><tr><th>Plan</th><th>Down / Up</th><th>MRC</th><th>Included eero</th></tr>` +
-    connextPlans.map(p => `<tr><td>${p.n}</td><td>${spd(p.d)} / ${spd(p.u)}</td><td>${usd(p.mrc)}</td><td><strong>${p.eero}</strong></td></tr>`).join("") +
+  const eeroTable = `<div class="card tablewrap"><h2>Connext plans: included eero</h2>
+    <table><tr><th>Plan</th><th>Down / Up</th><th class="num">Monthly</th><th>Included eero</th></tr>` +
+    connextPlans.map(p => `<tr><td>${p.n}</td><td>${spd(p.d)} / ${spd(p.u)}</td><td class="num">${usd(p.mrc)}</td><td><strong>${p.eero}</strong></td></tr>`).join("") +
     `</table></div>`;
   $("#zh").insertAdjacentHTML("beforeend", eeroTable);
 }
 
 function renderPlans() {
-  const q = $("#q").value.toLowerCase(), f = $("#fam").value, e = $("#en").value;
-  const rows = PLANS.filter(p => (!q || p.n.toLowerCase().includes(q) || String(p.mrc).includes(q) || String(p.d).includes(q))
+  const q = $("#q").value.trim().toLowerCase(), f = $("#fam").value, e = $("#en").value;
+  const rows = PLANS.filter(p => (!q || p.n.toLowerCase().includes(q) || String(p.mrc).includes(q) || String(p.d).includes(q) || String(p.u).includes(q))
       && (!f || family(p) === f) && (e === "" || (e === "1") === p.on))
     .sort((a, b) => peak(a) - peak(b) || a.mrc - b.mrc);
-  $("#plTable").innerHTML = "<tr><th>Plan</th><th>Family</th><th>MRC</th><th>Down</th><th>Up</th><th>Type</th><th>Status</th></tr>" +
+  $("#plTable").innerHTML = "<tr><th>Plan</th><th>Family</th><th class='num'>Monthly</th><th class='num'>Down</th><th class='num'>Up</th><th>Type</th><th>Status</th></tr>" +
     rows.map(p => `<tr><td>${p.n}</td><td><span class="pill ${family(p) === "connext" ? "c" : "e"}">${family(p) === "connext" ? "Connext" : "Ethernet/other"}</span></td>
-      <td>${usd(p.mrc)}</td><td>${spd(p.d)}</td><td>${spd(p.u)}</td><td>${p.d === p.u ? "Symmetric" : "Asymmetric"}</td>
+      <td class="num">${usd(p.mrc)}</td><td class="num">${spd(p.d)}</td><td class="num">${spd(p.u)}</td><td>${p.d === p.u ? "Symmetric" : "Asymmetric"}</td>
       <td><span class="pill ${p.on ? "t" : "f"}">${p.on ? "Enabled" : "Disabled"}</span></td></tr>`).join("");
+  $("#plCount").textContent = rows.length ? `${rows.length} of ${PLANS.length} plans` : "No plans match. Clear the search or change the filters.";
 }
 ["q", "fam", "en"].forEach(id => $("#" + id).oninput = renderPlans);
 
-fillZ(); fillPlans(); renderPlans(); render();
+fillZ(); fillPlans(); renderPlans(); render(); tabFromHash();
 </script>
 </body>
 </html>
