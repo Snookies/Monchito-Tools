@@ -1,8 +1,19 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Customer Data Extractor</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monchito Tools</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
 /* Layout: two columns on desktop (paste box left, results right), stacked on phones. */
 :root {
   --bg: #f3f5f6;
@@ -16,14 +27,23 @@
   --manual: #fff6e0;
   --manual-line: #e6cf94;
   --ok: #1d7a3e;
+  --err: #b4281d;
+  --err-soft: #fff0ee;
+  --err-ink: #7f241c;
+  --brand: #f47721;
+  --brand-soft: #fff7ed;
+  --ok-soft: #eef8f1;
+  --chip: #e6eaeb;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #101719; --surface: #182124; --fg: #e5ecee; --muted: #9bacb0; --line: #2c393d;
     --accent: #4fc3d1; --accent-fg: #06262b; --accent-soft: #17383d;
     --manual: #2e2713; --manual-line: #5d4f22; --ok: #5cc785;
+    --err: #ff8a7d; --err-soft: #3a1d1a; --err-ink: #ffc2ba; --brand-soft: #2d2014; --ok-soft: #15291d; --chip: #26343a;
     color-scheme: dark;
   }
 }
@@ -31,8 +51,10 @@
   --bg: #101719; --surface: #182124; --fg: #e5ecee; --muted: #9bacb0; --line: #2c393d;
   --accent: #4fc3d1; --accent-fg: #06262b; --accent-soft: #17383d;
   --manual: #2e2713; --manual-line: #5d4f22; --ok: #5cc785;
+  --err: #ff8a7d; --err-soft: #3a1d1a; --err-ink: #ffc2ba; --brand-soft: #2d2014; --ok-soft: #15291d; --chip: #26343a;
   color-scheme: dark;
 }
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 body {
   background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
@@ -67,7 +89,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 a.btn { display: inline-flex; align-items: center; white-space: nowrap; font-weight: 500; font-size: 12px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); text-decoration: none; }
 a.btn:hover { border-color: var(--accent); }
-input[aria-invalid="true"] { border-color: #c0392b; }
+input[aria-invalid="true"] { border-color: var(--err); }
 button {
   font: inherit; font-weight: 500; border-radius: 6px; padding: 7px 14px; cursor: pointer;
   border: 1px solid var(--line); background: var(--surface); color: var(--fg);
@@ -75,13 +97,13 @@ button {
 button:hover { border-color: var(--accent); }
 button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 button.small { padding: 5px 10px; font-size: 12px; }
-.prototype-banner { margin-bottom: 16px; padding: 10px 14px; border-left: 4px solid #f47721; background: #fff7ed; color: var(--fg); border-radius: 6px; }
-.prototype-banner strong { color: #a34a00; }
+.prototype-banner { margin-bottom: 16px; padding: 10px 14px; border-left: 4px solid var(--brand); background: var(--brand-soft); color: var(--fg); border-radius: 6px; }
+.prototype-banner strong { color: var(--fg); }
 .prototype-banner p { margin: 2px 0 0; font-size: 13px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .status { font-size: 13px; color: var(--muted); min-height: 1.4em; }
 .status.ok { color: var(--ok); }
-.status.err { color: #c0392b; }
+.status.err { color: var(--err); }
 .hint { font-size: 12px; color: var(--muted); margin: 0; }
 .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--manual); border: 1px solid var(--manual-line); vertical-align: -1px; margin-right: 4px; }
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
@@ -99,44 +121,44 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
 #view-portability { display: block; }
 .credit-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
 .credit-result { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 14px 16px; border-radius: 6px; }
-.credit-result.credit-result-no { border-left-color: #c0392b; background: #fff0ee; color: #7f241c; }
-.credit-result.credit-result-no .credit-output dt { color: #9b5149; }
+.credit-result.credit-result-no { border-left-color: var(--err); background: var(--err-soft); color: var(--err-ink); }
+.credit-result.credit-result-no .credit-output dt { color: var(--err-ink); opacity: .8; }
 .credit-result h3 { margin: 0 0 10px; font-size: 14px; }
 .credit-output { margin: 0; display: grid; grid-template-columns: 135px minmax(0, 1fr); gap: 6px 12px; }
 .credit-output dt { color: var(--muted); }
 .credit-output dd { margin: 0; font-family: var(--font-mono); overflow-wrap: anywhere; }
 .credit-output .credit-yes { color: var(--ok); font-weight: 600; }
-.credit-output .credit-no { color: #c0392b; font-weight: 600; }
+.credit-output .credit-no { color: var(--err); font-weight: 600; }
 @media (max-width: 760px) { .credit-grid { grid-template-columns: minmax(0, 1fr); } }
 .portability-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 18px; align-items: start; }
 .portability-preview-column { display: flex; flex-direction: column; gap: 18px; }
 .portability-preview { position: sticky; top: 18px; }
-.pdf-frame { width: 100%; height: min(72vh, 780px); min-height: 560px; display: block; border: 1px solid var(--line); border-radius: 6px; background: #eef1f2; }
+.pdf-frame { width: 100%; height: min(72vh, 780px); min-height: 560px; display: block; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
 .preview-note { margin: 0; color: var(--muted); font-size: 12px; }
 .document-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
 .document-tab { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 12px; margin-bottom: -1px; color: var(--muted); }
 .document-tab:hover { color: var(--fg); }
-.document-tab.active { color: var(--fg); border-bottom-color: #f47721; }
+.document-tab.active { color: var(--fg); border-bottom-color: var(--brand); }
 .instruction-pdf-tabs { display: flex; gap: 6px; margin: 8px 0; }
-.instruction-pdf-tabs .small.active { background: #f47721; border-color: #f47721; color: #fff; }
-.instruction-box { border: 1px solid #f47721; border-radius: 6px; background: #fffaf5; padding: 12px 14px; }
+.instruction-pdf-tabs .small.active { background: var(--brand); border-color: var(--brand); color: #1a0d03; }
+.instruction-box { border: 1px solid var(--brand); border-radius: 6px; background: var(--brand-soft); padding: 12px 14px; }
 .instruction-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .instruction-head h3 { margin: 0; font-size: 14px; }
 .instruction-copy p { margin: 5px 0 0; font-size: 13px; line-height: 1.45; }
 .language-toggle { display: inline-flex; gap: 2px; }
 .lang-btn { border: 1px solid transparent; border-radius: 4px; padding: 4px 8px; font-size: 12px; background: transparent; color: var(--muted); }
-.lang-btn.active { background: #f47721; border-color: #f47721; color: #fff; }
-.required { color: #c0392b; }
+.lang-btn.active { background: var(--brand); border-color: var(--brand); color: #1a0d03; }
+.required { color: var(--err); }
 #p-id { text-transform: uppercase; }
 .optional { color: var(--muted); font-weight: 400; font-size: 12px; }
 .signature-preview { min-height: 42px; display: flex; align-items: center; padding: 6px 10px; border: 1px dashed var(--line); border-radius: 6px; background: var(--bg); font: 25px Georgia, serif; line-height: 1; color: var(--fg); }
 .filename-preview { margin: -3px 0 2px 160px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; }
-.filename-fixed { color: #8a9396; background: #e6eaeb; padding: 2px 4px; border-radius: 3px; }
+.filename-fixed { color: var(--muted); background: var(--chip); padding: 2px 4px; border-radius: 3px; }
 .upload-field { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 4px 10px; align-items: center; }
 .upload-field label { font-weight: 500; font-size: 13px; color: var(--muted); }
 .upload-field input[type="file"] { width: 100%; font: inherit; color: var(--fg); }
 .upload-field .hint { grid-column: 2; }
-.submission-confirmation { margin-top: 12px; padding: 12px 14px; border-left: 4px solid #1d7a3e; background: #eef8f1; color: var(--fg); }
+.submission-confirmation { margin-top: 12px; padding: 12px 14px; border-left: 4px solid var(--ok); background: var(--ok-soft); color: var(--fg); }
 .submission-confirmation p { margin: 4px 0 0; font-size: 13px; }
 @media (max-width: 900px) { .portability-preview { position: static; } .pdf-frame { height: 60vh; min-height: 440px; } }
 @media (max-width: 560px) { .filename-preview { margin-left: 0; } .upload-field { grid-template-columns: minmax(0, 1fr); } .upload-field .hint { grid-column: 1; } }
@@ -158,8 +180,23 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
 .checks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 16px; }
 .checks-grid label { display: flex; gap: 8px; align-items: flex-start; min-width: 0; }
 .checks-grid input { accent-color: var(--accent); margin: 3px 0 0; flex: none; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.links a { display: flex; flex-direction: column; gap: 1px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); text-decoration: none; }
+.links a:hover { border-color: var(--accent); }
+.links b { font-weight: 600; font-size: 13.5px; color: var(--accent); }
+.links span { font-size: 12.5px; color: var(--muted); }
+.tabs { overflow-x: auto; scrollbar-width: none; }
+.tab { white-space: nowrap; }
+.pdf-view { overflow: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.pdf-view canvas { display: block; width: 100%; height: auto; background: #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.pdf-msg { margin: auto; text-align: center; color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 20px; }
+.notice-head { font-size: 13px; font-weight: 600; margin: 10px 0 4px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.notice-head:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+#facts { display: flex; flex-direction: column; gap: 4px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <header>
@@ -167,11 +204,9 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     <p class="sub">Runs in your browser. Nothing you paste is sent or saved anywhere.</p>
   </header>
 
-  <nav aria-label="Tools and utilities">
-    <ul>
-      <li><a href="plan-checker/">Plan Change Checker</a> – check if a plan change needs new equipment</li>
-      <li><a href="https://www.bentopdf.com/merge-pdf" target="_blank" rel="noopener">BentoPDF Merge Tool</a> – merge PDF files into one document</li>
-    </ul>
+  <nav class="links" aria-label="Other tools">
+    <a href="plan-checker/"><b>Plan Change Checker</b><span>Check if a plan change needs new equipment</span></a>
+    <a href="https://www.bentopdf.com/merge-pdf" target="_blank" rel="noopener"><b>BentoPDF Merge</b><span>Merge PDF files into one document (opens in a new tab)</span></a>
   </nav>
 
   <div class="tabs" role="tablist" aria-label="Tools">
@@ -223,7 +258,7 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
   <div class="grid" id="view-notice" role="tabpanel" aria-labelledby="tab-notice" hidden>
     <section class="panel" aria-labelledby="h-notice">
       <h2 id="h-notice"><span>Copyright notice</span></h2>
-      <textarea id="notice" spellcheck="false" placeholder="Paste the notice here (ACNS XML)."></textarea>
+      <textarea id="notice" spellcheck="false" placeholder="Paste one or more notices here (ACNS XML). Several notices for the same customer are combined into one email."></textarea>
       <div class="actions">
         <button class="primary" id="btn-gen" type="button">Write emails</button>
         <button id="btn-notice-clear" type="button">Clear</button>
@@ -294,13 +329,13 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
           </div>
           <div id="p-document-form" role="tabpanel" aria-labelledby="p-tab-form">
             <h2 id="h-port-preview"><span>Official form</span></h2>
-            <iframe id="p-pdf-preview" class="pdf-frame" title="Local number portability form preview"></iframe>
+            <div id="p-pdf-preview" class="pdf-frame pdf-view" role="document" aria-label="Local number portability form preview" tabindex="0"></div>
             <p class="preview-note">The original form stays visible as a reference while the customer completes the request.</p>
           </div>
           <div id="p-document-instructions" role="tabpanel" aria-labelledby="p-tab-instructions" hidden>
             <h2 id="h-instructions-preview"><span>Submission instructions</span></h2>
             <div class="instruction-pdf-tabs" role="group" aria-label="Instruction language"><button class="small active" id="p-instruction-en" type="button">English</button><button class="small" id="p-instruction-es" type="button">Español</button></div>
-            <iframe id="p-instructions-preview" class="pdf-frame" title="Number portability instructions preview"></iframe>
+            <div id="p-instructions-preview" class="pdf-frame pdf-view" role="document" aria-label="Number portability instructions preview" tabindex="0"></div>
             <p class="preview-note">Review the instructions before submitting your request.</p>
           </div>
         </section>
@@ -505,16 +540,26 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
   var tabs = [
     { btn: $('tab-customer'), view: $('view-customer') },
     { btn: $('tab-notice'), view: $('view-notice') },
-    { btn: $('tab-portability'), view: $('view-portability') },
-    { btn: $('tab-credit'), view: $('view-credit') }
+    { btn: $('tab-credit'), view: $('view-credit') },
+    { btn: $('tab-portability'), view: $('view-portability') }
   ];
-  function showTab(i) {
+  // The open tab is kept in the address (#copyright, #credit…) so a reload or bookmark returns to it.
+  var TAB_KEYS = ['customer', 'copyright', 'credit', 'portability'];
+  function showTab(i, fromHash) {
     tabs.forEach(function (t, j) {
       t.btn.setAttribute('aria-selected', j === i ? 'true' : 'false');
       t.btn.tabIndex = j === i ? 0 : -1;
       t.view.hidden = j !== i;
     });
+    if (!fromHash && history.replaceState) history.replaceState(null, '', i ? '#' + TAB_KEYS[i] : location.pathname + location.search);
+    if (TAB_KEYS[i] === 'portability') tabs[i].btn.dispatchEvent(new Event('portability-open'));
   }
+  function tabFromHash() {
+    var i = TAB_KEYS.indexOf(location.hash.slice(1));
+    showTab(i < 0 ? 0 : i, true);
+  }
+  window.addEventListener('hashchange', tabFromHash);
+  document.addEventListener('DOMContentLoaded', tabFromHash);
   tabs.forEach(function (t, i) {
     t.btn.addEventListener('click', function () { showTab(i); });
     t.btn.addEventListener('keydown', function (e) {
@@ -546,10 +591,37 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     return el ? el.textContent.trim() : '';
   }
 
+  // A paste can hold several notices (several emails, or one email with several XML blocks).
+  // Each <Infringement>…</Infringement> block is parsed on its own; repeats of the same Case ID are dropped.
+  function parseNotices(raw) {
+    var blocks = raw.match(/<Infringement[\s>][\s\S]*?<\/Infringement>/g);
+    if (!blocks) return { kind: 'unrecognized' };
+    var notices = [], bad = 0, dupes = 0, seen = {};
+    blocks.forEach(function (b) {
+      var d = parseNotice(b);
+      if (d.kind !== 'ok') { bad++; return; }
+      var key = d.caseId || (d.ip + '|' + d.time + '|' + d.items.map(function (it) { return it.title; }).join('|'));
+      if (seen[key]) { dupes++; return; }
+      seen[key] = true;
+      notices.push(d);
+    });
+    if (!notices.length) return { kind: 'badxml' };
+    return { kind: 'ok', notices: notices, bad: bad, dupes: dupes };
+  }
+
+  function uniq(list) {
+    var out = [], seen = {};
+    list.forEach(function (v) { var k = v.toLowerCase(); if (v && !seen[k]) { seen[k] = true; out.push(v); } });
+    return out;
+  }
+
+  function joinList(list, and) {
+    if (list.length < 2) return list[0] || '';
+    return list.slice(0, -1).join(', ') + ' ' + and + ' ' + list[list.length - 1];
+  }
+
   function parseNotice(raw) {
-    var m = /<Infringement[\s>][\s\S]*<\/Infringement>/.exec(raw);
-    if (!m) return { kind: 'unrecognized' };
-    var doc = new DOMParser().parseFromString(m[0], 'application/xml');
+    var doc = new DOMParser().parseFromString(raw, 'application/xml');
     if (doc.getElementsByTagName('parsererror').length) return { kind: 'badxml' };
     var root = doc.documentElement;
     var comp = one(root, 'Complainant'), src = one(root, 'Source');
@@ -576,19 +648,33 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     };
   }
 
-  function build(d) {
-    var entity = d.entity || NA, ip = d.ip || NA, proto = d.proto || NA;
-    var titles = d.items.length ? d.items.map(function (it) { return it.title || NA; }) : [NA];
+  // Merge every notice into one email: each title listed once, every IP listed.
+  function build(notices) {
+    var n = notices.length;
+    var entities = uniq(notices.map(function (d) { return d.entity; }));
+    var ips = uniq(notices.map(function (d) { return d.ip; }));
+    var protos = uniq(notices.map(function (d) { return d.proto; }));
+    var titles = uniq([].concat.apply([], notices.map(function (d) {
+      return d.items.map(function (it) { return it.title; });
+    })));
+    var missingTitle = notices.some(function (d) { return !d.items.length || d.items.some(function (it) { return !it.title; }); });
+    if (!titles.length || missingTitle) titles.push(NA);
     function bullets(label) {
       return titles.map(function (t) { return '- ' + label + ': ' + t; });
     }
+    var entityEs = entities.length ? joinList(entities, 'y') : NA, entityEn = entities.length ? joinList(entities, 'and') : NA;
+    var protoEs = protos.length ? joinList(protos, 'y') : NA, protoEn = protos.length ? joinList(protos, 'and') : NA;
+    var ipLineEs = ips.length > 1 ? '- Direcciones IP: ' + ips.join(', ') : '- Dirección IP: ' + (ips[0] || NA);
+    var ipLineEn = ips.length > 1 ? '- IP addresses: ' + ips.join(', ') : '- IP address: ' + (ips[0] || NA);
     var es = [
       'Saludos,',
       '',
-      'Hemos recibido una notificación de ' + entity + ' sobre la dirección IP asignada a su conexión. Según dicha notificación, se detectó el intercambio mediante ' + proto + ' del siguiente contenido protegido:',
+      (n > 1
+        ? 'Hemos recibido ' + n + ' notificaciones de ' + entityEs + ' sobre la dirección IP asignada a su conexión. Según dichas notificaciones, se detectó el intercambio mediante ' + protoEs + ' del siguiente contenido protegido:'
+        : 'Hemos recibido una notificación de ' + entityEs + ' sobre la dirección IP asignada a su conexión. Según dicha notificación, se detectó el intercambio mediante ' + protoEs + ' del siguiente contenido protegido:'),
       ''
     ].concat(bullets('Título'), [
-      '- Dirección IP: ' + ip,
+      ipLineEs,
       '',
       'Le pedimos que revise los dispositivos conectados, detenga cualquier programa de intercambio de archivos (torrent), elimine el contenido y proteja su red (cambie la contraseña de Wi-Fi y verifique que no haya dispositivos desconocidos).',
       '',
@@ -600,10 +686,12 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     var en = [
       'Greetings,',
       '',
-      'We received a notice from ' + entity + ' regarding the IP address assigned to your connection. According to the notice, the following protected content was detected being shared via ' + proto + ':',
+      (n > 1
+        ? 'We received ' + n + ' notices from ' + entityEn + ' regarding the IP address assigned to your connection. According to these notices, the following protected content was detected being shared via ' + protoEn + ':'
+        : 'We received a notice from ' + entityEn + ' regarding the IP address assigned to your connection. According to the notice, the following protected content was detected being shared via ' + protoEn + ':'),
       ''
     ].concat(bullets('Title'), [
-      '- IP address: ' + ip,
+      ipLineEn,
       '',
       'Please check the connected devices, stop any file-sharing (torrent) software, remove the content, and secure your network (change your Wi-Fi password and look for unknown devices).',
       '',
@@ -631,8 +719,20 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     dl.appendChild(dd);
   }
 
-  function renderFacts(d) {
+  function renderFacts(notices) {
     factsEl.textContent = '';
+    notices.forEach(function (d, i) {
+      if (notices.length > 1) {
+        var h = document.createElement('h3');
+        h.className = 'notice-head';
+        h.textContent = 'Notice ' + (i + 1) + ' of ' + notices.length;
+        factsEl.appendChild(h);
+      }
+      renderOne(d);
+    });
+  }
+
+  function renderOne(d) {
     var dl = document.createElement('dl');
     dl.className = 'facts';
     addRow(dl, 'Case ID', d.caseId);
@@ -654,24 +754,37 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
   function generate() {
     var raw = noticeEl.value.trim();
     if (!raw) { setStatus('Paste the notice first.', 'err', true); return; }
-    var d = parseNotice(raw);
-    if (d.kind !== 'ok') {
+    var res = parseNotices(raw);
+    if (res.kind !== 'ok') {
       esEl.value = '';
       enEl.value = '';
       factsEl.innerHTML = factsHint;
-      setStatus(d.kind === 'badxml'
+      setStatus(res.kind === 'badxml'
         ? 'The XML could not be read. Check that the whole notice was pasted.'
         : 'This does not look like a copyright infringement notice, so no email was written. Abuse, spam and malware notices need a different reply.',
         'err', true);
       return;
     }
-    renderFacts(d);
-    var mail = build(d);
+    var notices = res.notices;
+    renderFacts(notices);
+    var mail = build(notices);
     esEl.value = mail.es;
     enEl.value = mail.en;
-    var complete = d.entity && d.ip && d.proto && d.items.length && d.items.every(function (it) { return it.title; });
-    if (complete) setStatus('Emails written. Check the extracted fields against the original notice.', 'ok', true);
-    else setStatus('Emails written, but some fields were not in the notice. Look for [no indicado / not provided] in the emails.', 'err', true);
+
+    var notes = [];
+    if (notices.length > 1) {
+      var titleCount = uniq([].concat.apply([], notices.map(function (d) { return d.items.map(function (it) { return it.title; }); }))).length;
+      notes.push(notices.length + ' notices found, ' + titleCount + (titleCount === 1 ? ' title' : ' different titles') + ' listed.');
+    }
+    if (res.dupes) notes.push(res.dupes + ' repeated notice' + (res.dupes > 1 ? 's were' : ' was') + ' skipped.');
+    if (res.bad) notes.push(res.bad + ' notice' + (res.bad > 1 ? 's' : '') + ' could not be read and ' + (res.bad > 1 ? 'were' : 'was') + ' left out. Check the paste.');
+    if (uniq(notices.map(function (d) { return d.ip; })).length > 1) notes.push('The notices name different IP addresses. Make sure they belong to the same customer.');
+    var complete = notices.every(function (d) {
+      return d.entity && d.ip && d.proto && d.items.length && d.items.every(function (it) { return it.title; });
+    });
+    if (!complete) notes.push('Some fields were not in the notice. Look for [no indicado / not provided] in the emails.');
+    var problem = res.bad || !complete || uniq(notices.map(function (d) { return d.ip; })).length > 1;
+    setStatus((notices.length > 1 ? '' : 'Emails written. ') + notes.join(' ') + (problem ? '' : (notes.length ? ' ' : '') + 'Check the extracted fields against the original.'), problem ? 'err' : 'ok', true);
   }
 
   function copyFrom(el, okMsg) {
@@ -773,6 +886,7 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -1031,22 +1145,66 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     $('p-tab-form').setAttribute('aria-selected', form ? 'true' : 'false');
     $('p-tab-instructions').setAttribute('aria-selected', form ? 'false' : 'true');
   }
+  // PDFs are drawn page by page with pdf.js instead of loaded in an iframe:
+  // browsers set to "download PDFs" (and most phones) download an iframe'd PDF instead of showing it.
+  function pdfFallback(el, url, why) {
+    el.innerHTML = '<div class="pdf-msg"><span></span><a class="btn" target="_blank" rel="noopener">Open the PDF in a new tab</a></div>';
+    el.querySelector('span').textContent = why;
+    el.querySelector('a').href = url;
+  }
+  // The pdf.js worker code is loaded as a normal script (only when a preview is first needed),
+  // so pdf.js runs it in the page instead of starting a separate worker from another domain.
+  var pdfWorkerReady = null;
+  function loadPdfWorker() {
+    if (!pdfWorkerReady) pdfWorkerReady = new Promise(function (ok, fail) {
+      if (window.pdfjsWorker) { ok(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      s.onload = ok; s.onerror = function () { pdfWorkerReady = null; fail(); };
+      document.head.appendChild(s);
+    });
+    return pdfWorkerReady;
+  }
+  function showPdf(el, url) {
+    if (el.getAttribute('data-src') === url) return;
+    el.setAttribute('data-src', url);
+    var lib = window.pdfjsLib;
+    if (!lib) { el.removeAttribute('data-src'); pdfFallback(el, url, 'The preview tool did not load.'); return; }
+    el.innerHTML = '<div class="pdf-msg">Loading preview…</div>';
+    loadPdfWorker().then(function () {
+      return lib.getDocument(url).promise;
+    }).then(async function (pdf) {
+      var width = (el.clientWidth || 600) - 16, ratio = window.devicePixelRatio || 1, first = true;
+      for (var i = 1; i <= pdf.numPages; i++) {
+        if (el.getAttribute('data-src') !== url) return;   // switched to another PDF meanwhile
+        var page = await pdf.getPage(i);
+        var scale = width / page.getViewport({ scale: 1 }).width;
+        var vp = page.getViewport({ scale: scale * ratio });
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
+        canvas.setAttribute('aria-label', 'Page ' + i + ' of ' + pdf.numPages);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        if (first) { el.innerHTML = ''; first = false; }
+        el.appendChild(canvas);
+      }
+    }).catch(function () {
+      el.removeAttribute('data-src');
+      pdfFallback(el, url, 'The preview could not be shown here.');
+    });
+  }
+
   function setInstructionPdf(lang) {
     var english = lang === 'en';
-    var id = english ? 'instructions-pdf-en' : 'instructions-pdf-es';
-    $('p-instructions-preview').src = english ? 'assets/instructions-en.pdf' : 'assets/instructions-es.pdf';
+    showPdf($('p-instructions-preview'), english ? 'assets/instructions-en.pdf' : 'assets/instructions-es.pdf');
     $('p-instruction-en').classList.toggle('active', english);
     $('p-instruction-es').classList.toggle('active', !english);
   }
   $('p-lang-en').addEventListener('click', function () { setLanguage('en'); });
   $('p-lang-es').addEventListener('click', function () { setLanguage('es'); });
   function loadOfficialForm() {
-    var frame = $('p-pdf-preview');
-    if (frame.getAttribute('data-loaded') === 'true') return;
-    frame.src = 'assets/portability-form.pdf';
-    frame.setAttribute('data-loaded', 'true');
+    showPdf($('p-pdf-preview'), 'assets/portability-form.pdf');
   }
-  $('tab-portability').addEventListener('click', loadOfficialForm);
+  $('tab-portability').addEventListener('portability-open', loadOfficialForm);
   $('p-tab-form').addEventListener('click', function () { setDocumentTab('form'); loadOfficialForm(); });
   $('p-tab-instructions').addEventListener('click', function () { setDocumentTab('instructions'); setInstructionPdf('en'); });
   $('p-instruction-en').addEventListener('click', function () { setInstructionPdf('en'); });
