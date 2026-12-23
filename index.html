@@ -194,7 +194,143 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
 .notice-head:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 #facts { display: flex; flex-direction: column; gap: 4px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Docs tab: sidebar, article, "On this page" */
+.docs { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; display: grid; grid-template-columns: 220px minmax(0, 1fr) 168px; align-items: start; }
+.docs-side { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 16px 12px; border-right: 1px solid var(--line); align-self: stretch; }
+.docs-main { padding: 20px 28px 28px; min-width: 0; }
+.docs-toc { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 24px 16px 16px 0; font-size: 12.5px; }
+.docs-toc b { display: block; font-weight: 600; margin-bottom: 6px; }
+.docs-toc a { display: block; padding: 3px 0 3px 10px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; }
+.docs-toc a:hover { color: var(--fg); }
+.docs-toc a.on { color: var(--fg); border-left-color: var(--accent); }
+.docs-search { position: relative; padding: 14px 16px; border-bottom: 1px solid var(--line); grid-column: 1 / -1; display: flex; gap: 8px; }
+.docs-search input { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.docs-menu { display: none; }
+.docs-results { position: absolute; z-index: 5; top: calc(100% - 8px); left: 16px; right: 16px; max-height: 60vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--accent); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.25); padding: 6px; }
+.docs-results a { display: block; padding: 7px 10px; border-radius: 5px; color: var(--fg); text-decoration: none; }
+.docs-results a.on, .docs-results a:hover { background: var(--accent-soft); }
+.docs-results span { display: block; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docs-results mark { background: none; color: var(--fg); font-weight: 600; text-decoration: underline; }
+.docs-results p { margin: 0; padding: 8px 10px; color: var(--muted); }
+.docs-side a, .docs-cat { display: flex; width: 100%; padding: 5px 10px; border: 0; border-radius: 5px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 500; text-align: left; text-decoration: none; }
+.docs-side a:hover, .docs-cat:hover { background: var(--bg); color: var(--fg); }
+.docs-side a[aria-current="page"] { background: var(--accent-soft); color: var(--fg); }
+.docs-cat { justify-content: space-between; align-items: center; color: var(--fg); margin-top: 4px; }
+.docs-cat::after { content: ""; width: 6px; height: 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); flex: none; }
+.docs-cat[aria-expanded="true"]::after { transform: rotate(45deg); }
+.docs-sub { margin-left: 10px; padding-left: 6px; border-left: 1px solid var(--line); }
+.docs-crumb { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+.docs-crumb a { color: var(--accent); text-decoration: none; }
+.docs-crumb a:hover { text-decoration: underline; }
+.docs-main h1 { font-size: 26px; line-height: 1.25; margin: 0 0 14px; outline: none; }
+.docs-main h2 { font-size: 18px; font-weight: 600; margin: 32px 0 10px; }
+.docs-main section { scroll-margin-top: 12px; }
+.docs-hash { margin-left: 6px; color: var(--accent); text-decoration: none; opacity: 0; }
+h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
+@media (hover: none) { .docs-hash { opacity: .6; } }
+.docs-updated { display: inline-block; margin: -4px 0 14px; padding: 1px 8px; border-radius: 4px; background: var(--chip); font-size: 12px; }
+.docs-ref { font-size: 14.5px; line-height: 1.65; }
+.docs-ref p { margin: 0 0 14px; overflow-wrap: anywhere; }
+.docs-ref a { color: var(--accent); }
+.docs-ref ul { margin: 0 0 14px; padding-left: 20px; }
+.docs-ref li { margin-bottom: 4px; }
+.docs-ref li span { color: var(--muted); font-size: 12.5px; }
+.docs-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 14px; }
+.docs-table th, .docs-table td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+.docs-table th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.docs-codes { width: auto; }
+.docs-codes td:first-child { font-family: var(--font-mono); padding-right: 24px; }
+/* An email that can be copied */
+.mail { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.mail-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.mail-bar b { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-right: auto; }
+.mail-bar button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.mail-fill { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; padding: 10px 12px; background: var(--manual); border-bottom: 1px solid var(--manual-line); }
+.mail-fill label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--fg); }
+.mail-fill input { border-color: var(--manual-line); }
+.mail-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; background: var(--bg); padding: 14px 16px; }
+.mail-text mark { background: var(--manual); color: inherit; border-bottom: 2px solid var(--manual-line); border-radius: 2px; padding: 0 2px; }
+.mail-text mark.filled { background: var(--accent-soft); border-bottom-color: var(--accent); }
+.mail .status { min-height: 0; padding: 0 12px; }
+.mail .status:not(:empty) { padding: 8px 12px; border-top: 1px solid var(--line); }
+.docs-home { columns: 2; column-gap: 24px; list-style: none; margin: 0; padding: 0; }
+.docs-home a { color: var(--accent); text-decoration: none; display: inline-block; padding: 3px 0; }
+.docs-home a:hover { text-decoration: underline; }
+.docs-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 36px; }
+.docs-pager a { flex: 0 1 48%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; color: var(--accent); font-weight: 500; text-decoration: none; }
+.docs-pager a:hover { border-color: var(--accent); }
+.docs-pager a span { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.docs-pager .next { margin-left: auto; text-align: right; }
+@media (max-width: 960px) {
+  .docs { grid-template-columns: 210px minmax(0, 1fr); }
+  .docs-toc { display: none; }
+}
+@media (max-width: 700px) {
+  .docs { grid-template-columns: minmax(0, 1fr); }
+  .docs-menu { display: block; }
+  .docs-side { display: none; position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  .docs.menu-open .docs-side { display: block; }
+  .docs-main { padding: 16px; }
+  .docs-home { columns: 1; }
+}
+/* ---- Themes: default (above), Milkshake, Bliss ----
+   Milkshake follows the device's light/dark setting (white base / navy base), like the default theme. */
+:root[data-theme="milkshake"] {
+  --bg: #e7e4e3; --surface: #ffffff; --fg: #232e43; --muted: #4f596b; --line: #c4c9d2;
+  --accent: #6b4e85; --accent-fg: #ffffff; --accent-soft: #efe5f8;
+  --manual: #fbfac8; --manual-line: #d9cc70; --ok: #1a6b58; --ok-soft: #e0f8f3;
+  --err: #a82a4b; --err-soft: #fde8ed; --err-ink: #7a1c36;
+  --brand: #f2a88b; --brand-soft: #fdf0ea; --chip: #e7e4e3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="milkshake"] {
+    --bg: #1a2333; --surface: #232e43; --fg: #f4f2f1; --muted: #b3bccb; --line: #435069;
+    --accent: #c9a8e6; --accent-fg: #1a2333; --accent-soft: #3a3756;
+    --manual: #45452f; --manual-line: #a39c5c; --ok: #6ee4d0; --ok-soft: #1f4148;
+    --err: #f492a7; --err-soft: #47293d; --err-ink: #fbd0da;
+    --brand: #f2a88b; --brand-soft: #3d3440; --chip: #1a2333;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="bliss"] {
+  --bg: #555657; --surface: #454647; --fg: #f5d1c8; --muted: #e6cac2; --line: #7b7a7a;
+  --accent: #f5d1c8; --accent-fg: #3a3b3c; --accent-soft: #5c5250;
+  --manual: #575036; --manual-line: #a8985f; --ok: #a5e3ba; --ok-soft: #3d5145;
+  --err: #ffa294; --err-soft: #56383a; --err-ink: #ffd9d3;
+  --brand: #f5d1c8; --brand-soft: #524b4a; --chip: #505152;
+  color-scheme: dark;
+}
+/* Milkshake: main buttons and the open tab look like the set's colored keycaps */
+[data-theme="milkshake"] button.primary { background: #f492a7; border-color: #e57f9a; color: #1a2333; box-shadow: inset 0 -3px 0 #e57f9a; }
+[data-theme="milkshake"] .tab[aria-selected="true"] { background: var(--key); border-bottom-color: var(--key-side); color: #1a2333; border-radius: 6px 6px 0 0; }
+[data-theme="milkshake"] #tab-customer { --key: #f492a7; --key-side: #e57f9a; }
+[data-theme="milkshake"] #tab-notice { --key: #f7f59a; --key-side: #eade8b; }
+[data-theme="milkshake"] #tab-credit { --key: #6ee4d0; --key-side: #75c9b8; }
+[data-theme="milkshake"] #tab-portability { --key: #57cfed; --key-side: #50bdd6; }
+[data-theme="milkshake"] #tab-docs { --key: #ba92dc; --key-side: #9c7cb6; }
+[data-theme="milkshake"] ::placeholder, [data-theme="bliss"] ::placeholder { color: var(--muted); opacity: .75; font-style: italic; }
+.theme-btn { display: inline-flex; align-items: center; gap: 8px; align-self: center; margin-left: auto; font-size: 13px; }
+.theme-dots { display: inline-flex; gap: 3px; }
+.theme-dots i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); background: var(--accent); }
+.theme-dots i:nth-child(2) { background: var(--manual); }
+.theme-dots i:nth-child(3) { background: var(--brand); }
+[data-theme="milkshake"] .theme-dots i:nth-child(1) { background: #f492a7; }
+[data-theme="milkshake"] .theme-dots i:nth-child(2) { background: #f7f59a; }
+[data-theme="milkshake"] .theme-dots i:nth-child(3) { background: #6ee4d0; }
+[data-theme="bliss"] .theme-dots i:nth-child(1) { background: #555657; }
+[data-theme="bliss"] .theme-dots i:nth-child(2) { background: #f5d1c8; }
+[data-theme="bliss"] .theme-dots i:nth-child(3) { background: #555657; }
 </style>
+<script>
+// Apply the saved theme before the page is drawn, so it does not flash the default colors.
+(function () {
+  try {
+    var t = localStorage.getItem('monchito-theme');
+    if (t === 'milkshake' || t === 'bliss') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 
@@ -202,6 +338,7 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
   <header>
     <h1>Monchito Tools</h1>
     <p class="sub">Runs in your browser. Nothing you paste is sent or saved anywhere.</p>
+    <button class="theme-btn" id="theme-btn" type="button"><span class="theme-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Theme: <span id="theme-name" aria-live="polite">Default</span></span></button>
   </header>
 
   <nav class="links" aria-label="Other tools">
@@ -214,6 +351,7 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     <button class="tab" id="tab-notice" role="tab" type="button" aria-selected="false" aria-controls="view-notice" tabindex="-1">Copyright Notice</button>
     <button class="tab" id="tab-credit" role="tab" type="button" aria-selected="false" aria-controls="view-credit" tabindex="-1">Credit Request</button>
     <button class="tab" id="tab-portability" role="tab" type="button" aria-selected="false" aria-controls="view-portability" tabindex="-1">Number Portability</button>
+    <button class="tab" id="tab-docs" role="tab" type="button" aria-selected="false" aria-controls="view-docs" tabindex="-1">Docs</button>
   </div>
 
   <div class="grid" id="view-customer" role="tabpanel" aria-labelledby="tab-customer">
@@ -400,6 +538,18 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
       </section>
     </div>
   </div>
+  <div id="view-docs" role="tabpanel" aria-labelledby="tab-docs" hidden>
+    <div class="docs" id="docs-root">
+      <div class="docs-search">
+        <button type="button" class="docs-menu" id="docs-menu" aria-expanded="false" aria-controls="docs-side">Menu</button>
+        <input type="search" id="docs-q" placeholder="Search the docs (Ctrl+K)" aria-label="Search the docs" aria-controls="docs-results" autocomplete="off">
+        <div class="docs-results" id="docs-results" hidden></div>
+      </div>
+      <nav class="docs-side" id="docs-side" aria-label="Docs pages"></nav>
+      <div class="docs-main" id="docs-main"></div>
+      <nav class="docs-toc" id="docs-toc" aria-label="On this page"></nav>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -541,10 +691,11 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     { btn: $('tab-customer'), view: $('view-customer') },
     { btn: $('tab-notice'), view: $('view-notice') },
     { btn: $('tab-credit'), view: $('view-credit') },
-    { btn: $('tab-portability'), view: $('view-portability') }
+    { btn: $('tab-portability'), view: $('view-portability') },
+    { btn: $('tab-docs'), view: $('view-docs') }
   ];
   // The open tab is kept in the address (#copyright, #credit…) so a reload or bookmark returns to it.
-  var TAB_KEYS = ['customer', 'copyright', 'credit', 'portability'];
+  var TAB_KEYS = ['customer', 'copyright', 'credit', 'portability', 'docs'];
   function showTab(i, fromHash) {
     tabs.forEach(function (t, j) {
       t.btn.setAttribute('aria-selected', j === i ? 'true' : 'false');
@@ -553,9 +704,10 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
     });
     if (!fromHash && history.replaceState) history.replaceState(null, '', i ? '#' + TAB_KEYS[i] : location.pathname + location.search);
     if (TAB_KEYS[i] === 'portability') tabs[i].btn.dispatchEvent(new Event('portability-open'));
+    if (TAB_KEYS[i] === 'docs' && !fromHash) tabs[i].btn.dispatchEvent(new Event('docs-open'));
   }
   function tabFromHash() {
-    var i = TAB_KEYS.indexOf(location.hash.slice(1));
+    var i = TAB_KEYS.indexOf(location.hash.slice(1).split('/')[0]);   // #docs/page/section opens the Docs tab
     showTab(i < 0 ? 0 : i, true);
   }
   window.addEventListener('hashchange', tabFromHash);
@@ -1221,4 +1373,2159 @@ dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflo
 })();
 </script>
 
+<script type="text/markdown" id="tpl-source">
+# Optico Fiber - Map of Content
+
+## https://snookies.github.io/Monchito-Tools/
+
+## Fees (Updated 12/04/26)
+| Service                                                                 | Fee                                      |
+| ----------------------------------------------------------------------- | -----------------------------------------|
+| Visita de Tecnico - Residencial                                         | $45.00 por fraccion de hora + materiales |
+| Visita de Tecnico - Comercial                                           | $85.00 por fraccion de hora + materiales |
+| IP Statico /32 - Residencial                                            | $25.00 mensual                           |
+| Servicio Avanzado de Telefonia (Voicemail & Call Forward - Residencial) | $2.00 mensual                            |
+| Cargo de Programacion Call Forward - Comercial (No Emergencia)          | $25.00                                   |
+| Portabilidad                                                            | $8.00                                    |
+| Voicemail Message                                                       | $25.00                                   |
+| Fibra - Aerea                                                           | $1.00 x pie                              |
+| Fibra - Soterrada                                                       | $2.00 x pie                              |
+| Patchcord                                                               | $45.00                                   |
+| Tap Exterior                                                            | $55.00                                   |
+| Tap Interior                                                            | $45.00                                   |
+| Fibertray                                                               | $15.00                                   |
+| Switch                                                                  | $100.00                                  |
+| LAN Interior                                                            | $0.75 x pie                              |
+| LAN Exterior                                                            | $1.25 x pie                              |
+| LAN CAT6                                                                | $1.75 x pie                              |
+| Terminaciones                                                           | $5.00                                    |
+| Bateria - 8 Horas                                                       | $195.00                                  |
+| Bateria - 24 Horas                                                      | $295.00                                  |
+| Cambio de Equipo                                                        | $145.00                                  |
+| Power Supply - Network Box											  | $25.00	                                 |
+| Eero 7                                                                  | $6.00 mensual                            | 
+| Eero Pro 7 															  | $10.00 mensual                           | 
+| Eero Max 7                                                              | $22.00 mensual                           |
+
+# Customer Service Quick Links
+
+
+|               |               |                |               |              |
+| ------------- | ------------- | -------------- | ------------- | ------------ |
+| [Orientacion](#orientacion) | [Send2Contractor](#Send2Contractor) | [Citas](#citas) | [Cobertura](#cobertura) | [Quality Control](#quality-control) |
+| [Estimado](#estimado) | [Reminder](#reminder) | [Speed Test](#speed-test) | [Email Not Valid](#email-not-valid) | [Credito](#Credito) |
+| [Payment](#Payment) | [Soterrado](#Soterrado) | [Transfers](#Transfers) | [Cancel](#Cancel) | [Telephone Not Valid](#Telephone-Not-Valid) |  
+| [Condominios](#Condominios) |	[Baterias](#Baterias) | [XGS Upgrade](#xgs-upgrade) | [Cancel XGS Upgrade](#cancel-xgs-upgrade) | 
+
+
+# Tech Support Quick Links
+
+|               |               |                |               |              |
+| ------------- | ------------- | -------------- | ------------- | ------------ |
+| [Gigabit Test](#Gigabit-Test) | [Service Check](#Service-Check) | [Port Forward](#Port-Forward) | [Static IP](#Static-IP) | [Network Box Access](#Network-Box-Access) |
+| [Portabilidad](#Portabilidad) | [DHCP](#DHCP) | [Telefonia](#Telefonia) | [Copyright Infringement Notice](#Copyright-Infringement-Notice) | [Double NAT](#Double-NAT) |
+| [Malicious Activity](#Malicious-Activity) | [Field Service](#Field-Service) | [Averias](#Averias) | [Definitions](#Definitions) | [MAC Flap](#MAC-Flap) | 
+| [Max Wireless Devices](#Max-Wireless-Devices) | [IP Geolocation](#IP-Geolocation) | [Excessive BIPs](#Excessive-BIPs) | [Routers](#Routers) | [FlashWriteFailed](#FlashWriteFailed)
+| [Spam Calls](#Spam-Calls) | 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Customer Service
+# Orientacion
+## SPA
+
+	Saludos,  
+
+	Para poder obtener nuestros servicios se debe subscribir a través de nuestra página web.  
+
+	En la misma colocará o buscará la dirección correspondiente a su residencia.  
+
+	De tener cobertura en esa área, escogerá su plan de preferencia.  
+
+	Luego de finalizado este proceso, nos comunicaremos con usted para coordinar una cita de instalación. 
+
+	Adjunto el enlace de la página: (https://opticofiber.com/fiberhoods/urbcaparraterraceso)
+
+	Cordialmente,  
+
+	Customer Service  
+	Optico Fiber 
+	787-957-6000
+	
+## ENG
+
+	Greetings,  
+
+	In order to obtain our services you must subscribe through our web page.  
+
+	In it you will place or search for the address corresponding to your residence.  
+
+	If there's coverage in that area, you can choose your preferred plan.  
+
+	After completing this process, we will contact you to coordinate an installation appointment. 
+
+	Attached is the link to the page: (https://opticofiber.com/fiberhoods/urbcaparraterraceso)
+
+	Regards,  
+
+	Customer Service  
+	Optical Fiber 
+	787-957-6000
+
+# Citas
+## Confirmation
+## SPA
+
+	Saludos,    
+
+	En el día de hoy nos comunicamos exitosamente con usted para confirmar su cita de instalación de servicio el (date and time). 
+
+	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.    
+
+	Cordialmente,     
+
+	Customer Service   
+	Optico Fiber   
+	787-957-6000 
+
+## ENG 
+
+	Greetings,  
+
+	We have successfully set your installation appointment for (date and time).
+
+	Should you have any further questions, please do not hesitate to contact us. 
+
+	Regards,  
+
+	Optico Fiber  
+	Customer Service  
+	787-957-6000 
+
+# No Answer
+## SPA
+
+	Saludos,  
+
+	Deseamos coordinar su cita de instalación, pero no tuvimos éxito vía llamada. 
+
+	Cuando tenga la oportunidad, puede responder por este medio o llamar al 787-957-6000.  
+	Cordialmente,  
+
+	Customer Service  
+	Optico Fiber  
+	787-957-6000 
+
+## ENG 
+
+	Greetings,    
+
+	We would like to coordinate your installation appointment, but we were unsuccessful via phone.  
+
+	When you have the opportunity, you may respond via this form or call 787-957-6000.      
+
+	Customer Service   
+	Optico Fiber   
+	787-957-6000 
+
+# Reminder
+## SPA 
+
+	Saludos,     
+
+	Le recordamos su cita de instalación de servicio el (date time).
+	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.
+
+	Cordialmente,    
+
+	Customer Service   
+	Optico Fiber   
+	787-957-6000 
+
+## ENG 
+
+	Greetings, 
+
+	We are reminding you of your service installation appointment on (date time). 
+
+	Any additional questions or concerns, please do not hesitate to contact us. 
+
+	Regards, 
+
+	Customer Service 
+	Optical Fiber 
+	787-957-6000
+
+# Cobertura
+## Pueblos
+
+	Saludos,  
+  
+	Al momento solo tenemos cobertura para las areas de San Juan, Guaynabo,  
+	Carolina y Bayamón.  
+	Adjunto el link de nuestro mapa de cobertura https://opticofiber.com/map.  
+
+	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.  
+
+	Cordialmente,  
+	CHN Customer Service
+
+## No Cobertura Urbanizacion
+
+	Saludos,    
+
+	Actualmente no ofrecemos servicios en la Urbanización (NAME). Si desea conocer en qué áreas proveemos servicio puede acceder a nuestra página web, donde ofrecemos un listado las mismas.   
+
+	Adjunto el enlace de nuestra página web: www.opticofiber.com   
+
+	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.   
+
+	Cordialmente,    
+
+	Customer Service   
+	Optico Fiber   
+	787-957-6000
+
+## Area Metro
+
+	Gracias por contactarnos. 
+
+	En estos momentos solo cubrimos el área metro. 
+
+	Adjunto enlace a nuestra página web donde podrá ver nuestro mapa de cobertura. 
+
+	www.opticofiber.com/#cities 
+
+	Adjunto enlace con formulario donde nos puede brindar su información y le notificamos cuando el servicio se encuentre disponible. www.opticofiber.com/request/residential 
+
+	Cualquier duda o pregunta adicional, no dude en contactarnos. 
+
+	Cordialmente, 
+
+	Customer Service 
+	Optico Fiber 
+	787-957-6000 
+
+## Old San Juan
+
+	Greetings,  
+
+	Due to the state of the infrastructure in Old San Juan, it would require a massive investment on our part to bring our service to the area.  
+	For this reason, we currently have no plans to impact the area.  
+
+	Regards,  
+	CHN Customer Service
+
+## Request Info
+### SPA
+
+	Saludos, 
+
+	¿Podría indicarnos en qué municipio y urbanización reside? para indicarle si ofrecemos servicios en su área de residencia.  
+
+	Cordialmente, 
+
+	Customer Service 
+	Optico Fiber 
+	787-957-6000
+
+### ENG
+
+
+	Good afternoon, 
+
+	Thank you for contacting our Customer Service Department. 
+
+	Please provide us your specific address to verify our coverage in your area. 
+
+	Also please see attached link with our coverage now. 
+
+	www.opticofiber.com/#cities 
+
+	Customer Service 
+	Optico Fiber 
+	787-957-6000
+
+## Pueblo
+
+	Saludos, 
+
+	Al momento no tenemos un a fecha específica de construcción de fibra hasta su pueblo. 
+
+	Adjunto enlace donde nos puede brindar su información y será notificado cuando  se encuentre disponible el servicio. 
+
+	www.opticofiber.com/request/residential 
+
+	Cordialmente,  
+
+	Customer Service  
+	Optico Fiber 
+	787-957-6000 
+	
+## Urbanizacion
+
+	Saludos,  
+
+	En estos momentos no tenemos fecha específica de cubierta para su urbanización.  
+
+	Adjunto enlace con formulario donde nos puede brindar su información y le notificamos cuando el servicio se encuentre disponible.  
+
+	[www.opticofiber.com/request/residential](http://www.opticofiber.com/request/residential)  
+
+	Cordialmente,  
+
+	Customer Service  
+	Optico Fiber  
+	787-957-6000 
+
+## Diseño
+
+	Desafortunadamente por el momento no contamos con facilidades en el área. Pero, la misma se encuentra bajo evaluación de diseño para impacto a futuro. Agradecemos su interés y esperamos pronto estar cerca de usted. 
+
+	Saludos y excelente día. 
+
+	Customer Service  
+	Optico Fiber  
+	787-957-6000
+
+## No Coverage
+
+	Greetings, 
+
+	We currently do not provide coverage in that area. 
+
+	You can fill out the following form with your information and we will make sure to notify you whenever we have coverage in the area. 
+
+	www.opticofiber.com/request/residential 
+
+	Regards, 
+
+	Customer Service 
+	Optico Fiber 
+	787-957-6000 
+
+
+## Generico - ESP
+
+	Saludos,  
+
+	Gracias por contactarnos.   
+
+	Adjunto enlace a nuestra página web donde podrá ver nuestra cobertura al momento.  
+
+	www.opticofiber.com/#cities  
+
+	Adjunto enlace donde puede ver nuestros planes de internet: https://opticofiber.com/#services  
+
+	Si no cubrimos su urbanización, adjunto enlace con formulario donde nos puede brindar su información y le notificamos cuando el servicio se encuentre disponible.   
+
+	www.opticofiber.com/request/residential  
+
+	Cordialmente,  
+
+	Customer Service  
+	Optico Fiber  
+	787-957-6000
+	
+# Send2Contractor
+
+	Saludos, 
+
+	La instalación de fibra hasta su hogar se encuentra asignada a un contratista. 
+	Tan pronto culmine dicho proceso, le llamaremos para coordinar su cita de instalación. 
+
+	Cordialmente, 
+
+	Customer Service 
+	Optico Fiber 
+	787-957-6000 
+
+# Quality Control
+
+	Saludos,
+
+	Al momento su condominio atraviesa la ultima fase de nuestro proceso de construcción "Quality Control" en la que nuestro Departamento de Ingeniería verifica la construcción realizada, valores de señal recibidos e instalación de terminales.
+
+	Una vez terminado este proceso, nos estaremos comunicando directamente con usted para coordinar su cita de instalación.
+
+	Cordialmente,
+
+	Customer Service  
+	Optico Fiber  
+	787-957-6000
+
+## Estimado
+
+	Saludos,  
+
+	El Departamento de Ingenieria nos informa que el estimado actual para la completacion del (INSERT TEXT) es para (INSERT TEXT).  
+
+	Cordialmente,  
+
+	Customer Service   
+	Optico Fiber   
+	787-957-6000
+	
+##
+	Saludos,
+
+	En estos momentos la (ADRESS HERE) aún se encuentra en desarrollo.
+	Nos estaremos comunicando con usted para coordinar su cita de instalación en el momento que la construcción haya finalizado.
+
+	Disculpe los inconvenientes.
+
+	Cordialmente,
+	CHN Customer Service
+
+# Speed Test
+## SPA 
+
+	Saludos,  
+
+	Adjunto su prueba de velocidad del servicio instalado.  
+
+	Cordialmente,  
+
+	Customer Service  
+	Optico Fiber  
+	787-957-6000 
+
+## ENG 
+
+	Greetings, 
+
+	Attached is your speed test of the installed service. 
+
+	Sincerely, 
+
+	Customer Service 
+	Optico Fiber 
+	787-957-6000 
+
+# Sign-up period
+
+	Saludos,
+
+	Nuestro objetivo es llevar el servicio de Fibra Óptica a nuestros clientes lo antes posible. Esperamos tener instalada la Fibra Óptica en todos los barrios de fibra que cumplan los requisitos en un plazo de 3 meses a partir de la finalización del periodo de suscripción de su barrio de fibra.
+
+	Hay muchas cosas que pueden afectar a este plazo, como el número de personas que se inscriban, las condiciones meteorológicas y el momento en que recibamos todos los permisos necesarios de entidades como el municipio y el proveedor de electricidad y de postes.
+
+	Una vez que haya finalizado el periodo de inscripción, te informaremos de si tu fibra ha alcanzado el objetivo y de lo que puedes esperar a continuación, incluyendo una estimación más específica sobre los plazos. Cuando llegue el momento de conectar tu casa, te enviaremos un correo electrónico para programar tu cita de instalación.
+
+	Adjunto enlace para mas informacion: https://opticofiber.com/faq
+
+	Cordialmente,  
+
+	Customer Service  
+	Optico Fiber
+	787-957-6000
+
+# Email Not Valid
+## SPA
+
+	Saludos,  
+
+	Al revisar los datos provistos, no encontramos una cuenta asociada a esta dirección de correo electrónico.
+
+	Favor de proveernos su número de cuenta, teléfono, o email asociada a la misma para poder asistirle.
+
+	De igual forma se puede comunicar con nosotros al 787-728-9000 y con gusto le asistimos.
+
+	Cordialmente,  
+	CHN Support Team
+
+## ENG
+
+	Greetings,  
+
+	Upon review of the data provided, we did not find an account associated with this email address.
+
+	Please provide us with your account number, phone number, or email associated to it so we can assist you.
+
+	You can also contact us at 787-728-9000 and we will gladly assist you.
+
+	Regards,  
+	CHN Support Team
+
+# Credito
+
+	Saludos,
+
+	Puede solicitar su credito por el tiempo sin servicio enviando un correo electronico a billing@criticalhub.com.
+
+	Cordialmente,
+	CHN Customer Service
+
+# Soterrado
+
+	Desafortunadamente por el momento no contamos con facilidades para esta área ya que la distribución es soterrada. Gracias por su interés y esperamos en un futuro poder brindarle servicio. 
+
+	Saludos y excelente día.
+	
+# Cancel
+## SPA
+
+	Saludos,  
+
+	Su cuenta fue enviada a cancelar ya que excedía el período de tiempo de suscripción sin instalación.  
+	Para proceder con la misma, favor de llenar una nueva suscripción a través de [](https://opticofiber.com/fiberhoods/sagradocorazoncupey)[https://opticofiber.com/fiberhoods/sagradocorazoncupey](https://opticofiber.com/fiberhoods/sagradocorazoncupey)  
+
+	Para solicitar el reembolso de los $10 dólares de depósito brindados para la cuenta anterior, favor de escribir un email a billing@criticalhub.com solicitando el mismo, referente a la cuenta (NÚMERO DE CUENTA).  
+
+	Cualquier duda o pregunta adicional, contáctenos al 787-957-6000.
+	
+##
+
+	Greetings,
+
+	We received your voicemail requesting the cancellation of your service and we want to provide a brief orientation on the process.
+	You have to send us an email at billing@criticalhub.com requesting said cancellation for us to be able to go through with it.
+
+	If you need further information or have any other doubts or questions, please contact us at 787-957-6000.
+
+	Regards,
+	CHN Customer Service
+
+# Telephone Not Valid
+## SPA
+
+	Saludos, 
+
+	No hemos tenido exito en contactarle, favor de brindarnos un numero de telefono para establecer contacto.
+
+	Cordialmente,
+	CHN Customer Service
+	
+# Baterias
+
+	Saludos,
+	
+	Esta batería garantiza que usted mantendrá su conexión a internet funcionando por lo menos por 8hrs; sin embargo, esta solo dejaría encendido su network box o router.
+	
+	Cualquier pregunta adicional, por favor no dude en contactarnos.
+	
+	Cordialmente,
+	CHN Customer Service
+
+
+## 
+
+	Saludos,
+	
+	Le agradecemos su interés de obtener una instalación de la batería de resguardo para su Network Box.
+	
+	La batería de resguardo de 24 horas tiene un costo de $295.00 y la batería de resguardo de 8 horas tiene un costo de $195.00, que se paga al momento de instalación. Si le interesa, favor de confirmar para poder coordinar una cita de instalación.
+	
+	Cualquier duda o pregunta, no dude en contactarnos al 787-957-6000.
+	
+	Optico Fiber
+	Customer Service
+	787-957-6000
+	
+# XGS Upgrade
+## SPA
+
+	Mejore su experiencia navegando en la red con mayor ancho de banda y la nueva tecnología XGS!
+
+	OpticoFiber XGS 2.5 Gig ($110/mo) 
+	- Se instalará un Network Box que cuenta con un (1) puerto Ethernet de 2.5Gb, y un (1) puerto RJ11 de telefonía. El mismo no cuenta con antenas Wifi, pero puede optar por nuestra oferta y adquirir por $10 dólares adicionales al mes nuestro equipo Acces Point/Mesh con tecnología WiFi 6, que sería instalado junto con el network box para su servicio.  
+
+	Optico Fiber XGS 4 Gig ($140/mo)
+	- Se instalará un Network Box que cuenta con un (1) puerto Ethernet de 10Gb (limitado a 4Gb), cuatro (4) puertos adicionales de 1Gb c/u, y un puerto RJ11 de telefonía. El mismo no cuenta con antenas WiFi, con lo cual para utilizar el servicio de forma inalámbrica necesitará un equipo router/mesh/extender adicional. 
+
+	Realizar un upgrade conllevaría un nuevo contrato de 24 meses, a menos que originalmente su servicio se activara sin contrato. El cambio de los equipos instalados en su residencia no tendría ningún costo adicional para usted. Si desea el upgrade a la tecnología XGS, favor confirmar mediante correo electrónico con el producto que le interesa. A partir de su confirmación, procesaremos su upgrade, y nos comunicaremos con usted a la brevedad posible para coordinar su nueva cita de instalación. 
+
+	Quedamos atentos a su respuesta.  
+
+	Cordialmente,
+	CHN Customer Service
+
+## ENG
+
+	Greetings,
+	
+	Please confirm which of our new Multi-Gig plans you would like to upgrade to. Note that this upgrade carries a new 24-month contract and a change of equipment that will have no additional cost for you.
+	
+	Once we have your confirmation, we will contact you as soon as everything is processed to schedule your new installation appointment.
+	
+	We look forward to your reply. 
+	
+	Regards,
+	CHN Customer Service
+	
+# Cancel XGS Upgrade
+## SPA
+
+	Saludos,
+
+	En vista de que no le hemos conseguido para proceder con su upgrade al plan XGS * Gig, estaremos cancelando ésta solicitud hasta nuevo aviso.
+
+	De no desear cancelar la misma, por favor contáctenos a la brevedad posible para agendar su cita para cambio de equipo.
+
+	Cordialmente,
+	CHN Customer Service
+	
+## ENG
+
+	Greetings,
+
+	Since we have not been able to reach you to proceed with your upgrade to the XGS * Gig plan, we will be canceling this request until further notice.
+
+	If you do not wish to cancel, please contact us as soon as possible to schedule your equipment change appointment.
+
+	Regards,
+	CHN Customer Service
+
+	
+
+# Transfers
+# Subscription
+### SPA
+
+	Saludos,   
+
+	Hemos recibido su nueva suscripción para (ADDRESS HERE), donde tenemos una cuenta activa. El anterior inquilino no ha presentado una solicitud de cancelación o de transferencia a un nuevo propietario.   
+
+	Por favor, envíenos cualquier forma de verificación de la dirección (copia de la escritura, factura de agua o electricidad, etc.) para poder procesar su suscripción. 
+	
+	Si la propiedad tiene diferentes unidades y necesita que le asignemos la correcta, por favor responda a este correo o llámenos al 787-957-6000, para mayor asistencia.   
+
+	Cordialmente,   
+	CHN Customer Service
+
+### ENG
+
+	Greetings,   
+
+	We have received your new subscription for (ADDRESS HERE), where we have an active account. The previous tenant has not submitted a request for cancellation or transfer to a new owner.   
+
+	Please send us any form of address verification (copy of deed, water or electric bill, etc.) so we can process your subscription.   
+
+	If the property has different units and you need us to assign the correct one, please reply to this email or call us at 787-957-6000, for further assistance.   
+
+	Regards,   
+	CHN Customer Service
+	
+# Confirm
+## SPA
+
+	Saludos,   
+
+	Hemos recibido una suscripción nueva para (ADDRESS HERE), donde actualmente usted cuenta con una suscripción activa.
+
+	Favor de confirmar si usted continua residiendo en (ADDRESS HERE). 
+
+	De no ser así, favor de responder a este correo electrónico o enviando un correo electrónico a billing@criticalhub.com, solicitando su transferencia de servicio al nuevo residente.
+
+	Cualquier duda o pregunta puede contactarnos al 787-957-6000.
+
+	Cordialmente,   
+	CHN Customer Service
+	
+## ENG
+
+	Greetings,   
+
+	We have received a new subscription for (ADDRESS HERE), where you currently have an active subscription.
+
+	Please confirm if you continue residing in (ADDRESS HERE). 
+
+	If not, please reply to this email or send an email to billing@criticalhub.com, requesting your transfer of service to the new resident.
+
+	If you have any questions, please contact us at 787-957-6000.
+
+	Regards,   
+	CHN Customer Service
+	
+# Wrong Address
+### SPA
+
+	Saludos,
+
+	Su suscripción fue realizada erróneamente para (DIRECCIÓN INCORRECTA), en lugar de (DIRECCIÓN CORRECTA).
+	Le adjuntamos el enlace directo donde podrá realizar correctamente su nueva suscripción (https://opticofiber.com/fiberhoods/parquedelindio), para poder ofrecerle una cita de instalación a la mayor brevedad posible.
+
+	Si tiene alguna otra pregunta o duda, no dude en ponerse en contacto con nosotros.
+
+	Cordialmente,
+	CHN Customer Service
+	
+### ENG
+
+	Greetings,
+
+	Your subscription was wrongfully submitted for (DIRECCIÓN INCORRECTA), instead of (DIRECCIÓN CORRECTA).
+	Find attached the direct link where you may properly fill out your new subscription (https://opticofiber.com/fiberhoods/parquedelindio), so to be able offer you an installation appointment as soon as possible.
+
+	Should you have any further questions or doubts, please do not hesitate to contact us.
+
+	Regards,
+	CHN Customer Service
+	
+# Orientacion
+### SPA
+
+	Saludos,  
+
+	De acuerdo con los términos y condiciones de Optico Fiber, nuestro servicio no es transferible de residencia.  
+	
+	Usted deberá cancelar el servicio actual y llenar una nueva suscripción para su nueva dirección si es que tenemos cobertura en el area.  
+
+	El servicio actual puede ser adoptado por la próxima persona que ocupará la residencia que usted deja, y en este caso, de aplicarle, no tendría que pagar cargos por cancelación temprana de contrato.  
+
+	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.  
+
+	Cordialmente,  
+	CHN Customer Service
+
+	
+### ENG
+
+	Greetings,  
+
+	According to Optico Fiber's terms and conditions, our service is not transferable from one residence to another.  
+	
+	You will need to cancel the current service and fill out a new subscription for your new address if we have coverage in the area.  
+
+	The current service may be adopted by the next person who will occupy the residence you leave, and in this case, if applicable, you would not have to pay early termination fees.  
+
+	If you have any additional questions or concerns, please do not hesitate to contact us.  
+
+	Regards,  
+	CHN Customer Service
+		
+# Condominios
+## Orientacion
+### SPA
+
+	Saludos, 
+
+	Para comenzar el proceso de brindar nuestros servicios a un condominio o complejo, debemos coordinar una cita de evaluación con su administración.     
+
+	En esta cita verificamos las facilidades, obtenemos la autorización para la instalación de fibra óptica en la infraestructura del edificio y se determina un mínimo de personas que se deben suscribir.     
+
+	Nos puede brindar por este medio el nombre, número de teléfono y dirección de correo electrónico tanto suyos como del contacto de la administración, o se puede comunicar por teléfono al 787-957-6000.     
+
+	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.      
+
+	Cordialmente,      
+
+	Customer Service 
+	Optico Fiber 
+	787-957-6000 
+
+### ENG
+
+	Greetings,  
+
+	To bring our services to a building we would first need to schedule an appointment to conduct an inspection alongside the administration. 
+
+	In this appointment we would verify the facilities, obtain authorization for the installment of the fiber optic in the infrastructure of the building and determine the minimum number of persons that should subscribe. 
+
+	You can share with us the name, telephone number and email of the administration contact or you can call us at 787-957-6000. 
+
+	If you have any questions, don't hesitate to contact us. 
+
+	Regards,
+
+	Customer Service 
+	Optico Fiber 
+	787-957-6000 
+
+## Proceso
+### SPA
+
+	**Orden del proceso para llevar servicio**
+
+	Optico Fiber una empresa dedicada a brindar servicios de internet y telefonía, comprometidos en ofrecer el primer servicio de Internet Gigabit de Puerto Rico.
+
+	Al brindar velocidades de más de cien (100) veces la velocidad promedio de descarga actual en Puerto Rico, Óptico Fiber revoluciona la forma de trabajo, juego, estudio, y la manera de vivir. 
+
+	Tenemos residentes interesados en nuestro servicio y, cordialmente, estamos comprometidos en brindarles el mejor servicio. 
+
+	En este correo electrónico, le explicamos, de manera breve, cómo instalamos nuestra fibra en complejos (Walk-ups, Condominios, otros complejos de vivienda u oficinas). 
+
+	Primero, nosotros no utilizamos electricidad del complejo. Tampoco instalamos antenas en los techos ni balcones.
+
+	Para este tipo de Walk-Ups ya están utilizadas los ductos de cable TV y Teléfono, por lo que siempre es necesario realizar cortes en la calle, instalar manjoles en áreas verdes o aceras.
+
+	Luego realizar cortes por áreas verdes hacia las casas.
+
+	En la primera visita que se realiza al área se determina dónde estarán nuestros terminales y por donde se estarían realizando los cortes en la calle, para luego realizar una propuesta a la junta del condominio. La construcción del proyecto no tiene ningún costo para ustedes. Lo que requerimos es un mínimo de suscripciones de servicio. 
+	La determinación de cuál será el mínimo de suscripciones, dependerá de cuánto es la inversión necesaria para poder instalarle fibra al complejo o comunidad. 
+
+	**Orden del Proceso**: 
+	→ • Firmar ROE (Right of Entry) - Adjunto encontrará el documento.
+	→ • Se coordina visita para evaluar condominio, walk-up o urbanización.
+	→ • Proceso de aprobación por parte de Optico Fiber.
+	→ • Se sube el número de apartamentos a la página de Óptico Fiber para que, residentes y/o titulares interesados, se suscriban en www.opticofiber.com.
+	→ • Una vez se llegue al mínimo de subscriptores, se aprueba el proyecto para su construcción. 
+
+	La suscripción conlleva un depósito de diez dólares ($10) que son aplicados al primer mes del servicio una vez sea instalado.
+
+	De tener que realizar una construcción soterrada para la instalación de ductos, existe la posibilidad de que el proceso se dilate hasta tres (3) meses en obtener los permisos de DTOP y/o municipales.
+
+### ENG
+
+	**Order of the process to bring service**
+
+	Optico Fiber, a company dedicated to provide internet and telephony services, committed to offer the first Gigabit Internet service in Puerto Rico.
+
+	By providing speeds of more than one hundred (100) times the current average download speed in Puerto Rico, Optico Fiber revolutionizes the way people work, play, study, and live.
+
+	We have residents interested in our service and we are committed to provide them with the best service.
+
+	In this email, we explain, in brief, how we install our fiber in complexes (walk-ups, condos, other housing or office complexes).
+
+	First, we do not use electricity from the complex. We also do not install antennas on rooftops or balconies.
+
+	For this type of Walk-Ups the TV and Telephone cable ducts are already used, so it is always necessary to make cuts in the street, install manholes in green areas or sidewalks.
+
+	Then it is necessary to make cuts in green areas towards the houses.
+
+	In the first visit to the area we determine where our terminals will be and where the cuts in the street would be made, and then make a proposal to the condominium board. There is no cost to you for the construction of the project. What we require is a minimum number of service subscriptions.
+	The determination of what the minimum subscriptions will be, will depend on how much is the investment needed to be able to install fiber to the complex or community.
+
+	Order of Process:
+	→ - Sign ROE (Right of Entry) - Attached you will find the document.
+	→ - Visit is coordinated to evaluate the condominium, walk-up or urbanization.
+	→ - Approval process by Optico Fiber.
+	→ - The number of apartments is uploaded to Otico Fiber's website so that interested residents and/or owners can subscribe at www.opticofiber.com.
+	→ - Once the minimum number of subscribers is reached, the project is approved for construction.
+
+	Subscription carries a ten dollar ($10) deposit that is applied to the first month of service once it is installed.
+
+	If underground construction is required for the installation of ducts, the process may take up to three (3) months to obtain the DTOP and/or municipal permits.
+	
+	
+	
+# Tech Support
+
+# Routers
+
+Asus as AP:
+https://www.asus.com/us/support/faq/1015009/
+
+eero as Bridge:
+https://support.eero.com/hc/en-us/articles/208276903-How-do-I-bridge-my-eeros
+
+TP-Link as AP:
+https://www.tp-link.com/us/support/faq/1842/
+
+gNest as Bridge:
+https://support.google.com/googlenest/answer/6277579?hl=en-CA&sjid=200380340713181000-NA#zippy=%2Cnot-recommended-enable-bridge-mode-on-your-wifi-router-device
+
+Linksys as Bridge:
+https://www.linksys.com/support-article?articleNum=50264
+
+NETGEAR as AP:
+https://kb.netgear.com/20927/How-do-I-change-my-NETGEAR-router-to-AP-mode
+
+Orbi as AP:
+https://kb.netgear.com/31218/How-do-I-configure-my-Orbi-router-to-act-as-an-access-point
+
+Juplink as Bridge:
+https://www.manualslib.com/manual/2120988/Juplink-Rx4-1800.html?page=17#manual
+
+Tenda as Bridge:
+https://www.tendacn.com/faq/3218.html
+
+Pix-Link as AP:
+https://www.pix-link.com/wp-content/uploads/2024/03/AC06QuickInstallationGuide.pdf
+
+Wyze as Bridge:
+https://support.wyze.com/hc/en-us/articles/10574588332955-What-is-Bridge-Mode
+
+UniFi as AP [?]:
+https://help.ui.com/hc/en-us/articles/12594679474071-Standalone-Access-Points-without-UniFi
+
+Nokia as Bridge:
+https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-networking-modes
+[not explained, but: Nokia Wifi (App) > Advanced Settings > DHCP > change to Bridge > press Save > approve Reboot
+
+# Gigabit Test	
+### SPA
+
+	Saludos,
+
+	Para garantizar una evaluación más fiable de la velocidad de su red, se recomienda utilizar una computadora conectada 	directamente a través de Ethernet. Esto proporcionará una medición más precisa del rendimiento de su red.
+
+	Antes de empezar, asegúrese de tener un cable Ethernet de al menos categoría 5e o superior. Asegúrese también de que su computadora tenga una tarjeta de red gigabit y de que el cable Ethernet está conectado directamente a la caja de red.
+
+	Estos son los pasos para realizar una prueba gigabit a través de Ethernet en su computadora:
+	
+	1. Cierre todos los programas y tabs en la computadora. Este paso es crucial para asegurarse de que ningún programa en el background esté consumiendo su ancho de banda y causando resultados inexactos en la prueba.
+	
+	2. Desactive temporalmente cualquier VPN o firewall para realizar la prueba.
+	   
+	3. Abra la última versión del navegador nativo del sistema operativo de su computadora, como Google Chrome, Safari o Firefox.
+	   
+	4. Navegue a la página web speedtest.net y seleccione el servidor de Critical Hub Networks.
+	   
+	5. Haga clic en el botón "Go" para iniciar la prueba de velocidad.
+	 
+	6. Una vez finalizada la prueba, el sitio web mostrará los resultados de velocidad de download y upload en Mbps (megabits por segundo).
+
+	Siguiendo los pasos descritos anteriormente, podrá realizar una prueba gigabit fiable utilizando la conexión Ethernet de su computadora, lo que le proporcionará resultados más precisos.
+
+	Cordialmente,
+	CHN Support Team
+	
+### ENG
+
+	Greetings,
+
+	To ensure a more reliable assessment of your network's speed, the recommended steps are using a computer connected directly via Ethernet. This will provide a more accurate measurement of your network's performance.
+
+	Before we begin, please ensure that you have an Ethernet cable of at least Category 5e or above. Also, make sure that your computer has a gigabit network card and that the Ethernet cable is directly connected to the network box.
+
+	Here are the steps to conduct a gigabit test via Ethernet on your computer:
+	
+	1. Close all running programs and tabs on your computer. This step is crucial to ensure that no background programs are consuming your bandwidth and causing inaccurate test results.
+	
+	2. Disable any VPN or firewall temporarily for testing purposes.
+	   
+	3. Open the latest version your computer's native operating system browser, such as Google Chrome, Safari, or Firefox.
+	   
+	4. Navigate to the website speedtest.net and select the Critical Hub Networks server.
+	   
+	5. Click on the "Go" button to start the speed test.
+	   
+	6. Once the test is complete, the website will display the download and upload speed results in Mbps (megabits per second).
+
+	By following the steps outlined above, you can conduct a reliable gigabit test using your computer's Ethernet connection, providing you with more accurate results.
+
+	If you have any further questions or need assistance with the test, please feel free to reach to us.
+
+	Regards,
+	CHN Support Team
+	
+	
+# Service Check
+### SPA
+
+	Saludos,
+
+	Verificamos tu conexión y actualmente el servicio aparece activo y estable desde nuestro sistema. Si aún no tienes acceso a Internet, te recomendamos:
+
+	- Reiniciar el Network Box y otros equipos conectados al mismo (desconéctalo por unos 30 segundos y vuelve a conectarlo).
+	- Esperar unos minutos y probar nuevamente la conexión.
+
+	Si luego de esto todavía presentas problemas, puedes comunicarte con nosotros al 787-728-9790 para asistirte.
+
+	Cordialmente,
+	CHN Support Team
+
+### ENG
+
+	Greetings,
+
+	We’ve checked your connection, and the service currently appears to be active and stable from our system. If you still don’t have Internet access, we recommend the following steps:
+
+	- Restart your Network Box and any connected equipment (unplug them for about 30 seconds and plug them back in).
+	- Wait a few minutes and try the connection again.
+
+	If you continue to experience issues after this, please contact us at 787-728-9790 for further assistance.
+
+	Regards,
+	CHN Support Team
+
+# Port Forward
+
+	Saludos, 
+
+	Adjunto la informacion para realizar la funcion de "port forwarding". 
+
+	Los unicos puertos que no puede utilizar son (23 Tcp; 80 Tcp y 1900 Udp). 
+
+	De tener dudas o preguntas sobre el evento reportado puede comunicarse con nosotros; Estamos a su orden. 
+
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790 
+	
+# Static IP
+## SPA
+
+	Saludos,
+
+	A continuacion la informacion sobre su ip estático:
+
+	• Static IP Address:   
+	• Netmask:      
+	• Gateway:    
+	• DNS1: 209.91.216.11
+	• DNS2: 209.91.216.12
+
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790
+
+## ENG
+	Greetings,
+	
+	Here is the information about your static ip:
+	
+	- Static IP Address:   
+	- Netmask:      
+	- Gateway:    
+	• DNS1: 209.91.216.11
+	• DNS2: 209.91.216.12
+	
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790
+
+##
+
+	Saludos,
+	
+	Al momento contamos con ip estatico /32 para cuentas residenciales con costo de $25.00 mensuales.
+	
+	Favor de confirmar si desea el servicio.
+	
+	Cordialmente,
+	CHN Support Team
+
+### 
+
+	Greetings,
+	
+	The cost of the static ip /32 would be $25/month additional to your base plan. 
+	
+	Please confirm if you are interested in this service.
+	
+	Regards,
+	CHN Support Team
+
+# Network Box Access
+### SPA
+
+	Saludos,  
+
+	Adjunto documentos para acceder a su equipo. 
+
+	Cordialmente,  
+
+	Support Team   
+	Critical Hub Networks Inc.   
+	787-728-9790
+	
+###
+
+	Saludos,  
+
+    Adjunto la informacion para personalizar su red inalambrica.
+	
+	Cordialmente,  
+
+	Support Team   
+	Critical Hub Networks Inc.   
+	787-728-9790
+	
+### ENG
+
+	Greetings,  
+
+	Please find attached documents to access your equipment and customize your Wi-Fi network.  
+
+	Regards,  
+
+	Support Team   
+	Critical Hub Networks Inc.   
+	787-728-9790
+	
+# Portabilidad
+
+48hr Portabilidades | Miercoles a Viernes
+
+S - Sometida
+P - Pendiente
+PC - Preconfig
+C - Completada
+A - Aceptado
+R- Rechazada
+
+Liberty - 1 page
+Claro - 3 pages
+
+# Instruciones Portabilidad
+
+	Saludos, 
+
+	Le incluyo el documento e instrucciones para iniciar el proceso de portabilidad numerica. 
+
+	**Si su número proviene de Claro Wireless, T-Mobile o Liberty Wireless (antes AT&T Wireless), favor de incluir el numero PIN de la cuenta.**
+
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790 
+	
+## Portabilidad Rechazada
+
+	Saludos,
+
+	Su solicitud de portabilidad numérica ha sido rechazada debido a que la cuenta de su proveedor de telefonía no se encuentra activa.
+
+	Favor de comunicarse con su proveedor de servicio de telefónico para mas información.
+
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790
+
+# Fecha Completacion
+
+	Saludos,
+	
+	Le notificamos que el proceso de portabilidad numérica esta pendiente para ser completado el día (DATE HERE). De tener dudas o preguntas puede comunicarse con nosotros al 787-728-9790, estamos a su orden.
+	
+	Números a Portar: 
+	
+	1787
+	
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9790
+
+# Portabilidad Completada
+	
+	Saludos,
+	
+	El proceso de portabilidad numérica ha sido completado. De tener dudas o preguntas puede comunicarse con nosotros al 787-728-9790, estamos a su orden.
+	
+	Números portados:
+	
+	1787**********
+	
+	
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9790
+
+# Portabilidad Incompleta
+
+	Saludos,
+	
+	Necesitamos la última factura descargada del portal; la misma contiene alrededor de 3 páginas.
+	
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790
+
+## 
+
+	Saludos,
+	
+	En la Sección 5, "Numbers to be Retained" debe estar en blanco; adicionalmente incluir copia de su última factura de Claro (todas sus páginas). Si necesita asistencia, el personal de Claro le puede asistir a descargar la misma.
+	
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790
+	
+# DHCP
+### SPA
+
+	Saludos,
+
+	Nuestro equipo está configurado permanentemente con el DHCP y NAT y la configuración de red interna (Gateway) 192.168.1.1 que no puede ser alterada o cambiada.
+
+	Alternativamente, puede asignar manualmente las direcciones IP en los rangos de 192.168.1.2 - 192.168.1.9 y 192.168.1.101 - 192.168.1.254 a los dispositivos de su red.
+
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790
+	
+	
+### ENG
+
+	Greetings,
+
+	Our equipment is permanently configured with the DHCP and NAT and internal network configuration (Gateway) 192.168.1.1 which cannot be altered or changed.
+
+	Alternatively, you can manually assign the IP addresses in the ranges of 192.168.1.2 - 192.168.1.9 and 192.168.1.101 - 192.168.1.254 to devices on your network.
+
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790
+	
+# Telefonia
+## Menu Telefonia
+### SPA
+
+	Saludos,
+	
+	Adjunto intrucciones para activar función de call forward.
+	
+	Marque *12 para acceder al menú
+	
+	Menu
+	
+	1 - Ring/Forward then voicemail
+	2 - Ring then forward
+	3 - Ring then voicemail
+	4 - Forward then voicemail
+	5 - Ring only
+	6 - Forward only
+	7 - Voicemail only
+	8 - Reject mode
+	0 - Enter number to forward to
+	* - Exit
+	
+	- Marcar "0" e ingrese el numero a recibir las llamadas
+	- Marcar "6" para redirigir las llamadas al numero anteriormente ingresado
+	- Marcar "5" para retornar a la función original
+	
+	Support Team    
+	Critical Hub Networks Inc.    
+	787-728-9790
+
+## Phone Number Activation
+
+	Saludos, 
+	 
+	Por este medio le notificamos que su solicitud para activar su servicio telefónico ha sido completado
+	
+	Su numero es 787-***-***, puede conectar su equipo telefónico en el puerto color gris "pots1".
+	
+	Si desea realizar el proceso de portabilidad numérico, le incuimos las instrucciones y documento a completar.
+	
+	De tener dudas o preguntas sobre este particular se puede comunicar con nosotros ya que estamos a su orden.
+	 
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9000
+
+# Copyright Infringement Notice
+
+	Saludos,
+	
+	Esta es una notificación que hemos recibido con respecto a la dirección de ip asignada a su conexión, en la notificación recibida se nos notifica que se ha descargado material con derechos de autor sin el debido consentimiento. Por favor, revise su red y verifique la política de aceptación y uso de nuestra empresa ya que esto puede afectar directamente su servicio de internet.
+	 
+	This is a notification we received regarding the ip address assigned to your connection, in the notification received we are notified that copyrighted material has been downloaded without proper consent. Please check your network and please verify our company's acceptance and use policy as this may directly affect your internet service.
+	  
+	https://optico.criticalhub.com/residential/acceptable-use
+	
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9790
+	
+# Double NAT
+## SPA
+
+	Saludos,
+
+	Actualmente, tiene una configuración de doble NAT, que puede causar algunos problemas con los juegos en línea y otras actividades que requieren una conexión de internet estable.
+
+	Para resolver este problema, le recomiendo que configure su router como Bridge o Access Point. Esto eliminará el doble NAT y mejorará el rendimiento general de su red.
+
+	Adjunto instrucciones para configurar su router en Bridge/Access Point. 
+
+	[Link Here]
+
+	Si tiene más preguntas o dudas, no dude en ponerse en contacto con nosotros.
+
+	Cordialmente,
+	CHN Support Team
+	
+## ENG
+
+	Greetings,
+
+	Currently, you have a double NAT configuration, which may cause some problems with online gaming and other activities that require a stable internet connection.
+
+	To solve this problem, we recommend that you configure your router as Bridge or Access Point. This will eliminate the double NAT and improve the overall performance of your network.
+
+	Attached are instructions on how to configure your router as an Bridge/Access Point. 
+
+	[LINK HERE]
+
+	If you have any further questions or concerns, please do not hesitate to contact us.
+
+	Regards,
+	CHN Support Team
+	
+	
+# MAC Flap
+## SPA
+
+	Saludos,
+
+	Espero que este correo electrónico le encuentre bien. Quería ponerme en contacto con usted en relación con el reciente problema que ha estado experimentando con sus dispositivos en la red. Parece que hay un problema con las direcciones MAC (Media Access Control) de algunos de sus dispositivos, lo que está causando "MAC flapping" en la red. Esto puede provocar una conectividad deficiente y caídas intermitentes de la conexión.
+
+	Para resolver este problema, le recomendamos que pruebe los siguientes pasos:
+
+	1. Comprueba que todos los dispositivos están actualizados a las últimas versiones de firmware y software.
+	2. Reinicie todos los dispositivos que estén experimentando el problema, incluyendo el router y cualquier punto de acceso.
+	3. Si el problema persiste, pruebe a desactivar y volver a activar la interfaz de red de cada dispositivo.
+	4. Si ninguno de los pasos anteriores resuelve el problema, active el Spanning Tree Protocol (STP) en el router si es compatible con esta función. Esto puede ayudar a prevenir loops y estabilizar la red.
+	5. Si no está seguro de si su router es compatible con STP, póngase en contacto con su equipo de soporte de IT para obtener más ayuda.
+
+	Si tiene más preguntas o dudas, no dude en ponerse en contacto con nosotros.
+
+	Cordialmente,
+	CHN Support Team
+
+
+## ENG
+
+	Greetings,
+
+	I hope this email finds you well. I wanted to reach out to you regarding the recent issue you've been experiencing with your devices on the network. It appears that there is a problem with the Media Access Control (MAC) addresses for some of your devices, which is causing "MAC flapping" on the network. This can result in poor connectivity and intermittent connection drops.
+
+	To resolve this issue, we recommend that you try the following steps:
+
+	1. Check that all devices are updated to the latest firmware and software versions.
+	2. Restart all the devices experiencing the issue, including the router and any access points.
+	3. If the issue persists, try disabling and re-enabling the network interface for each device.
+	4. If none of the above steps resolve the issue, please enable Spanning Tree Protocol (STP) on your router if it supports the functionality. This can help prevent network loops and stabilize the network.
+	5. If you're unsure whether your router supports STP, please contact your IT support team for further assistance.
+
+	If you have any further questions or concerns, please don't hesitate to reach out to us.
+
+	Regards,
+	CHN Support Team
+
+# Malicious Activity
+
+	Saludos,
+
+	Esto es una notificación que recibimos en relación a la dirección de ip asignada a su conexión. Favor de revisar su red (maquina o dispositivo en su red que podría estar infectado o comprometido) y favor de verificar la política de aceptación y uso de nuestra compañía ya que esto podría afectar directamente su servicio de internet. 
+   
+	This is a notification we received regarding the ip address assigned to your connection. Please check your network (machine or device on your network that could be infected or compromised) and please verify our company's acceptance and use policy as this could directly affect your internet service.
+  
+https://optico.criticalhub.com/residential/acceptable-use
+
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9790
+	
+# Servicio Avanzado de Telefonia
+## 
+
+	Saludos,
+
+	El servicio de Call Forward y Voice Mail tiene un cargo de $2.00 mensuales para ser añadido a su cuenta. 
+
+	Favor de confirmar si desea el mismo.
+
+	Cordialmente,
+	CHN Support Team
+	
+## 
+
+	Saludos,
+
+	Su servicio de Call Forward y Voice Mail ha sido procesado.
+
+	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.  
+
+	Cordialmente,
+	CHN Support Team
+	
+	
+# Max Wireless Devices
+## SPA
+
+	Saludos,
+	
+	Según la Comisión Federal de Comunicaciones (FCC), el número máximo de dispositivos inalámbricos que se pueden conectar por frecuencia (2.4ghz o 5ghz) es 16, que ya es la configuración predeterminada en el Network Box.
+	
+	Encontrará esta información en Configuration -> Wireless -> Basic -> wl0 (2.4G) / wl1 (5G) -> Max Clients
+	
+	Cordialmente,
+	CHN Support Team
+## ENG
+
+	Greetings,
+	
+	Per the Federal Communications Commission (FCC), the max number of wireless devices you can connect per frequency (2.4ghz or 5ghz) is 16, which is already the default setting on the Network Box.
+	
+	You find this info under Configuration -> Wireless -> Basic -> wl0 (2.4G) / wl1 (5G) -> Max Clients
+	
+	Regards,
+	CHN Support Team
+	
+	
+## IP Geolocation
+## ENG
+
+	At Optico Fiber, we do not block websites, and it's unusual that you are experiencing this issue exclusively with our service. It seems like there might be an IP geolocation mismatch on behalf of the website you are trying to access.
+	
+	To resolve this, we recommend the following steps:
+	
+		1. Visit https://ipinfo.io/ to retrieve the accurate geolocation information.
+	
+		2. Share the geolocation details with the service you are trying to access so they can update their IP geolocation database.
+	
+	Regards,
+	CHN Support Team
+
+## SPA
+
+	Saludos,
+	
+	En Optico Fiber, no bloqueamos páginas web y es inusual que esté experimentando este problema exclusivamente con nuestro servicio. Puede que haya un problema de geolocalización de IP de la página web a la que intentas acceder.
+	
+	Para solucionarlo, te recomendamos que sigas los siguientes pasos:
+	
+		1. Visite https://ipinfo.io/ para obtener la información precisa de geolocalización.
+	
+		2. Comparte los detalles de geolocalización con el servicio al que estás intentando acceder para que puedan actualizar su base de datos de geolocalización de IP.
+	
+	Cordialmente,
+	CHN Support Team
+
+# Excessive BIPs
+## SPA
+
+	Saludos,
+	
+	Esperamos que se encuentre bien. Queríamos informarle de que actualmente hay un problema con la distribución de fibra en su zona, que está afectando a la estabilidad de su servicio de internet. Para solucionar este problema lo antes posible, hemos trasladado el caso a nuestro departamento de field service para su reparación inmediata.
+	
+	Durante este tiempo, es posible que siga experimentando problemas intermitentes con su servicio de internet hasta que se resuelva el problema. 
+	
+	Le pedimos disculpas por las molestias que esto pueda causarle y le agradecemos su paciencia. 
+	
+	Cordialmente,
+	CHN Support Team
+
+## ENG
+
+	Greetings,
+	
+	We hope this email finds you well. We wanted to inform you that there is currently an issue with the fiber distribution in your area, which is impacting the stability of your internet service. To address this matter promptly, we have escalated the case to our field service department for immediate repair.
+	
+	During this time, you may continue to experience intermittent hiccups with your internet service until the issue is resolved. 
+	
+	We apologize for any inconvenience this may cause and appreciate your patience. 
+	
+	Regards,
+	CHN Support Team
+	
+# FlashWriteFailed
+## SPA
+
+	Saludos,
+
+	Esperamos que este mensaje le encuentre bien. Queríamos informarle de que hemos identificado un problema con su Network Box que puede estar afectando su servicio.
+
+	Su caso ha sido asignado a nuestro Departamento de Field Services el cual le asignará un técnico para coordinar un reemplazo de equipo. Le pedimos disculpas por las molestias que esto pueda ocasionarle y le agradecemos su comprensión mientras trabajamos para resolver este problema lo antes posible.
+
+	Cordialmente,
+	CHN Support Team
+
+## ENG
+
+	Greetings,
+
+	We hope this message finds you well. We wanted to inform you that we have identified an issue with your network box that may be affecting your service.
+
+	Your case has been assigned to our Field Services Department who will assign a technician to schedule a replacement. We apologize for any inconvenience this may cause and appreciate your understanding as we work to resolve this promptly.
+
+	Regards,
+	CHN Support Team
+	
+# Field Service	
+# Residential - Down/Service Check
+### SPA 
+
+	Saludos,
+
+	Su caso ha sido asignado a nuestro Departamento de Field Services y un técnico se pondrá en contacto con usted para coordinar la visita.
+
+	Tenga en cuenta que, si el problema no está relacionado con nuestra red, la visita podría tener un costo de $45 por hora o fracción, más materiales.
+
+	Si necesita asistencia adicional, puede comunicarse con nosotros al 787-728-9790.
+
+	Cordialmente,
+	CHN Support Team
+	
+### ENG
+
+	Greetings,
+
+	Your case has been assigned to our Field Services Department, and a technician will contact you to schedule the visit.
+
+	Please note that if the issue is not related to our network, the visit may have a cost of $45 per hour or fraction thereof, plus materials.
+
+	If you need further assistance, you can contact us at 787-728-9790.
+
+	Regards,
+	CHN Support Team
+
+# Comercial - Down/Service Check
+### SPA
+
+	Saludos,
+
+	Su caso ha sido asignado a nuestro Departamento de Field Services y un técnico se pondrá en contacto con usted para coordinar la visita.
+
+	Tenga en cuenta que, si el problema no está relacionado con nuestra red, la visita podría tener un costo de $85 por hora o fracción, más materiales.
+
+	Si necesita asistencia adicional, puede comunicarse con nosotros al 787-728-9790.
+
+	Cordialmente,
+	CHN Support Team
+	
+### ENG
+
+	Greetings,
+
+	Your case has been assigned to our Field Services Department, and a technician will contact you to schedule the visit.
+
+	Please note that if the issue is not related to our network, the visit may have a cost of $85 per hour or fraction thereof, plus materials.
+
+	If you need further assistance, you can contact us at 787-728-9790.
+
+	Regards,
+	CHN Support Team
+	
+# Averias
+## Ticket de Cliente
+### SPA
+
+	Saludos,
+
+	Tenemos reportada una avería la cual está afectando algunos de nuestros clientes, entendemos que su servicio se ve afectado por la misma. Nuestro personal estará trabajando en la reparación de la misma. A través de este correo electrónico le mantendremos al tanto de el proceso de reparación y le notificaremos cuando el servicio sea restablecido. De ser necesario nuestro personal se comunicará con usted para hacer pruebas de calidad y servicio garantizando que ya su servicio fue restablecido. 
+
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9790
+
+### ENG
+
+	Greetings,
+	
+	We have reported an outage which is affecting some of our customers, we understand that your service is affected by it. Our staff will be working on repairing it. Through this email we will keep you updated on the repair process and will notify you when the service is restored. If necessary our staff will contact you to make quality and service tests to ensure that your service has been restored. 
+	
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9790
+	
+# Ticket de Averia Culminada
+### SPA
+
+	Saludos,  
+
+	Hubo una breve interrupción del servicio que afectó a algunos de nuestros clientes. 
+
+	Nuestro personal trabajó rapida y diligentemente en la restauración de su servicio y actualmente el mismo se encuentra funcionando nuevamente sin problemas. 
+
+	Disculpe los inconvenientes.
+
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790
+
+### ENG
+
+	Greetings,  
+	
+	There was a brief service interruption that affected some of our customers. 
+	
+	Our staff worked quickly and diligently to restore your service and it is now back up and running smoothly. 
+	
+	We apologize for the inconvenience.
+	
+	Support Team 
+	Critical Hub Networks Inc. 
+	787-728-9790
+
+# Ticket de Reparacion
+### SPA
+
+	Saludos,
+
+	Nuestro departamento de servicio nos informó que los técnicos encargados realizaron las reparaciones pertinentes en la distribución de fibra que transmite su servicio.
+	
+	En nuestra herramienta de monitoreo (Bitácora de Conexión) podemos constar que ya cuenta con servicio de internet.
+	
+	De tener dudas o preguntas sobre el evento reportado se puede comunicar con nosotros ya que estamos a su orden.
+
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9000
+
+### ENG
+
+	Greetings,
+	
+	Our field service department has informed us that the technicians in charge have made the necessary repairs to the fiber distribution that transmits your service.
+	
+	In our monitoring tool (Connection Log) we can confirm that you already have internet service.
+	
+	If you have any doubts or questions about the reported event, you can contact us as we are at your service.
+	
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9000
+	
+# Ticket de Notificación
+### SPA
+
+	Saludos,
+
+	En el día de hoy detectamos una alarma con respecto a su servicio de Optico Fiber, para asistirle en la reparación de su servicio solicitamos su asistencia. 
+
+	Puede revisar si su "Network Box" esta encendido/conectado a la electricidad; de ser así puede reiniciar el mismo desconectando y reconectandolo de la corriente, luego de 5 minutos si el mismo muestra una luz roja "Alarm" es posible que sea algún problema de comunicación desde nuestra central hacia su equipo y por tal razón podremos proceder a asignar el boleto a el personal de despacho para que envíen personal técnico para solucionar el problema.
+
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9790
+
+
+### ENG
+
+	Greetings,
+	
+	We have detected an alarm in your Optical Fiber service. This alarm responds to a communications problem from our central to your equipment, and for this reason we would like to check the Zhone or DZS Gpon Router installed in your facilities. As soon as we have the data related to the status of the equipment, if it is on or if it has an alarm, we can proceed to assign the ticket to dispatch technical personnel to solve the problem.
+	
+	Support Team
+	Critical Hub Networks Inc.
+	787-728-9790
+	
+	
+# Definitions
+
+## NAT
+
+https://www.comptia.org/content/guides/what-is-network-address-translation
+
+## Double NAT
+
+Double NAT occurs is when you connect your router behind another router creating two different private networks. For example, connecting your NETGEAR router behind a modem/router provided by your ISP. Double NAT does not prevent your devices access to the internet but may cause problems with playing online games, opening a specific service port, connecting to a VPN tunnel, or visiting secure sites with SSL. Also, the devices connected to the first private network may not be able to communicate to the devices connected to the other private network. 
+
+## Modem, Router, ONT
+
+As the name implies, modem(modulator demodulator) is a device that converts the analog RF signal sent over the cable into digital signal (0s and 1s) which can be understood by any digital device (such as a computer, phone etc.). The modem does the exact reverse operation of the above when you send data (i.e. upload) back to the network.
+
+Router is a device which forwards the data packets to the right person(specific IP address/Mac address) on the network. Analogy would be a mail man who knows the addresses of all the houses and drops the right mail at the right destination.
+
+Optical network terminal is a device specific to optic fiber links where a single fiber link can be used to send multiple signals such as TV, phone, internet etc. ONT is basically a multiplexer/de multiplexer which can combine or separate multiple types of signals so that they all can use the same physical optic cable.
+
+## Bridge vs Access Point
+
+A wireless access point connects users to a network by creating a wireless signal they can use. A bridge, in contrast, connects separate networks —your preexisting wireless home network to all of the devices connected to the bridge.
+
+[bridge and access point ](http://blog.dlink.com/the-difference-between-bridges-and-access-points/#:~:text=The%20distinction%20is%20important%3A%20A,devices%20connected%20to%20the%20bridge)
+
+[netgear router vs ap mode](https://kb.netgear.com/000061927/What-is-the-difference-between-router-mode-and-AP-mode)
+
+## DHCP Lease
+
+A DHCP lease is a temporary assignment of an IP address to a device on the network. When using DHCP to manage a pool of IP addresses, each client served on the network is only “renting” its IP address. Thus, IP addresses managed by a DHCP server are only assigned for a limited period of time.
+
+# Spam Calls
+
+	Saludos,
+
+	Adjunto algunos enlaces oficiales que pueden ser utilizados para reportar llamadas identificadas como spam o para registrar números telefónicos comerciales:
+
+	T-Mobile – Reportar llamadas identificadas incorrectamente como spam:
+	https://callreporting.t-mobile.com/
+
+	T-Mobile – Branded Calling:
+	https://www.t-mobile.com/support/plans-features/consumer-versus-branded-calling
+
+	Free Caller Registry – Registro de números telefónicos comerciales:
+	https://www.freecallerregistry.com/fcr/
+
+	Estos recursos pueden ayudar a registrar los números comerciales y a reportar casos en los que una llamada legítima sea identificada incorrectamente como spam.
+
+	Cordialmente,
+	Support Team
+</script>
+<script>
+/* Docs tab.
+   Reads the markdown notes embedded above and shows them as documentation pages.
+   - Tab-indented text in the notes is an email: it gets a Copy button, a language switch and fill-in fields.
+   - Text that is not indented is reference material and is shown as a normal page.
+   - SPA / ESP / ENG sub-headings are the two languages of one email. An untitled heading starts another email.
+   Every "# Heading" is a page, except the ones in PARENT, which are sections of another page. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var source = $('tpl-source');
+  if (!source) return;
+
+  var SKIP = /^(optico fiber - map of content|https?:\/\/|customer service quick links|tech support quick links)/i;
+  var GROUPS = { 'customer service': 'Customer Service', 'tech support': 'Tech Support' };
+  var ORDER = ['Reference', 'Customer Service', 'Tech Support'];
+  var REFERENCE = /^(fees|definitions|routers)/i;
+  var OWN_PAGE = { 'ip geolocation': true };
+  var PARENT = {
+    'no answer': 'Citas', 'reminder': 'Citas',
+    'cancel xgs upgrade': 'XGS Upgrade',
+    'subscription': 'Transfers', 'confirm': 'Transfers', 'wrong address': 'Transfers',
+    'instruciones portabilidad': 'Portabilidad', 'fecha completacion': 'Portabilidad',
+    'portabilidad completada': 'Portabilidad', 'portabilidad incompleta': 'Portabilidad',
+    'servicio avanzado de telefonia': 'Telefonia',
+    'residential - down/service check': 'Field Service', 'comercial - down/service check': 'Field Service',
+    'ticket de averia culminada': 'Averias', 'ticket de reparacion': 'Averias', 'ticket de notificaci\u00f3n': 'Averias'
+  };
+  // Names for the second, untitled email under a heading.
+  var SECOND = {
+    'Estimado': 'En desarrollo', 'Cancel': 'Solicitud por voicemail', 'Baterias': 'Costo de baterias',
+    'Static IP': 'Costo de IP estatico', 'Network Box Access': 'Red inalambrica',
+    'Portabilidad Incompleta': 'Seccion 5 en blanco', 'Servicio Avanzado de Telefonia': 'Servicio procesado'
+  };
+
+  // ---- text helpers ----
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // Same length as the input (accents become plain letters), so match positions can be used on the original.
+  function norm(s) { return s.normalize('NFC').replace(/[^\x00-\x7f]/g, function (c) { return c.normalize('NFD').charAt(0); }).toLowerCase(); }
+  function slug(s) { return norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function langOf(text) {
+    var t = ' ' + text.toLowerCase().replace(/\s+/g, ' ') + ' ';
+    var es = (t.match(/ (de|que|la|el|su|para|con|por|una|usted|favor|saludos,?|cordialmente,?)(?= )/g) || []).length;
+    var en = (t.match(/ (the|you|your|to|and|we|please|of|for|with|greetings,?|regards,?)(?= )/g) || []).length;
+    return en > es ? 'en' : 'es';
+  }
+  function cleanMail(lines) {
+    return lines.map(function (l) { return l.replace(/^(\t| {4})/, '').replace(/\s+$/, ''); }).join('\n')
+      .replace(/\[\]\([^)]*\)/g, '')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, txt, url) { return /^(https?:\/\/|www\.)/.test(txt) ? txt : txt + ' (' + url + ')'; })
+      .replace(/\*\*(.+?)\*\*/g, '$1').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  // ---- notes -> pages ----
+  function parse(md) {
+    var pages = [], group = 'Reference', page = null, sec = null;
+    function getPage(title) {
+      var m = /^(.*?)\s*\((Updated .*)\)$/.exec(title), t = m ? m[1] : title;
+      var g = REFERENCE.test(t) ? 'Reference' : group;
+      for (var i = 0; i < pages.length; i++) if (pages[i].title === t && pages[i].group === g) return pages[i];
+      var p = { title: t, updated: m ? m[2] : '', group: g, raw: [], sections: [] };
+      pages.push(p);
+      return p;
+    }
+    md.replace(/\r/g, '').split('\n').forEach(function (line) {
+      var m = /^(#{1,6})\s*(.*?)\s*$/.exec(line);
+      if (!m) { if (sec) sec.blocks[sec.blocks.length - 1].lines.push(line); return; }
+      var level = m[1].length, text = m[2], key = text.toLowerCase();
+      if (/^(spa|esp|eng)$/.test(key)) { if (sec) sec.blocks.push({ lang: key === 'eng' ? 'en' : 'es', lines: [] }); return; }
+      if (!text) { if (sec) sec.blocks.push({ lang: null, untitled: true, lines: [] }); return; }
+      if (level === 1 && GROUPS[key]) { group = GROUPS[key]; page = sec = null; return; }
+      if (SKIP.test(text)) { sec = null; return; }
+      if (level === 1) page = getPage(key === 'orientacion' && page && page.title === 'Transfers' ? 'Transfers' : PARENT[key] || text);
+      else if (OWN_PAGE[key] || !page) page = getPage(text);
+      sec = { title: /\(Updated /.test(text) ? page.title : text, blocks: [{ lang: null, lines: [] }] };
+      page.raw.push(sec);
+    });
+
+    pages.forEach(function (p) {
+      var used = {};
+      function add(title, data) {
+        var s = slug(title), id = s, n = 2;
+        while (used[id]) id = s + '-' + n++;
+        used[id] = true;
+        data.title = title; data.slug = id; data.page = p;
+        p.sections.push(data);
+      }
+      p.raw.forEach(function (r) {
+        var ref = [], mails = [], last = null;
+        r.blocks.forEach(function (b) {
+          var full = b.lines.filter(function (l) { return l.trim(); });
+          if (!full.length) return;
+          var indented = full.filter(function (l) { return /^(\t| {4})/.test(l); }).length;
+          if (indented * 2 <= full.length) { ref = ref.concat(b.lines, ['']); return; }
+          var text = cleanMail(b.lines), lang = b.lang || langOf(text), to = null;
+          if (b.untitled) { if (last && last.untitled && !last[lang]) to = last; }
+          else to = mails.filter(function (v) { return !v[lang]; })[0];
+          if (!to) { to = { untitled: b.untitled }; mails.push(to); }
+          to[lang] = text; last = to;
+        });
+        if (ref.length) add(r.title, { ref: ref.join('\n').trim() });
+        mails.forEach(function (v, i) {
+          add(i ? (SECOND[r.title] || r.title + ' (' + (i + 1) + ')') : r.title, { es: v.es || '', en: v.en || '', values: {} });
+        });
+      });
+      delete p.raw;
+    });
+    pages = pages.filter(function (p) { return p.sections.length; });
+    pages.sort(function (a, b) { return ORDER.indexOf(a.group) - ORDER.indexOf(b.group); });
+    var seen = {};
+    pages.forEach(function (p) {
+      p.slug = slug(p.title);
+      if (seen[p.slug]) p.slug = slug(p.group) + '-' + p.slug;
+      seen[p.slug] = true;
+    });
+    return pages;
+  }
+
+  // ---- reference text -> HTML ----
+  function inline(s) {
+    var out = '', re = /\[([^\]]+)\]\((https?:[^)]+)\)|(https?:\/\/[^\s)]+)|\*\*(.+?)\*\*/g, last = 0, m;
+    while ((m = re.exec(s))) {
+      out += esc(s.slice(last, m.index));
+      out += m[4] ? '<b>' + esc(m[4]) + '</b>' : '<a href="' + esc(m[2] || m[3]) + '" target="_blank" rel="noopener">' + esc((m[1] || m[3]).trim()) + '</a>';
+      last = m.index + m[0].length;
+    }
+    return out + esc(s.slice(last));
+  }
+  function table(rows) {
+    rows = rows.filter(function (l) { return !/^\s*\|[\s\-|:]+\|?\s*$/.test(l); })
+      .map(function (l) { return l.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return inline(c.trim()); }); });
+    return '<table class="docs-table"><thead><tr><th>' + rows[0].join('</th><th>') + '</th></tr></thead><tbody>' +
+      rows.slice(1).map(function (r) { return '<tr><td>' + r.join('</td><td>') + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+  function refHtml(text) {
+    var html = '', links = [];
+    function flush() { if (links.length) html += '<ul>' + links.join('') + '</ul>'; links = []; }
+    text.split(/\n\s*\n/).forEach(function (block) {
+      var l = block.split('\n').filter(function (x) { return x.trim(); });
+      if (!l.length) return;
+      // "Asus as AP:" followed by its address becomes one link
+      if (l.length > 1 && /:\s*$/.test(l[0]) && /^https?:\/\/\S+\s*$/.test(l[1])) {
+        var url = l[1].trim(), rest = l.slice(2).map(inline).join('<br>');
+        links.push('<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(l[0].replace(/:\s*$/, '')) + '</a> <span>' +
+          esc(url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</span>' + (rest ? '<br>' + rest : '') + '</li>');
+        return;
+      }
+      flush();
+      if (l.length > 1 && l.every(function (x) { return /^\s*\|/.test(x); })) { html += table(l); return; }
+      if (l.length > 1 && l.every(function (x) { return /^[A-Z]{1,3}\s*-\s/.test(x); })) {
+        html += '<table class="docs-table docs-codes"><tbody>' + l.map(function (x) {
+          var m = /^([A-Z]+)\s*-\s*(.*)$/.exec(x);
+          return '<tr><td>' + m[1] + '</td><td>' + inline(m[2]) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+        return;
+      }
+      html += '<p>' + l.map(inline).join('<br>') + '</p>';
+    });
+    flush();
+    return html;
+  }
+
+  // ---- placeholders in emails, e.g. (date and time) or (ADDRESS HERE) ----
+  var PH = /\((date[^)]*|[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1][A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1 ]{2,}[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1])\)/g;
+  var LABELS = { 'date': 'Date', 'direcci\u00f3n incorrecta': 'Wrong address (as submitted)', 'direcci\u00f3n correcta': 'Correct address', 'n\u00famero de cuenta': 'Account number' };
+  function walk(text, fn) {
+    var n = 0, last = 0;
+    text.replace(PH, function (m, inner, at) {
+      var k = inner.toLowerCase().replace('adress', 'address').replace(/\s+here$/, '').trim();
+      if (k === 'insert text') k = 'text ' + (++n);
+      if (k === 'date time') k = 'date and time';
+      fn(text.slice(last, at), m, k);
+      last = at + m.length;
+      return m;
+    });
+    fn(text.slice(last), '', '');
+  }
+  function label(k) { return LABELS[k] || k.charAt(0).toUpperCase() + k.slice(1); }
+  function keysOf(text) {
+    var list = [];
+    walk(text, function (_, m, k) { if (k && list.indexOf(k) < 0) list.push(k); });
+    return list;
+  }
+  function fill(text, values, html) {
+    var out = '';
+    walk(text, function (before, m, k) {
+      out += html ? esc(before) : before;
+      if (!k) return;
+      var v = values[k];
+      out += html ? '<mark class="' + (v ? 'filled' : '') + '">' + esc(v || m) + '</mark>' : (v || m);
+    });
+    return out;
+  }
+  function copyText(s) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s);
+    return new Promise(function (ok, fail) {
+      var ta = document.createElement('textarea');
+      ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      if (done) ok(); else fail();
+    });
+  }
+
+  // ---- email card ----
+  // The chosen language applies to every email, and to the next pages opened.
+  var lang = 'es', cards = [];
+  try { if (localStorage.getItem('monchito-docs-lang') === 'en') lang = 'en'; } catch (e) {}
+
+  function mailCard(sec) {
+    var el = document.createElement('div');
+    el.className = 'mail';
+    el.innerHTML = '<div class="mail-bar"><b></b>' +
+      (sec.es && sec.en ? '<button type="button" class="small" data-lang="es">Espa\u00f1ol</button><button type="button" class="small" data-lang="en">English</button>' : '') +
+      '<button type="button" class="small primary">Copy email</button></div>' +
+      '<div class="mail-fill"></div><div class="mail-text"></div><div class="status" role="status"></div>';
+    var bar = el.querySelector('.mail-bar'), box = el.querySelector('.mail-fill'), body = el.querySelector('.mail-text'), st = el.querySelector('.status');
+    function cur() { return sec[lang] ? lang : (sec.es ? 'es' : 'en'); }
+    function draw() {
+      var l = cur(), text = sec[l], keys = keysOf(text);
+      bar.querySelector('b').textContent = sec.es && sec.en ? 'Email' : 'Email, ' + (/\bsaludos\b/i.test(text) && /\byour\b/i.test(text) ? 'Spanish and English together' : l === 'es' ? 'Spanish only' : 'English only');
+      bar.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
+      body.lang = l; body.innerHTML = fill(text, sec.values, true);
+      st.textContent = '';
+      box.hidden = !keys.length; box.textContent = '';
+      keys.forEach(function (k) {
+        var lab = document.createElement('label'), inp = document.createElement('input');
+        lab.textContent = label(k);
+        inp.type = 'text'; inp.autocomplete = 'off'; inp.value = sec.values[k] || '';
+        inp.oninput = function () { sec.values[k] = inp.value.trim(); body.innerHTML = fill(text, sec.values, true); st.textContent = ''; };
+        lab.appendChild(inp); box.appendChild(lab);
+      });
+    }
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.lang) {
+        var top = b.getBoundingClientRect().top;
+        lang = b.dataset.lang;
+        try { localStorage.setItem('monchito-docs-lang', lang); } catch (err) {}
+        cards.forEach(function (d) { d(); });
+        window.scrollBy(0, b.getBoundingClientRect().top - top);   // keep the clicked email in place
+        return;
+      }
+      var text = sec[cur()], missing = keysOf(text).filter(function (k) { return !sec.values[k]; }).map(label);
+      copyText(fill(text, sec.values, false)).then(function () {
+        st.className = 'status ' + (missing.length ? 'err' : 'ok');
+        st.textContent = missing.length ? 'Copied, but still blank: ' + missing.join(', ') + '.' : 'Copied.';
+      }, function () { st.className = 'status err'; st.textContent = 'Could not copy. Select the text and press Ctrl+C.'; });
+    });
+    draw(); cards.push(draw);
+    return el;
+  }
+
+  // ---- pages ----
+  var pages = parse(source.textContent);
+  var root = $('docs-root'), side = $('docs-side'), main = $('docs-main'), toc = $('docs-toc');
+  var current = null, drawn = false, open = {};
+  function href(p, s) { return '#docs' + (p ? '/' + p.slug + (s ? '/' + s.slug : '') : ''); }
+  function link(to, text, cls) {
+    var a = document.createElement('a');
+    a.href = to; a.textContent = text;
+    if (cls) a.className = cls;
+    return a;
+  }
+
+  function drawSide() {
+    side.textContent = '';
+    var home = link(href(), 'Overview');
+    if (!current) home.setAttribute('aria-current', 'page');
+    side.appendChild(home);
+    ORDER.forEach(function (g) {
+      var b = document.createElement('button'), box = document.createElement('div');
+      b.type = 'button'; b.className = 'docs-cat'; b.textContent = g;
+      b.setAttribute('aria-expanded', open[g] ? 'true' : 'false');
+      box.className = 'docs-sub'; box.hidden = !open[g];
+      b.onclick = function () { open[g] = !open[g]; box.hidden = !open[g]; b.setAttribute('aria-expanded', open[g] ? 'true' : 'false'); };
+      pages.forEach(function (p) {
+        if (p.group !== g) return;
+        var a = link(href(p), p.title);
+        if (p === current) a.setAttribute('aria-current', 'page');
+        box.appendChild(a);
+      });
+      side.appendChild(b); side.appendChild(box);
+    });
+  }
+
+  function drawHome() {
+    main.innerHTML = '<h1 tabindex="-1">Docs</h1><div class="docs-ref"><p>Email templates, fees and reference notes for Optico Fiber support.</p></div>';
+    ORDER.forEach(function (g) {
+      var h = document.createElement('h2'), ul = document.createElement('ul');
+      h.textContent = g; ul.className = 'docs-home';
+      pages.forEach(function (p) {
+        if (p.group !== g) return;
+        var li = document.createElement('li');
+        li.appendChild(link(href(p), p.title)); ul.appendChild(li);
+      });
+      main.appendChild(h); main.appendChild(ul);
+    });
+  }
+
+  function drawPage(p) {
+    main.innerHTML = '<div class="docs-crumb"><a href="#docs">Docs</a> / ' + esc(p.group) + '</div><h1 tabindex="-1">' + esc(p.title) + '</h1>' +
+      (p.updated ? '<div class="docs-updated">' + esc(p.updated) + '</div>' : '');
+    var listed = [];
+    p.sections.forEach(function (s, i) {
+      var el = document.createElement('section');
+      el.id = 'doc-' + s.slug;
+      if (i || s.title !== p.title) {
+        var h = document.createElement('h2'), a = link(href(p, s), '#', 'docs-hash');
+        a.setAttribute('aria-label', 'Link to ' + s.title);
+        h.textContent = s.title; h.appendChild(a); el.appendChild(h);
+        listed.push(s);
+      }
+      if (s.ref) {
+        var r = document.createElement('div');
+        r.className = 'docs-ref'; r.innerHTML = refHtml(s.ref); el.appendChild(r);
+      } else el.appendChild(mailCard(s));
+      main.appendChild(el);
+    });
+    if (listed.length > 1) {
+      toc.innerHTML = '<b>On this page</b>';
+      listed.forEach(function (s) { var a = link(href(p, s), s.title); a.dataset.sec = s.slug; toc.appendChild(a); });
+    }
+    var i = pages.indexOf(p), nav = document.createElement('nav');
+    nav.className = 'docs-pager'; nav.setAttribute('aria-label', 'Previous and next page');
+    [[pages[i - 1], 'Previous', 'prev'], [pages[i + 1], 'Next', 'next']].forEach(function (x) {
+      if (!x[0]) return;
+      var a = link(href(x[0]), '', x[2]);
+      a.innerHTML = '<span>' + x[1] + '</span>' + esc(x[0].title);
+      nav.appendChild(a);
+    });
+    main.appendChild(nav);
+  }
+
+  function markToc() {
+    var links = toc.querySelectorAll('a'), on = null;
+    links.forEach(function (a) {
+      var s = $('doc-' + a.dataset.sec);
+      if (s && (!on || s.getBoundingClientRect().top < 120)) on = a;
+    });
+    links.forEach(function (a) { a.classList.toggle('on', a === on); });
+  }
+
+  // The address holds the open page (#docs/citas/reminder), so Back, reload and bookmarks work.
+  function route(first) {
+    var h = location.hash.slice(1).split('/');
+    if (h[0] !== 'docs') return;
+    var p = pages.filter(function (x) { return x.slug === h[1]; })[0] || null;
+    var changed = !drawn || p !== current;
+    if (changed) {
+      current = p; drawn = true; cards = []; toc.textContent = '';
+      if (p) { open[p.group] = true; drawPage(p); } else drawHome();
+      drawSide(); closeMenu();
+    }
+    var target = h[2] && $('doc-' + h[2]);
+    if (target) target.scrollIntoView();
+    else if (first !== true) {
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView();
+      if (changed) main.querySelector('h1').focus({ preventScroll: true });
+    }
+    markToc();
+  }
+  function closeMenu() { root.classList.remove('menu-open'); $('docs-menu').setAttribute('aria-expanded', 'false'); }
+  $('docs-menu').onclick = function () { this.setAttribute('aria-expanded', root.classList.toggle('menu-open') ? 'true' : 'false'); };
+  window.addEventListener('hashchange', route);
+  window.addEventListener('scroll', markToc, { passive: true });
+  // Coming back to the tab reopens the page that was being read.
+  $('tab-docs').addEventListener('docs-open', function () {
+    if (current) history.replaceState(null, '', href(current));
+    if (!drawn) route(true);
+  });
+  document.addEventListener('DOMContentLoaded', function () { route(true); });
+
+  // ---- search ----
+  var q = $('docs-q'), results = $('docs-results'), pick = 0;
+  var index = [];
+  pages.forEach(function (p) {
+    p.sections.forEach(function (s) {
+      var body = (s.ref || [s.es, s.en].filter(Boolean).join('\n')).normalize('NFC').replace(/\s+/g, ' ');
+      index.push({ page: p, sec: s, body: body, title: norm(p.title + ' ' + s.title), hay: norm(body) });
+    });
+  });
+  function search(text) {
+    var words = norm(text.trim()).split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    return index.map(function (x, i) {
+      var score = 0;
+      for (var w = 0; w < words.length; w++) {
+        if (x.title.indexOf(words[w]) >= 0) score += 10;
+        else if (x.hay.indexOf(words[w]) >= 0) score += 1;
+        else return null;
+      }
+      return { x: x, score: score, i: i, words: words };
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score || a.i - b.i; }).slice(0, 12);
+  }
+  function snippet(x, words) {
+    var at = -1, len = 0;
+    words.some(function (w) { at = x.hay.indexOf(w); len = w.length; return at >= 0; });
+    if (at < 0) return esc(x.body.slice(0, 110));
+    var from = Math.max(0, at - 35);
+    return (from ? '\u2026' : '') + esc(x.body.slice(from, at)) + '<mark>' + esc(x.body.slice(at, at + len)) + '</mark>' + esc(x.body.slice(at + len, at + 90));
+  }
+  function drawResults() {
+    var found = search(q.value);
+    results.hidden = !q.value.trim(); results.textContent = ''; pick = 0;
+    if (!found.length) { results.innerHTML = '<p>Nothing found. Try a shorter word.</p>'; return; }
+    found.forEach(function (f, i) {
+      var p = f.x.page, s = f.x.sec, a = link(href(p, s), p.title + (s.title === p.title ? '' : ' / ' + s.title), i ? '' : 'on');
+      var sp = document.createElement('span');
+      sp.innerHTML = snippet(f.x, f.words);
+      a.appendChild(sp); a.onclick = closeSearch;
+      results.appendChild(a);
+    });
+  }
+  function closeSearch() { q.value = ''; results.hidden = true; }
+  q.addEventListener('input', drawResults);
+  q.addEventListener('keydown', function (e) {
+    var a = results.querySelectorAll('a');
+    if (e.key === 'Escape') { closeSearch(); return; }
+    if (results.hidden || !a.length) return;
+    if (e.key === 'Enter') { e.preventDefault(); a[pick].click(); q.blur(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    a[pick].classList.remove('on');
+    pick = (pick + (e.key === 'ArrowDown' ? 1 : a.length - 1)) % a.length;
+    a[pick].classList.add('on'); a[pick].scrollIntoView({ block: 'nearest' });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.docs-search')) results.hidden = true; });
+  document.addEventListener('keydown', function (e) {
+    if ($('view-docs').hidden) return;
+    var typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) { e.preventDefault(); q.focus(); q.select(); }
+  });
+
+  window.__docs = { pages: pages, search: search };
+})();
+</script>
+<script>
+(function () {
+  var THEMES = [['', 'Default'], ['milkshake', 'Milkshake'], ['bliss', 'Bliss']];
+  var root = document.documentElement, btn = document.getElementById('theme-btn'), name = document.getElementById('theme-name');
+  function index() {
+    var t = root.getAttribute('data-theme') || '';
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === t) return i;
+    return 0;
+  }
+  function label() {
+    var i = index();
+    name.textContent = THEMES[i][1];
+    btn.title = 'Switch to ' + THEMES[(i + 1) % THEMES.length][1];
+  }
+  btn.addEventListener('click', function () {
+    var next = THEMES[(index() + 1) % THEMES.length][0];
+    if (next) root.setAttribute('data-theme', next); else root.removeAttribute('data-theme');
+    try { if (next) localStorage.setItem('monchito-theme', next); else localStorage.removeItem('monchito-theme'); } catch (e) {}
+    label();
+  });
+  label();
+})();
+</script>
 </body></html>
