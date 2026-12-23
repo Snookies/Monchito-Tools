@@ -326,13 +326,37 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
 [data-theme="bliss"] .theme-dots i:nth-child(1) { background: #555657; }
 [data-theme="bliss"] .theme-dots i:nth-child(2) { background: #f5d1c8; }
 [data-theme="bliss"] .theme-dots i:nth-child(3) { background: #555657; }
+/* Milkshake Dark: like the real dark kit, every key is navy and only its symbol is colored */
+:root[data-theme="milkshake-dark"] {
+  --bg: #1a2333; --surface: #232e43; --fg: #ffffff; --muted: #b3bccb; --line: #435069;
+  --accent: #57cfed; --accent-fg: #1a2333; --accent-soft: #1a2333;
+  --manual: #34394a; --manual-line: #b5b47c; --ok: #6ee4d0; --ok-soft: #1a2333;
+  --err: #f492a7; --err-soft: #1a2333; --err-ink: #fbd0da;
+  --brand: #f2a88b; --brand-soft: #1a2333; --chip: #1a2333;
+  color-scheme: dark;
+}
+[data-theme="milkshake-dark"] button:not(.tab):not(.document-tab):not(.docs-cat):not(.lang-btn) { background: #232e43; box-shadow: inset 0 -3px 0 #1a2333; }
+[data-theme="milkshake-dark"] button.primary { color: #6ee4d0; border-color: #6ee4d0; }
+[data-theme="milkshake-dark"] :is(#btn-clear, #btn-notice-clear, #c-clear, #p-clear) { color: #f7f59a; }
+[data-theme="milkshake-dark"] button[aria-pressed="true"]:not(.lang-btn) { color: var(--accent); }
+[data-theme="milkshake-dark"] .lang-btn.active, [data-theme="milkshake-dark"] .instruction-pdf-tabs .small.active { background: #232e43; color: #f2a88b; }
+[data-theme="milkshake-dark"] .tab[aria-selected="true"] { background: #232e43; color: var(--key); border-bottom-color: var(--key); border-radius: 6px 6px 0 0; }
+[data-theme="milkshake-dark"] #tab-customer { --key: #f492a7; }
+[data-theme="milkshake-dark"] #tab-notice { --key: #f7f59a; }
+[data-theme="milkshake-dark"] #tab-credit { --key: #6ee4d0; }
+[data-theme="milkshake-dark"] #tab-portability { --key: #57cfed; }
+[data-theme="milkshake-dark"] #tab-docs { --key: #ba92dc; }
+[data-theme="milkshake-dark"] ::placeholder { color: var(--muted); opacity: .75; font-style: italic; }
+[data-theme="milkshake-dark"] .theme-dots i:nth-child(1) { background: #f492a7; }
+[data-theme="milkshake-dark"] .theme-dots i:nth-child(2) { background: #f7f59a; }
+[data-theme="milkshake-dark"] .theme-dots i:nth-child(3) { background: #6ee4d0; }
 </style>
 <script>
 // Apply the saved theme before the page is drawn, so it does not flash the default colors.
 (function () {
   try {
     var t = localStorage.getItem('monchito-theme');
-    if (t === 'milkshake' || t === 'bliss') document.documentElement.setAttribute('data-theme', t);
+    if (t === 'milkshake' || t === 'milkshake-dark' || t === 'bliss') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 })();
 </script>
@@ -3618,7 +3642,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
 </script>
 <script>
 (function () {
-  var THEMES = [['', 'Default'], ['milkshake', 'Milkshake'], ['bliss', 'Bliss']];
+  var THEMES = [['', 'Default'], ['milkshake', 'Milkshake'], ['milkshake-dark', 'Milkshake Dark'], ['bliss', 'Bliss']];
   var root = document.documentElement, btn = document.getElementById('theme-btn'), name = document.getElementById('theme-name');
   function index() {
     var t = root.getAttribute('data-theme') || '';
