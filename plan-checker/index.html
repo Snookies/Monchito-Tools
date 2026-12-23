@@ -118,13 +118,31 @@
   .theme-dots i:nth-child(2) { background:#fff6e0; } .theme-dots i:nth-child(3) { background:#f47721; }
   [data-theme="milkshake"] .theme-dots i { background:#f492a7; } [data-theme="milkshake"] .theme-dots i:nth-child(2) { background:#f7f59a; } [data-theme="milkshake"] .theme-dots i:nth-child(3) { background:#6ee4d0; }
   [data-theme="bliss"] .theme-dots i { background:#555657; } [data-theme="bliss"] .theme-dots i:nth-child(2) { background:#f5d1c8; }
+  /* Milkshake Dark: every key is navy and only its text is colored */
+  :root[data-theme="milkshake-dark"] {
+    --bg:#1a2333; --card:#232e43; --ink:#fff; --mute:#b3bccb; --line:#435069; --head:#1f293c;
+    --accent:#57cfed; --accent-fg:#1a2333; --accent-soft:#1a2333;
+    --yes:#f492a7; --yesbg:#1a2333; --yesline:#f492a7;
+    --no:#6ee4d0; --nobg:#1a2333; --noline:#6ee4d0;
+    --eth:#ba92dc; --ethbg:#1a2333;
+    color-scheme: dark;
+  }
+  [data-theme="milkshake-dark"] [role=tab][aria-selected=true] { background:#232e43; border-color:var(--key); color:var(--key); border-radius:6px 6px 0 0; }
+  [data-theme="milkshake-dark"] #t-calc { --key:#f492a7; }
+  [data-theme="milkshake-dark"] #t-zh { --key:#f7f59a; }
+  [data-theme="milkshake-dark"] #t-pl { --key:#6ee4d0; }
+  [data-theme="milkshake-dark"] :is(.theme-btn, .toggle button) { box-shadow:inset 0 -3px 0 #1a2333; }
+  [data-theme="milkshake-dark"] .toggle button[aria-pressed=true] { background:#232e43; color:#6ee4d0; border:1px solid #6ee4d0; }
+  [data-theme="milkshake-dark"] #reset { color:#f7f59a; }
+  [data-theme="milkshake-dark"] ::placeholder { color:var(--mute); opacity:.75; font-style:italic; }
+  [data-theme="milkshake-dark"] .theme-dots i { background:#f492a7; } [data-theme="milkshake-dark"] .theme-dots i:nth-child(2) { background:#f7f59a; } [data-theme="milkshake-dark"] .theme-dots i:nth-child(3) { background:#6ee4d0; }
 </style>
 <script>
 // Apply the saved theme before the page is drawn, so it does not flash the default colors.
 (function () {
   try {
     var t = localStorage.getItem('monchito-theme');
-    if (t === 'milkshake' || t === 'bliss') document.documentElement.setAttribute('data-theme', t);
+    if (t === 'milkshake' || t === 'milkshake-dark' || t === 'bliss') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 })();
 </script>
@@ -393,7 +411,7 @@ fillZ(); fillPlans(); renderPlans(); render(); tabFromHash();
 </script>
 <script>
 (function () {
-  var THEMES = [['', 'Default'], ['milkshake', 'Milkshake'], ['bliss', 'Bliss']];
+  var THEMES = [['', 'Default'], ['milkshake', 'Milkshake'], ['milkshake-dark', 'Milkshake Dark'], ['bliss', 'Bliss']];
   var root = document.documentElement, btn = document.getElementById('theme-btn'), name = document.getElementById('theme-name');
   function index() {
     var t = root.getAttribute('data-theme') || '';
