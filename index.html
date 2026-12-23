@@ -909,8 +909,8 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
   function fitAll() { cardsEl.querySelectorAll('textarea').forEach(fit); }
 
   function mailCard(g) {
-    var id = g.notices.map(function (d) { return d.key; }).join('\n');
     var mail = build(g.notices);
+    var id = g.name + '\n' + mail.es;   // a hand edit is kept only while the notices behind it say the same
     var el = make('div', 'mail'), bar = make('div', 'mail-bar'), st = make('div', 'status');
     st.setAttribute('role', 'status');
     bar.appendChild(make('b', '', g.name + ', ' + plural(g.notices.length, 'notice')));
@@ -1059,7 +1059,17 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
     mode = b.dataset.mode;
     generate();
   });
-  noticeEl.addEventListener('paste', function () { setTimeout(function () { if (noticeEl.value.trim()) generate(); }, 0); });
+  // Any change in the box (typing, pasting, deleting, undo) updates the emails after a short pause.
+  var inputTimer;
+  noticeEl.addEventListener('input', function () {
+    clearTimeout(inputTimer);
+    inputTimer = setTimeout(function () {
+      if (noticeEl.value.trim()) { generate(); return; }
+      found = []; mode = 'ip';
+      render();
+      setStatus('');
+    }, 150);
+  });
 
   $('tab-notice').addEventListener('click', function () {
     lang = getLang();
