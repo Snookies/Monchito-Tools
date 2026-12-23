@@ -110,10 +110,6 @@ button.small { padding: 5px 10px; font-size: 12px; }
 .tab { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 12px; margin-bottom: -1px; color: var(--muted); }
 .tab:hover { color: var(--fg); border-color: transparent; }
 .tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
-textarea.email { min-height: 270px; font-family: var(--font-body); font-size: 13.5px; }
-#notice { min-height: 300px; }
-.mail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.mail-head label { font-weight: 600; font-size: 13px; }
 dl.facts { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 10px; margin: 0; font-size: 13px; }
 dl.facts dt { color: var(--muted); }
 dl.facts dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; }
@@ -273,6 +269,15 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
   .docs-main { padding: 16px; }
   .docs-home { columns: 1; }
 }
+/* Copyright Notice tab: the emails use the same box as the Docs emails */
+#notice { display: block; min-height: 300px; }
+.notice-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.notice-mode button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.notice-mode .hint { flex-basis: 100%; }
+#notice-cards { display: flex; flex-direction: column; gap: 16px; }
+#notice-cards:empty { display: none; }
+#notice-cards .mail-text { display: block; min-height: 0; border: 0; border-radius: 0; resize: none; overflow: hidden; font-family: var(--font-body); font-size: 14px; }
+#notice-cards .mail-text:focus-visible { outline-offset: -2px; }
 /* ---- Themes: default (above), Milkshake, Bliss ----
    Milkshake follows the device's light/dark setting (white base / navy base), like the default theme. */
 :root[data-theme="milkshake"] {
@@ -395,24 +400,27 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
 
   <div class="grid" id="view-notice" role="tabpanel" aria-labelledby="tab-notice" hidden>
     <section class="panel" aria-labelledby="h-notice">
-      <h2 id="h-notice"><span>Copyright notice</span></h2>
-      <textarea id="notice" spellcheck="false" placeholder="Paste one or more notices here (ACNS XML). Several notices for the same customer are combined into one email."></textarea>
+      <h2 id="h-notice"><span>Copyright notices</span></h2>
+      <textarea id="notice" spellcheck="false" aria-labelledby="h-notice" placeholder="Paste one or more notices here (ACNS XML), one after another."></textarea>
       <div class="actions">
         <button class="primary" id="btn-gen" type="button">Write emails</button>
         <button id="btn-notice-clear" type="button">Clear</button>
-        <span class="status" id="notice-status" role="status" aria-live="polite"></span>
       </div>
-      <div class="divider">Extracted from the notice</div>
-      <div id="facts"><p class="hint">The fields found in the notice appear here. Check them against the original.</p></div>
+      <div class="status" id="notice-status" role="status" aria-live="polite"></div>
+      <div class="divider">Extracted from the notices</div>
+      <p class="hint" id="facts-hint">The fields found in each notice appear here. Check them against the original.</p>
+      <div id="facts"></div>
     </section>
 
     <section class="panel" aria-labelledby="h-mail">
       <h2 id="h-mail"><span>Emails</span></h2>
-      <div class="mail-head"><label for="mail-es">Español</label><button class="small" id="copy-es" type="button">Copy</button></div>
-      <textarea id="mail-es" class="email" spellcheck="false"></textarea>
-      <div class="mail-head"><label for="mail-en">English</label><button class="small" id="copy-en" type="button">Copy</button></div>
-      <textarea id="mail-en" class="email" spellcheck="false"></textarea>
-      <p class="hint">The emails can be edited before copying. The file name is left out of them. Case ID, port, timestamp and hash are shown at left for your records.</p>
+      <div class="notice-mode" id="notice-mode" role="group" aria-label="How to split the emails" hidden>
+        <button type="button" class="small" data-mode="ip">One email per IP address</button>
+        <button type="button" class="small" data-mode="all">One email for all</button>
+        <span class="hint">Use one email for all only if every IP address belongs to the same customer.</span>
+      </div>
+      <div id="notice-cards"></div>
+      <p class="hint" id="notice-mail-hint"></p>
     </section>
   </div>
 
@@ -723,16 +731,15 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
   });
 
   // --- Copyright notice ---
-  var noticeEl = $('notice'), esEl = $('mail-es'), enEl = $('mail-en');
-  var factsEl = $('facts'), statusEl = $('notice-status');
-  var factsHint = factsEl.innerHTML;
-  var statusTimer;
+  var noticeEl = $('notice'), factsEl = $('facts'), statusEl = $('notice-status');
+  var cardsEl = $('notice-cards'), modeEl = $('notice-mode');
+  var found = [];        // notices read from the box
+  var mode = 'ip';       // 'ip': one email per IP address, 'all': one email for everything
+  var edits = {};        // emails changed by hand, kept while more notices are added
 
-  function setStatus(msg, kind, sticky) {
+  function setStatus(msg, kind) {
     statusEl.textContent = msg;
     statusEl.className = 'status' + (kind ? ' ' + kind : '');
-    clearTimeout(statusTimer);
-    if (msg && !sticky) statusTimer = setTimeout(function () { statusEl.textContent = ''; statusEl.className = 'status'; }, 4000);
   }
 
   function one(parent, name) {
@@ -743,18 +750,23 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
     return el ? el.textContent.trim() : '';
   }
 
-  // A paste can hold several notices (several emails, or one email with several XML blocks).
-  // Each <Infringement>…</Infringement> block is parsed on its own; repeats of the same Case ID are dropped.
+  // The box can hold any number of notices, with email text around them.
+  // Each <Infringement>…</Infringement> block is read on its own, so one cut-off notice does not spoil the next.
   function parseNotices(raw) {
-    var blocks = raw.match(/<Infringement[\s>][\s\S]*?<\/Infringement>/g);
-    if (!blocks) return { kind: 'unrecognized' };
-    var notices = [], bad = 0, dupes = 0, seen = {};
-    blocks.forEach(function (b) {
-      var d = parseNotice(b);
+    // Some mail programs show the XML as escaped text (&lt;Infringement …&gt;).
+    raw = raw.replace(/&lt;(?:[\w-]+:)?Infringement(?=\s|&gt;)[\s\S]*?&lt;\/(?:[\w-]+:)?Infringement\s*&gt;/g, function (b) {
+      return b.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    });
+    var starts = raw.split(/(?=<(?:[\w-]+:)?Infringement[\s>])/).filter(function (p) { return /^<(?:[\w-]+:)?Infringement[\s>]/.test(p); });
+    if (!starts.length) return { kind: 'unrecognized' };
+    var notices = [], bad = 0, dupes = 0, seen = Object.create(null);
+    starts.forEach(function (p) {
+      var b = p.match(/^[\s\S]*?<\/(?:[\w-]+:)?Infringement\s*>/);
+      var d = b ? parseNotice(b[0]) : { kind: 'badxml' };
       if (d.kind !== 'ok') { bad++; return; }
-      var key = d.caseId || (d.ip + '|' + d.time + '|' + d.items.map(function (it) { return it.title; }).join('|'));
-      if (seen[key]) { dupes++; return; }
-      seen[key] = true;
+      d.key = d.ip + '|' + (d.caseId || d.time + '|' + d.items.map(function (it) { return it.title + it.hash; }).join('|'));
+      if (seen[d.key]) { dupes++; return; }
+      seen[d.key] = true;
       notices.push(d);
     });
     if (!notices.length) return { kind: 'badxml' };
@@ -762,7 +774,7 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
   }
 
   function uniq(list) {
-    var out = [], seen = {};
+    var out = [], seen = Object.create(null);
     list.forEach(function (v) { var k = v.toLowerCase(); if (v && !seen[k]) { seen[k] = true; out.push(v); } });
     return out;
   }
@@ -774,6 +786,9 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
 
   function parseNotice(raw) {
     var doc = new DOMParser().parseFromString(raw, 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) {   // often just a bare "&" in a title
+      doc = new DOMParser().parseFromString(raw.replace(/&(?!(?:#\d+|#x[\da-f]+|amp|lt|gt|quot|apos);)/gi, '&amp;'), 'application/xml');
+    }
     if (doc.getElementsByTagName('parsererror').length) return { kind: 'badxml' };
     var root = doc.documentElement;
     var comp = one(root, 'Complainant'), src = one(root, 'Source');
@@ -855,117 +870,203 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
     return { es: es, en: en };
   }
 
-  function addRow(dl, label, value) {
-    var dt = document.createElement('dt');
-    dt.textContent = label;
-    var dd = document.createElement('dd');
-    if (value) {
-      dd.textContent = value;
-    } else {
-      var s = document.createElement('span');
-      s.className = 'missing';
-      s.textContent = 'not provided';
-      dd.appendChild(s);
+  function make(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+  function isComplete(d) {
+    return d.entity && d.ip && d.proto && d.items.length && d.items.every(function (it) { return it.title; });
+  }
+
+  // One group = one email. Notices without an IP address are never mixed with others.
+  function groupNotices() {
+    if (mode === 'all') return [{ name: 'All notices', notices: found }];
+    var groups = [], byIp = Object.create(null);
+    found.forEach(function (d) {
+      if (d.ip && byIp[d.ip]) { byIp[d.ip].notices.push(d); return; }
+      var g = { name: d.ip || 'No IP address', notices: [d] };
+      if (d.ip) byIp[d.ip] = g;
+      groups.push(g);
+    });
+    return groups;
+  }
+
+  // The language choice is shared with the emails in Docs.
+  function getLang() {
+    try { return localStorage.getItem('monchito-docs-lang') === 'en' ? 'en' : 'es'; } catch (e) { return lang; }
+  }
+  var lang = 'es';
+  lang = getLang();
+
+  function fit(ta) {
+    if (!ta.offsetParent) return;
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+  }
+  function fitAll() { cardsEl.querySelectorAll('textarea').forEach(fit); }
+
+  function mailCard(g) {
+    var id = g.notices.map(function (d) { return d.key; }).join('\n');
+    var mail = build(g.notices);
+    var el = make('div', 'mail'), bar = make('div', 'mail-bar'), st = make('div', 'status');
+    st.setAttribute('role', 'status');
+    bar.appendChild(make('b', '', g.name + ', ' + plural(g.notices.length, 'notice')));
+    [['es', 'Español'], ['en', 'English']].forEach(function (l) {
+      var b = make('button', 'small', l[1]);
+      b.type = 'button'; b.dataset.lang = l[0];
+      b.addEventListener('click', function () {
+        lang = l[0];
+        try { localStorage.setItem('monchito-docs-lang', lang); } catch (e) {}
+        var top = b.getBoundingClientRect().top;
+        cards.forEach(function (draw) { draw(); });
+        window.scrollBy(0, b.getBoundingClientRect().top - top);   // keep the clicked email in place
+      });
+      bar.appendChild(b);
+    });
+    var copy = make('button', 'small primary', 'Copy email');
+    copy.type = 'button';
+    bar.appendChild(copy);
+    var ta = make('textarea', 'mail-text');
+    ta.spellcheck = false;
+    ta.setAttribute('aria-label', 'Email for ' + g.name);
+
+    function note() {
+      var ok = g.notices.every(isComplete);
+      st.className = 'status' + (ok ? '' : ' err');
+      st.textContent = ok ? '' : 'Some fields were not in the notice. Look for ' + NA + ' in the email.';
     }
-    dl.appendChild(dt);
+    function draw() {
+      ta.lang = lang;
+      ta.value = (edits[id] && edits[id][lang] != null) ? edits[id][lang] : mail[lang];
+      bar.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+      note();
+      fit(ta);
+    }
+    ta.addEventListener('input', function () {
+      (edits[id] = edits[id] || {})[lang] = ta.value;
+      note();
+      fit(ta);
+    });
+    copy.addEventListener('click', function () {
+      function done(ok) {
+        var blank = ta.value.indexOf(NA) >= 0;
+        st.className = 'status ' + (ok && !blank ? 'ok' : 'err');
+        st.textContent = !ok ? 'Copy was blocked. Select the text and press Ctrl+C.' : blank ? 'Copied, but it still has ' + NA + '.' : 'Copied.';
+      }
+      function fallback() {
+        ta.focus(); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        done(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(function () { done(true); }, fallback);
+      } else { fallback(); }
+    });
+
+    el.appendChild(bar); el.appendChild(ta); el.appendChild(st);
+    cards.push(draw);
+    return el;
+  }
+  var cards = [];
+
+  function addRow(dl, label, value) {
+    var dd = make('dd', '', value);
+    if (!value) dd.appendChild(make('span', 'missing', 'not provided'));
+    dl.appendChild(make('dt', '', label));
     dl.appendChild(dd);
   }
-
-  function renderFacts(notices) {
-    factsEl.textContent = '';
-    notices.forEach(function (d, i) {
-      if (notices.length > 1) {
-        var h = document.createElement('h3');
-        h.className = 'notice-head';
-        h.textContent = 'Notice ' + (i + 1) + ' of ' + notices.length;
-        factsEl.appendChild(h);
-      }
-      renderOne(d);
-    });
-  }
-
-  function renderOne(d) {
-    var dl = document.createElement('dl');
-    dl.className = 'facts';
-    addRow(dl, 'Case ID', d.caseId);
-    addRow(dl, 'Complainant', d.entity ? d.entity + (d.contact ? ' (' + d.contact + ')' : '') : '');
-    addRow(dl, 'Source IP', d.ip);
-    addRow(dl, 'Port', d.port);
-    addRow(dl, 'Timestamp (UTC)', d.time);
-    addRow(dl, 'Protocol', d.proto);
-    if (!d.items.length) addRow(dl, 'Content', '');
+  function details(d) {
+    var body = make('dl', 'facts');
+    addRow(body, 'Case ID', d.caseId);
+    addRow(body, 'Complainant', d.entity ? d.entity + (d.contact ? ' (' + d.contact + ')' : '') : '');
+    addRow(body, 'Source IP', d.ip);
+    addRow(body, 'Port', d.port);
+    addRow(body, 'Timestamp (UTC)', d.time);
+    addRow(body, 'Protocol', d.proto);
+    if (!d.items.length) addRow(body, 'Content', '');
     d.items.forEach(function (it, i) {
       var n = d.items.length > 1 ? ' ' + (i + 1) : '';
-      addRow(dl, 'Title' + n, it.title);
-      addRow(dl, 'File name' + n, it.file);
-      addRow(dl, 'Hash' + n, it.hash ? (it.hashType ? it.hashType + ': ' : '') + it.hash : '');
+      addRow(body, 'Title' + n, it.title);
+      addRow(body, 'File name' + n, it.file);
+      addRow(body, 'Hash' + n, it.hash ? (it.hashType ? it.hashType + ': ' : '') + it.hash : '');
     });
-    factsEl.appendChild(dl);
+    return body;
+  }
+
+  function render() {
+    var groups = found.length ? groupNotices() : [], n = 0;
+    var ips = uniq(found.map(function (d) { return d.ip; }));
+    cards = [];
+    cardsEl.textContent = ''; factsEl.textContent = '';
+    $('notice-mail-hint').textContent = found.length
+      ? 'You can edit the emails before copying. File names, case IDs and hashes are left out of them; they are shown with the notices for your records.'
+      : 'The emails appear here.';
+    $('facts-hint').hidden = found.length > 0;
+    modeEl.hidden = ips.length < 2;
+    modeEl.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'); });
+    groups.forEach(function (g) {
+      cardsEl.appendChild(mailCard(g));
+      g.notices.forEach(function (d) {
+        n++;
+        if (found.length > 1) factsEl.appendChild(make('h3', 'notice-head', 'Notice ' + n + ' of ' + found.length));
+        factsEl.appendChild(details(d));
+      });
+    });
+    cards.forEach(function (draw) { draw(); });
   }
 
   function generate() {
     var raw = noticeEl.value.trim();
-    if (!raw) { setStatus('Paste the notice first.', 'err', true); return; }
+    if (!raw) { found = []; render(); setStatus('Paste a notice first.', 'err'); return; }
     var res = parseNotices(raw);
     if (res.kind !== 'ok') {
-      esEl.value = '';
-      enEl.value = '';
-      factsEl.innerHTML = factsHint;
+      found = [];
+      render();
       setStatus(res.kind === 'badxml'
         ? 'The XML could not be read. Check that the whole notice was pasted.'
         : 'This does not look like a copyright infringement notice, so no email was written. Abuse, spam and malware notices need a different reply.',
-        'err', true);
+        'err');
       return;
     }
-    var notices = res.notices;
-    renderFacts(notices);
-    var mail = build(notices);
-    esEl.value = mail.es;
-    enEl.value = mail.en;
-
-    var notes = [];
-    if (notices.length > 1) {
-      var titleCount = uniq([].concat.apply([], notices.map(function (d) { return d.items.map(function (it) { return it.title; }); }))).length;
-      notes.push(notices.length + ' notices found, ' + titleCount + (titleCount === 1 ? ' title' : ' different titles') + ' listed.');
-    }
+    found = res.notices;
+    if (uniq(found.map(function (d) { return d.ip; })).length < 2) mode = 'ip';
+    render();
+    var complete = found.every(isComplete);
+    var notes = [plural(found.length, 'notice') + ' read, ' + plural(cards.length, 'email') + ' written.'];
     if (res.dupes) notes.push(res.dupes + ' repeated notice' + (res.dupes > 1 ? 's were' : ' was') + ' skipped.');
-    if (res.bad) notes.push(res.bad + ' notice' + (res.bad > 1 ? 's' : '') + ' could not be read and ' + (res.bad > 1 ? 'were' : 'was') + ' left out. Check the paste.');
-    if (uniq(notices.map(function (d) { return d.ip; })).length > 1) notes.push('The notices name different IP addresses. Make sure they belong to the same customer.');
-    var complete = notices.every(function (d) {
-      return d.entity && d.ip && d.proto && d.items.length && d.items.every(function (it) { return it.title; });
-    });
-    if (!complete) notes.push('Some fields were not in the notice. Look for [no indicado / not provided] in the emails.');
-    var problem = res.bad || !complete || uniq(notices.map(function (d) { return d.ip; })).length > 1;
-    setStatus((notices.length > 1 ? '' : 'Emails written. ') + notes.join(' ') + (problem ? '' : (notes.length ? ' ' : '') + 'Check the extracted fields against the original.'), problem ? 'err' : 'ok', true);
+    if (res.bad) notes.push(plural(res.bad, 'notice') + ' could not be read and ' + (res.bad > 1 ? 'were' : 'was') + ' left out. Check that nothing was cut off.');
+    if (!complete) notes.push('Some fields were not in the notices.');
+    var problem = res.bad || !complete;
+    if (!problem) notes.push('Check the details against the original.');
+    setStatus(notes.join(' '), problem ? 'err' : 'ok');
   }
 
-  function copyFrom(el, okMsg) {
-    var text = el.value;
-    if (!text) { setStatus('Nothing to copy yet.', 'err'); return; }
-    function fallback() {
-      el.focus();
-      el.select();
-      var done = false;
-      try { done = document.execCommand('copy'); } catch (e) {}
-      setStatus(done ? okMsg : 'Copy was blocked. Select the text and copy it manually.', done ? 'ok' : 'err');
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { setStatus(okMsg, 'ok'); }, fallback);
-    } else { fallback(); }
-  }
-
-  $('btn-gen').addEventListener('click', generate);
+  $('btn-gen').addEventListener('click', function () { edits = {}; generate(); });
   $('btn-notice-clear').addEventListener('click', function () {
     noticeEl.value = '';
-    esEl.value = '';
-    enEl.value = '';
-    factsEl.innerHTML = factsHint;
+    found = []; edits = {}; mode = 'ip';
+    render();
     setStatus('');
     noticeEl.focus();
   });
-  $('copy-es').addEventListener('click', function () { copyFrom(esEl, 'Spanish email copied.'); });
-  $('copy-en').addEventListener('click', function () { copyFrom(enEl, 'English email copied.'); });
+  modeEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    mode = b.dataset.mode;
+    generate();
+  });
   noticeEl.addEventListener('paste', function () { setTimeout(function () { if (noticeEl.value.trim()) generate(); }, 0); });
+
+  $('tab-notice').addEventListener('click', function () {
+    lang = getLang();
+    cards.forEach(function (draw) { draw(); });
+  });
+  window.addEventListener('resize', fitAll);
+  render();
 })();
 </script>
 <script>
