@@ -4,6 +4,9 @@
 // Monthly price of adding a phone line. Plans with "with Phone" in their name already include it.
 const PHONE_MRC = 5;
 
+// Monthly price of each extra eero (on top of the one a Connext plan includes)
+const EERO_MRC = { "eero 7": 6, "eero Pro 7": 10, "eero Max 7": 22 };
+
 const ZHONES = [
   { model: "2402",   ports: "2x 1G",          bw: 1,   wifi: "No",                 phone: false, tech: "GPON" },
   { model: "2424",   ports: "4x 1G",          bw: 1,   wifi: "No",                 phone: true,  tech: "GPON" },
