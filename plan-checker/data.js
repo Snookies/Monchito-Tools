@@ -1,6 +1,9 @@
 // Edit this file to update prices, plans or equipment. No build step needed.
 // Fields for plans: n = name, mrc = monthly price, on = enabled (true/false), d = download Mbps, u = upload Mbps
 
+// Monthly price of adding a phone line. Plans with "with Phone" in their name already include it.
+const PHONE_MRC = 5;
+
 const ZHONES = [
   { model: "2402",   ports: "2x 1G",          bw: 1,   wifi: "No",                 phone: false, tech: "GPON" },
   { model: "2424",   ports: "4x 1G",          bw: 1,   wifi: "No",                 phone: true,  tech: "GPON" },
