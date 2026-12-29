@@ -263,10 +263,12 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
 .mail { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .mail-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .mail-bar b { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-right: auto; }
+.mail-kind { display: inline-flex; gap: 6px; margin-right: 10px; }
 .mail-bar button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 .mail-fill { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; padding: 10px 12px; background: var(--manual); border-bottom: 1px solid var(--manual-line); }
 .mail-fill label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--fg); }
-.mail-fill input { border-color: var(--manual-line); }
+.mail-fill :is(input, select, textarea) { border-color: var(--manual-line); }
+.mail-fill textarea { min-height: 64px; resize: vertical; }
 .mail-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; background: var(--bg); padding: 14px 16px; }
 .mail-text mark { background: var(--manual); color: inherit; border-bottom: 2px solid var(--manual-line); border-radius: 2px; padding: 0 2px; }
 .mail-text mark.filled { background: var(--accent-soft); border-bottom-color: var(--accent); }
@@ -2062,6 +2064,18 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Cordialmente,  
 	CHN Customer Service
 
+## ENG
+
+	Greetings,
+
+	At the moment we only have coverage in the areas of San Juan, Guaynabo, Carolina and Bayamón.
+	Here is the link to our coverage map: https://opticofiber.com/map
+
+	If you have any further questions, please do not hesitate to contact us.
+
+	Regards,
+	CHN Customer Service
+
 ## No Cobertura Urbanizacion
 
 	Saludos,    
@@ -2076,6 +2090,22 @@ header h1 .home { color: inherit; text-decoration: none; }
 
 	Customer Service   
 	Optico Fiber   
+	787-957-6000
+
+## ENG
+
+	Greetings,
+
+	We do not currently offer service in the (NAME) neighborhood. To see the areas where we provide service, you can visit our website, where we have a list of them.
+
+	Here is the link to our website: www.opticofiber.com
+
+	If you have any further questions, please do not hesitate to contact us.
+
+	Regards,
+
+	Customer Service
+	Optico Fiber
 	787-957-6000
 
 ## Area Metro
@@ -2098,6 +2128,26 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Optico Fiber 
 	787-957-6000 
 
+## ENG
+
+	Thank you for contacting us.
+
+	At this time we only cover the metro area.
+
+	Here is a link to our website, where you can see our coverage map.
+
+	www.opticofiber.com/#cities
+
+	Here is a link to a form where you can share your information, and we will notify you when the service becomes available. www.opticofiber.com/request/residential
+
+	If you have any further questions, please do not hesitate to contact us.
+
+	Regards,
+
+	Customer Service
+	Optico Fiber
+	787-957-6000
+
 ## Old San Juan
 
 	Greetings,  
@@ -2106,6 +2156,16 @@ header h1 .home { color: inherit; text-decoration: none; }
 	For this reason, we currently have no plans to impact the area.  
 
 	Regards,  
+	CHN Customer Service
+
+## SPA
+
+	Saludos,
+
+	Debido al estado de la infraestructura en el Viejo San Juan, llevar nuestro servicio al área requeriría una inversión masiva de nuestra parte.
+	Por esta razón, al momento no tenemos planes de impactar el área.
+
+	Cordialmente,
 	CHN Customer Service
 
 ## Request Info
@@ -2153,7 +2213,23 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Customer Service  
 	Optico Fiber 
 	787-957-6000 
-	
+
+## ENG
+
+	Greetings,
+
+	At the moment we do not have a specific date for fiber construction in your town.
+
+	Here is a link where you can share your information, and you will be notified when the service becomes available.
+
+	www.opticofiber.com/request/residential
+
+	Regards,
+
+	Customer Service
+	Optico Fiber
+	787-957-6000
+
 ## Urbanizacion
 
 	Saludos,  
@@ -2170,6 +2246,22 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Optico Fiber  
 	787-957-6000 
 
+## ENG
+
+	Greetings,
+
+	At this time we do not have a specific coverage date for your neighborhood.
+
+	Here is a link to a form where you can share your information, and we will notify you when the service becomes available.
+
+	www.opticofiber.com/request/residential
+
+	Regards,
+
+	Customer Service
+	Optico Fiber
+	787-957-6000
+
 ## Diseño
 
 	Desafortunadamente por el momento no contamos con facilidades en el área. Pero, la misma se encuentra bajo evaluación de diseño para impacto a futuro. Agradecemos su interés y esperamos pronto estar cerca de usted. 
@@ -2178,6 +2270,16 @@ header h1 .home { color: inherit; text-decoration: none; }
 
 	Customer Service  
 	Optico Fiber  
+	787-957-6000
+
+## ENG
+
+	Unfortunately, we do not have facilities in the area at the moment. However, it is under design evaluation for future expansion. We appreciate your interest and hope to be near you soon.
+
+	Greetings, and have an excellent day.
+
+	Customer Service
+	Optico Fiber
 	787-957-6000
 
 ## No Coverage
@@ -2196,8 +2298,23 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Optico Fiber 
 	787-957-6000 
 
+## SPA
 
-## Generico - ESP
+	Saludos,
+
+	Actualmente no ofrecemos cobertura en esa área.
+
+	Puede llenar el siguiente formulario con su información y le notificaremos cuando tengamos cobertura en el área.
+
+	www.opticofiber.com/request/residential
+
+	Cordialmente,
+
+	Customer Service
+	Optico Fiber
+	787-957-6000
+
+## Generico
 
 	Saludos,  
 
@@ -2218,7 +2335,29 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Customer Service  
 	Optico Fiber  
 	787-957-6000
-	
+
+## ENG
+
+	Greetings,
+
+	Thank you for contacting us.
+
+	Here is a link to our website, where you can see our current coverage.
+
+	www.opticofiber.com/#cities
+
+	Here is a link where you can see our internet plans: https://opticofiber.com/#services
+
+	If we do not cover your neighborhood, here is a link to a form where you can share your information, and we will notify you when the service becomes available.
+
+	www.opticofiber.com/request/residential
+
+	Regards,
+
+	Customer Service
+	Optico Fiber
+	787-957-6000
+
 # Send2Contractor
 
 	Saludos, 
@@ -2231,6 +2370,19 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Customer Service 
 	Optico Fiber 
 	787-957-6000 
+
+## ENG
+
+	Greetings,
+
+	The fiber installation to your home has been assigned to a contractor.
+	As soon as that process is completed, we will call you to schedule your installation appointment.
+
+	Regards,
+
+	Customer Service
+	Optico Fiber
+	787-957-6000
 
 # Quality Control
 
@@ -2246,6 +2398,20 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Optico Fiber  
 	787-957-6000
 
+## ENG
+
+	Greetings,
+
+	Your condominium is currently in the last phase of our construction process, "Quality Control", in which our Engineering Department verifies the completed construction, the signal values received and the installation of terminals.
+
+	Once this process is finished, we will contact you directly to schedule your installation appointment.
+
+	Regards,
+
+	Customer Service
+	Optico Fiber
+	787-957-6000
+
 ## Estimado
 
 	Saludos,  
@@ -2257,7 +2423,19 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Customer Service   
 	Optico Fiber   
 	787-957-6000
-	
+
+## ENG
+
+	Greetings,
+
+	The Engineering Department informs us that the current estimate for the completion of (INSERT TEXT) is (INSERT TEXT).
+
+	Regards,
+
+	Customer Service
+	Optico Fiber
+	787-957-6000
+
 ##
 	Saludos,
 
@@ -2267,6 +2445,18 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Disculpe los inconvenientes.
 
 	Cordialmente,
+	CHN Customer Service
+
+## ENG
+
+	Greetings,
+
+	At this time, (ADDRESS HERE) is still under development.
+	We will contact you to schedule your installation appointment once construction has been completed.
+
+	We apologize for the inconvenience.
+
+	Regards,
 	CHN Customer Service
 
 # Speed Test
@@ -2312,6 +2502,24 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Optico Fiber
 	787-957-6000
 
+## ENG
+
+	Greetings,
+
+	Our goal is to bring Fiber Optic service to our customers as soon as possible. We expect to have Fiber Optic installed in all qualifying fiberhoods within 3 months of the end of your fiberhood's sign-up period.
+
+	Many things can affect this timeline, such as the number of people who sign up, weather conditions, and when we receive all the necessary permits from entities such as the municipality and the electricity and pole provider.
+
+	Once the sign-up period has ended, we will let you know whether your fiberhood reached its goal and what you can expect next, including a more specific estimate of the timeline. When it is time to connect your home, we will send you an email to schedule your installation appointment.
+
+	Here is a link for more information: https://opticofiber.com/faq
+
+	Regards,
+
+	Customer Service
+	Optico Fiber
+	787-957-6000
+
 # Email Not Valid
 ## SPA
 
@@ -2348,12 +2556,27 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Cordialmente,
 	CHN Customer Service
 
+## ENG
+
+	Greetings,
+
+	You can request your credit for the time without service by sending an email to billing@criticalhub.com.
+
+	Regards,
+	CHN Customer Service
+
 # Soterrado
 
 	Desafortunadamente por el momento no contamos con facilidades para esta área ya que la distribución es soterrada. Gracias por su interés y esperamos en un futuro poder brindarle servicio. 
 
 	Saludos y excelente día.
-	
+
+## ENG
+
+	Unfortunately, we do not have facilities for this area at the moment because the distribution is underground. Thank you for your interest, and we hope to be able to offer you service in the future.
+
+	Greetings, and have an excellent day.
+
 # Cancel
 ## SPA
 
@@ -2365,7 +2588,18 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Para solicitar el reembolso de los $10 dólares de depósito brindados para la cuenta anterior, favor de escribir un email a billing@criticalhub.com solicitando el mismo, referente a la cuenta (NÚMERO DE CUENTA).  
 
 	Cualquier duda o pregunta adicional, contáctenos al 787-957-6000.
-	
+
+## ENG
+
+	Greetings,
+
+	Your account was sent for cancellation because it exceeded the subscription time period without an installation.
+	To proceed with the service, please fill out a new subscription at https://opticofiber.com/fiberhoods/sagradocorazoncupey
+
+	To request a refund of the $10 deposit made for the previous account, please send an email to billing@criticalhub.com requesting it, referencing account (NÚMERO DE CUENTA).
+
+	If you have any further questions, contact us at 787-957-6000.
+
 ##
 
 	Greetings,
@@ -2378,6 +2612,18 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Regards,
 	CHN Customer Service
 
+## SPA
+
+	Saludos,
+
+	Recibimos su mensaje de voz solicitando la cancelación de su servicio y queremos brindarle una breve orientación sobre el proceso.
+	Debe enviarnos un correo electrónico a billing@criticalhub.com solicitando dicha cancelación para que podamos proceder con la misma.
+
+	Si necesita más información o tiene alguna otra duda o pregunta, favor de contactarnos al 787-957-6000.
+
+	Cordialmente,
+	CHN Customer Service
+
 # Telephone Not Valid
 ## SPA
 
@@ -2387,7 +2633,16 @@ header h1 .home { color: inherit; text-decoration: none; }
 
 	Cordialmente,
 	CHN Customer Service
-	
+
+## ENG
+
+	Greetings,
+
+	We have not been able to reach you. Please provide us with a phone number where we can contact you.
+
+	Regards,
+	CHN Customer Service
+
 # Baterias
 
 	Saludos,
@@ -2399,6 +2654,16 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Cordialmente,
 	CHN Customer Service
 
+## ENG
+
+	Greetings,
+
+	This battery guarantees that your internet connection will keep working for at least 8 hours; however, it would only keep your network box or router powered on.
+
+	If you have any further questions, please do not hesitate to contact us.
+
+	Regards,
+	CHN Customer Service
 
 ## 
 
@@ -2413,7 +2678,21 @@ header h1 .home { color: inherit; text-decoration: none; }
 	Optico Fiber
 	Customer Service
 	787-957-6000
-	
+
+## ENG
+
+	Greetings,
+
+	Thank you for your interest in having a backup battery installed for your Network Box.
+
+	The 24-hour backup battery costs $295.00 and the 8-hour backup battery costs $195.00, payable at the time of installation. If you are interested, please confirm so we can schedule an installation appointment.
+
+	If you have any questions, do not hesitate to contact us at 787-957-6000.
+
+	Optico Fiber
+	Customer Service
+	787-957-6000
+
 # XGS Upgrade
 ## SPA
 
@@ -2735,12 +3014,12 @@ Nokia as Bridge:
 https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-networking-modes
 [not explained, but: Nokia Wifi (App) > Advanced Settings > DHCP > change to Bridge > press Save > approve Reboot
 
-# Gigabit Test	
+# Gigabit Test    
 ### SPA
 
 	Saludos,
 
-	Para garantizar una evaluación más fiable de la velocidad de su red, se recomienda utilizar una computadora conectada 	directamente a través de Ethernet. Esto proporcionará una medición más precisa del rendimiento de su red.
+	Para garantizar una evaluación más fiable de la velocidad de su red, se recomienda utilizar una computadora conectada directamente a través de Ethernet. Esto proporcionará una medición más precisa del rendimiento de su red.
 
 	Antes de empezar, asegúrese de tener un cable Ethernet de al menos categoría 5e o superior. Asegúrese también de que su computadora tenga una tarjeta de red gigabit y de que el cable Ethernet está conectado directamente a la caja de red.
 
@@ -2761,7 +3040,7 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 	Siguiendo los pasos descritos anteriormente, podrá realizar una prueba gigabit fiable utilizando la conexión Ethernet de su computadora, lo que le proporcionará resultados más precisos.
 
 	Cordialmente,
-	CHN Support Team
+	Support Team
 	
 ### ENG
 
@@ -2790,7 +3069,7 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 	If you have any further questions or need assistance with the test, please feel free to reach to us.
 
 	Regards,
-	CHN Support Team
+	Support Team
 	
 	
 # Service Check
@@ -2806,7 +3085,7 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 	Si luego de esto todavía presentas problemas, puedes comunicarte con nosotros al 787-728-9790 para asistirte.
 
 	Cordialmente,
-	CHN Support Team
+	Support Team
 
 ### ENG
 
@@ -2820,7 +3099,7 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 	If you continue to experience issues after this, please contact us at 787-728-9790 for further assistance.
 
 	Regards,
-	CHN Support Team
+	Support Team
 
 # Port Forward
 
@@ -2832,10 +3111,22 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 
 	De tener dudas o preguntas sobre el evento reportado puede comunicarse con nosotros; Estamos a su orden. 
 
+	Cordialmente,
 	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790 
-	
+
+## ENG
+
+	Greetings,
+
+	Attached is the information on how to set up port forwarding.
+
+	The only ports you cannot use are 23 TCP, 80 TCP and 1900 UDP.
+
+	If you have any questions about this, please contact us. We are at your service.
+
+	Regards,
+	Support Team
+
 # Static IP
 ## SPA
 
@@ -2843,30 +3134,28 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 
 	A continuacion la informacion sobre su ip estático:
 
-	• Static IP Address:   
-	• Netmask:      
-	• Gateway:    
+	• Static IP Address: (STATIC IP)
+	• Netmask: (NETMASK)
+	• Gateway: (GATEWAY)
 	• DNS1: 209.91.216.11
 	• DNS2: 209.91.216.12
 
+	Cordialmente,
 	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790
 
 ## ENG
 	Greetings,
 	
 	Here is the information about your static ip:
 	
-	- Static IP Address:   
-	- Netmask:      
-	- Gateway:    
+	- Static IP Address: (STATIC IP)
+	- Netmask: (NETMASK)
+	- Gateway: (GATEWAY)
 	• DNS1: 209.91.216.11
 	• DNS2: 209.91.216.12
 	
-	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790
+	Regards,
+	Support Team  
 
 ##
 
@@ -2877,7 +3166,7 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 	Favor de confirmar si desea el servicio.
 	
 	Cordialmente,
-	CHN Support Team
+	Support Team 
 
 ### 
 
@@ -2888,7 +3177,7 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 	Please confirm if you are interested in this service.
 	
 	Regards,
-	CHN Support Team
+	Support Team
 
 # Network Box Access
 ### SPA
@@ -2897,23 +3186,17 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 
 	Adjunto documentos para acceder a su equipo. 
 
-	Cordialmente,  
-
-	Support Team   
-	Critical Hub Networks Inc.   
-	787-728-9790
+	Cordialmente,
+	Support Team 
 	
 ###
 
 	Saludos,  
 
-    Adjunto la informacion para personalizar su red inalambrica.
+	Adjunto la informacion para personalizar su red inalambrica.
 	
-	Cordialmente,  
-
-	Support Team   
-	Critical Hub Networks Inc.   
-	787-728-9790
+	Cordialmente,
+	Support Team 
 	
 ### ENG
 
@@ -2922,11 +3205,17 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 	Please find attached documents to access your equipment and customize your Wi-Fi network.  
 
 	Regards,  
-
 	Support Team   
-	Critical Hub Networks Inc.   
-	787-728-9790
-	
+
+## ENG
+
+	Greetings,
+
+	Attached is the information to customize your wireless network.
+
+	Regards,
+	Support Team
+
 # Portabilidad
 
 48hr Portabilidades | Miercoles a Viernes
@@ -2949,10 +3238,20 @@ Claro - 3 pages
 
 	**Si su número proviene de Claro Wireless, T-Mobile o Liberty Wireless (antes AT&T Wireless), favor de incluir el numero PIN de la cuenta.**
 
+	Cordialmente,
 	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790 
-	
+
+## ENG
+
+	Greetings,
+
+	I am including the document and instructions to begin the number portability process.
+
+	**If your number comes from Claro Wireless, T-Mobile or Liberty Wireless (formerly AT&T Wireless), please include the account PIN number.**
+
+	Regards,
+	Support Team
+
 ## Portabilidad Rechazada
 
 	Saludos,
@@ -2960,10 +3259,20 @@ Claro - 3 pages
 	Su solicitud de portabilidad numérica ha sido rechazada debido a que la cuenta de su proveedor de telefonía no se encuentra activa.
 
 	Favor de comunicarse con su proveedor de servicio de telefónico para mas información.
-
+	
+	Cordialmente,
 	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790
+
+## ENG
+
+	Greetings,
+
+	Your number portability request has been rejected because the account with your telephone provider is not active.
+
+	Please contact your telephone service provider for more information.
+
+	Regards,
+	Support Team
 
 # Fecha Completacion
 
@@ -2973,11 +3282,23 @@ Claro - 3 pages
 	
 	Números a Portar: 
 	
-	1787
+	(NUMBERS TO PORT)
 	
+	Cordialmente,
+	Support Team 
+
+## ENG
+
+	Greetings,
+
+	We are notifying you that the number portability process is scheduled to be completed on (DATE HERE). If you have any questions, you can contact us at 787-728-9790. We are at your service.
+
+	Numbers to be ported:
+
+	(NUMBERS TO PORT)
+
+	Regards,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9790
 
 # Portabilidad Completada
 	
@@ -2987,12 +3308,23 @@ Claro - 3 pages
 	
 	Números portados:
 	
-	1787**********
+	(PORTED NUMBERS)
 	
-	
+	Cordialmente,
+	Support Team 
+
+## ENG
+
+	Greetings,
+
+	The number portability process has been completed. If you have any questions, you can contact us at 787-728-9790. We are at your service.
+
+	Ported numbers:
+
+	(PORTED NUMBERS)
+
+	Regards,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9790
 
 # Portabilidad Incompleta
 
@@ -3000,9 +3332,17 @@ Claro - 3 pages
 	
 	Necesitamos la última factura descargada del portal; la misma contiene alrededor de 3 páginas.
 	
-	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790
+	Cordialmente,
+	Support Team 
+
+## ENG
+
+	Greetings,
+
+	We need your latest bill downloaded from the portal; it is about 3 pages long.
+
+	Regards,
+	Support Team
 
 ## 
 
@@ -3010,10 +3350,18 @@ Claro - 3 pages
 	
 	En la Sección 5, "Numbers to be Retained" debe estar en blanco; adicionalmente incluir copia de su última factura de Claro (todas sus páginas). Si necesita asistencia, el personal de Claro le puede asistir a descargar la misma.
 	
-	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790
-	
+	Cordialmente,
+	Support Team 
+
+## ENG
+
+	Greetings,
+
+	Section 5, "Numbers to be Retained", must be left blank. Please also include a copy of your latest Claro bill (all pages). If you need assistance, Claro's staff can help you download it.
+
+	Regards,
+	Support Team
+
 # DHCP
 ### SPA
 
@@ -3023,10 +3371,8 @@ Claro - 3 pages
 
 	Alternativamente, puede asignar manualmente las direcciones IP en los rangos de 192.168.1.2 - 192.168.1.9 y 192.168.1.101 - 192.168.1.254 a los dispositivos de su red.
 
+	Cordialmente,
 	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790
-	
 	
 ### ENG
 
@@ -3036,9 +3382,8 @@ Claro - 3 pages
 
 	Alternatively, you can manually assign the IP addresses in the ranges of 192.168.1.2 - 192.168.1.9 and 192.168.1.101 - 192.168.1.254 to devices on your network.
 
+	Regards,
 	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790
 	
 # Telefonia
 ## Menu Telefonia
@@ -3067,9 +3412,36 @@ Claro - 3 pages
 	- Marcar "6" para redirigir las llamadas al numero anteriormente ingresado
 	- Marcar "5" para retornar a la función original
 	
-	Support Team    
-	Critical Hub Networks Inc.    
-	787-728-9790
+	Cordialmente,
+	Support Team 
+
+## ENG
+
+	Greetings,
+
+	Here are the instructions to activate the call forward feature.
+
+	Dial *12 to access the menu
+
+	Menu
+
+	1 - Ring/Forward then voicemail
+	2 - Ring then forward
+	3 - Ring then voicemail
+	4 - Forward then voicemail
+	5 - Ring only
+	6 - Forward only
+	7 - Voicemail only
+	8 - Reject mode
+	0 - Enter number to forward to
+	* - Exit
+
+	- Dial "0" and enter the number that will receive the calls
+	- Dial "6" to forward calls to the number you entered
+	- Dial "5" to return to the original setting
+
+	Regards,
+	Support Team
 
 ## Phone Number Activation
 
@@ -3077,30 +3449,52 @@ Claro - 3 pages
 	 
 	Por este medio le notificamos que su solicitud para activar su servicio telefónico ha sido completado
 	
-	Su numero es 787-***-***, puede conectar su equipo telefónico en el puerto color gris "pots1".
+	Su numero es (NEW PHONE NUMBER), puede conectar su equipo telefónico en el puerto color gris "pots1".
 	
 	Si desea realizar el proceso de portabilidad numérico, le incuimos las instrucciones y documento a completar.
 	
 	De tener dudas o preguntas sobre este particular se puede comunicar con nosotros ya que estamos a su orden.
 	 
+	Cordialmente,
+	Support Team 
+
+## ENG
+
+	Greetings,
+
+	We are notifying you that your request to activate your telephone service has been completed.
+
+	Your number is (NEW PHONE NUMBER). You can connect your telephone equipment to the gray port labeled "pots1".
+
+	If you would like to port an existing number, we are including the instructions and the document to complete.
+
+	If you have any questions about this, please contact us. We are at your service.
+
+	Regards,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9000
 
 # Copyright Infringement Notice
 
 	Saludos,
 	
 	Esta es una notificación que hemos recibido con respecto a la dirección de ip asignada a su conexión, en la notificación recibida se nos notifica que se ha descargado material con derechos de autor sin el debido consentimiento. Por favor, revise su red y verifique la política de aceptación y uso de nuestra empresa ya que esto puede afectar directamente su servicio de internet.
-	 
-	This is a notification we received regarding the ip address assigned to your connection, in the notification received we are notified that copyrighted material has been downloaded without proper consent. Please check your network and please verify our company's acceptance and use policy as this may directly affect your internet service.
-	  
+
 	https://optico.criticalhub.com/residential/acceptable-use
 	
+	Cordialmente,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9790
-	
+
+## ENG
+
+	Greetings,
+
+	This is a notification we received regarding the ip address assigned to your connection, in the notification received we are notified that copyrighted material has been downloaded without proper consent. Please check your network and please verify our company's acceptance and use policy as this may directly affect your internet service.
+
+	https://optico.criticalhub.com/residential/acceptable-use
+
+	Regards,
+	Support Team
+
 # Double NAT
 ## SPA
 
@@ -3112,12 +3506,12 @@ Claro - 3 pages
 
 	Adjunto instrucciones para configurar su router en Bridge/Access Point. 
 
-	[Link Here]
+	(ROUTER GUIDE)
 
 	Si tiene más preguntas o dudas, no dude en ponerse en contacto con nosotros.
 
 	Cordialmente,
-	CHN Support Team
+	Support Team
 	
 ## ENG
 
@@ -3129,12 +3523,12 @@ Claro - 3 pages
 
 	Attached are instructions on how to configure your router as an Bridge/Access Point. 
 
-	[LINK HERE]
+	(ROUTER GUIDE)
 
 	If you have any further questions or concerns, please do not hesitate to contact us.
 
 	Regards,
-	CHN Support Team
+	Support Team
 	
 	
 # MAC Flap
@@ -3155,7 +3549,7 @@ Claro - 3 pages
 	Si tiene más preguntas o dudas, no dude en ponerse en contacto con nosotros.
 
 	Cordialmente,
-	CHN Support Team
+	Support Team
 
 
 ## ENG
@@ -3175,21 +3569,72 @@ Claro - 3 pages
 	If you have any further questions or concerns, please don't hesitate to reach out to us.
 
 	Regards,
-	CHN Support Team
+	Support Team
 
 # Malicious Activity
 
 	Saludos,
 
 	Esto es una notificación que recibimos en relación a la dirección de ip asignada a su conexión. Favor de revisar su red (maquina o dispositivo en su red que podría estar infectado o comprometido) y favor de verificar la política de aceptación y uso de nuestra compañía ya que esto podría afectar directamente su servicio de internet. 
-   
-	This is a notification we received regarding the ip address assigned to your connection. Please check your network (machine or device on your network that could be infected or compromised) and please verify our company's acceptance and use policy as this could directly affect your internet service.
-  
-https://optico.criticalhub.com/residential/acceptable-use
 
+	https://optico.criticalhub.com/residential/acceptable-use
+
+	Cordialmente,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9790
+
+## ENG
+
+	Greetings,
+
+	This is a notification we received regarding the ip address assigned to your connection. Please check your network (machine or device on your network that could be infected or compromised) and please verify our company's acceptance and use policy as this could directly affect your internet service.
+
+	https://optico.criticalhub.com/residential/acceptable-use
+
+	Regards,
+	Support Team
+
+# Malicious Activity - Scraping
+## SPA
+
+	Saludos,
+
+	Recibimos un reporte automático de seguridad sobre actividad desde su conexión de internet. Un sitio web la identificó como tráfico automatizado. No está confirmado y puede ser inofensivo, pero también puede ser señal de que un equipo en su hogar está infectado y otras personas lo usan sin que usted lo sepa. Los casos más comunes son las cajas de TV Android y los dispositivos de streaming económicos o sin marca.
+
+	Le pedimos que haga lo siguiente:
+
+	1. Busque cajas de TV o dispositivos de streaming, sobre todo los que no tengan marca conocida o anuncien canales o películas gratis. Desconéctelos y manténgalos así.
+	2. En sus computadoras, teléfonos y tabletas, elimine las aplicaciones que no reconozca, en especial VPN gratuitas o aplicaciones que pagan por compartir su internet.
+	3. Instale las actualizaciones pendientes y haga un análisis de seguridad en sus computadoras y equipos Android.
+	4. Después de desconectar cualquier equipo sospechoso, cambie la contraseña de su Wi-Fi y las de las cuentas que usó en ese equipo.
+	5. Responda a este correo con lo que encontró, incluyendo la marca y el modelo de cualquier caja de TV, aunque no haya encontrado nada.
+
+	Restablecer el equipo a su configuración de fábrica puede no eliminar una infección que vino preinstalada en una caja de TV, así que no la vuelva a conectar hasta que hayamos hablado.
+
+	Gracias por su ayuda. Si tiene alguna pregunta, con gusto le guiamos en estos pasos.
+
+	Cordialmente,
+	Support Team
+
+## ENG
+
+	Greetings,
+
+	We received an automated security report about activity from your internet connection. A website flagged it as automated traffic. This is not confirmed, and it may be harmless, but it can be a sign that a device in your home is infected and being used by others without your knowledge. The most common culprits are low-cost or unbranded Android TV boxes and streaming sticks.
+
+	Please do the following:
+
+	1. Check for any TV box or streaming stick, especially unbranded ones or ones that advertise free channels or movies. Unplug it and leave it disconnected.
+	2. On your computers, phones and tablets, remove apps you don't recognize, especially free VPNs or apps that pay you to share your internet.
+	3. Install pending updates and run a security scan on your computers and Android devices.
+	4. After disconnecting any suspicious device, change your Wi-Fi password and the passwords of accounts used on that device.
+	5. Reply to this email with what you found, including the brand and model of any TV box, even if you found nothing.
+
+	A factory reset may not remove an infection that came preinstalled on a TV box, so please don't reconnect it until we've talked.
+
+	Thank you for your help. If you have any questions, we're glad to walk you through these steps.
+
+	Regards,
+	Support Team
 	
 # Servicio Avanzado de Telefonia
 ## 
@@ -3201,8 +3646,19 @@ https://optico.criticalhub.com/residential/acceptable-use
 	Favor de confirmar si desea el mismo.
 
 	Cordialmente,
-	CHN Support Team
-	
+	Support Team
+
+## ENG
+
+	Greetings,
+
+	The Call Forward and Voice Mail service has a charge of $2.00 per month, to be added to your account.
+
+	Please confirm if you would like this service.
+
+	Regards,
+	Support Team
+
 ## 
 
 	Saludos,
@@ -3212,9 +3668,19 @@ https://optico.criticalhub.com/residential/acceptable-use
 	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.  
 
 	Cordialmente,
-	CHN Support Team
-	
-	
+	Support Team
+
+## ENG
+
+	Greetings,
+
+	Your Call Forward and Voice Mail service has been processed.
+
+	If you have any further questions, please do not hesitate to contact us.
+
+	Regards,
+	Support Team
+
 # Max Wireless Devices
 ## SPA
 
@@ -3225,7 +3691,8 @@ https://optico.criticalhub.com/residential/acceptable-use
 	Encontrará esta información en Configuration -> Wireless -> Basic -> wl0 (2.4G) / wl1 (5G) -> Max Clients
 	
 	Cordialmente,
-	CHN Support Team
+	Support Team
+
 ## ENG
 
 	Greetings,
@@ -3235,7 +3702,7 @@ https://optico.criticalhub.com/residential/acceptable-use
 	You find this info under Configuration -> Wireless -> Basic -> wl0 (2.4G) / wl1 (5G) -> Max Clients
 	
 	Regards,
-	CHN Support Team
+	Support Team
 	
 	
 ## IP Geolocation
@@ -3245,12 +3712,12 @@ https://optico.criticalhub.com/residential/acceptable-use
 	
 	To resolve this, we recommend the following steps:
 	
-		1. Visit https://ipinfo.io/ to retrieve the accurate geolocation information.
+	    1. Visit https://ipinfo.io/ to retrieve the accurate geolocation information.
 	
-		2. Share the geolocation details with the service you are trying to access so they can update their IP geolocation database.
+	    2. Share the geolocation details with the service you are trying to access so they can update their IP geolocation database.
 	
 	Regards,
-	CHN Support Team
+	Support Team
 
 ## SPA
 
@@ -3260,39 +3727,39 @@ https://optico.criticalhub.com/residential/acceptable-use
 	
 	Para solucionarlo, te recomendamos que sigas los siguientes pasos:
 	
-		1. Visite https://ipinfo.io/ para obtener la información precisa de geolocalización.
+	    1. Visite https://ipinfo.io/ para obtener la información precisa de geolocalización.
 	
-		2. Comparte los detalles de geolocalización con el servicio al que estás intentando acceder para que puedan actualizar su base de datos de geolocalización de IP.
+	    2. Comparte los detalles de geolocalización con el servicio al que estás intentando acceder para que puedan actualizar su base de datos de geolocalización de IP.
 	
 	Cordialmente,
-	CHN Support Team
+	Support Team
 
 # Excessive BIPs
 ## SPA
 
 	Saludos,
-	
+
 	Esperamos que se encuentre bien. Queríamos informarle de que actualmente hay un problema con la distribución de fibra en su zona, que está afectando a la estabilidad de su servicio de internet. Para solucionar este problema lo antes posible, hemos trasladado el caso a nuestro departamento de field service para su reparación inmediata.
-	
+
 	Durante este tiempo, es posible que siga experimentando problemas intermitentes con su servicio de internet hasta que se resuelva el problema. 
-	
+
 	Le pedimos disculpas por las molestias que esto pueda causarle y le agradecemos su paciencia. 
-	
+
 	Cordialmente,
-	CHN Support Team
+	Support Team
 
 ## ENG
 
 	Greetings,
-	
+
 	We hope this email finds you well. We wanted to inform you that there is currently an issue with the fiber distribution in your area, which is impacting the stability of your internet service. To address this matter promptly, we have escalated the case to our field service department for immediate repair.
-	
+
 	During this time, you may continue to experience intermittent hiccups with your internet service until the issue is resolved. 
-	
+
 	We apologize for any inconvenience this may cause and appreciate your patience. 
-	
+
 	Regards,
-	CHN Support Team
+	Support Team
 	
 # FlashWriteFailed
 ## SPA
@@ -3304,7 +3771,7 @@ https://optico.criticalhub.com/residential/acceptable-use
 	Su caso ha sido asignado a nuestro Departamento de Field Services el cual le asignará un técnico para coordinar un reemplazo de equipo. Le pedimos disculpas por las molestias que esto pueda ocasionarle y le agradecemos su comprensión mientras trabajamos para resolver este problema lo antes posible.
 
 	Cordialmente,
-	CHN Support Team
+	Support Team
 
 ## ENG
 
@@ -3315,9 +3782,9 @@ https://optico.criticalhub.com/residential/acceptable-use
 	Your case has been assigned to our Field Services Department who will assign a technician to schedule a replacement. We apologize for any inconvenience this may cause and appreciate your understanding as we work to resolve this promptly.
 
 	Regards,
-	CHN Support Team
+	Support Team
 	
-# Field Service	
+# Field Service    
 # Residential - Down/Service Check
 ### SPA 
 
@@ -3330,7 +3797,7 @@ https://optico.criticalhub.com/residential/acceptable-use
 	Si necesita asistencia adicional, puede comunicarse con nosotros al 787-728-9790.
 
 	Cordialmente,
-	CHN Support Team
+	Support Team
 	
 ### ENG
 
@@ -3343,7 +3810,7 @@ https://optico.criticalhub.com/residential/acceptable-use
 	If you need further assistance, you can contact us at 787-728-9790.
 
 	Regards,
-	CHN Support Team
+	Support Team
 
 # Comercial - Down/Service Check
 ### SPA
@@ -3357,7 +3824,7 @@ https://optico.criticalhub.com/residential/acceptable-use
 	Si necesita asistencia adicional, puede comunicarse con nosotros al 787-728-9790.
 
 	Cordialmente,
-	CHN Support Team
+	Support Team
 	
 ### ENG
 
@@ -3370,7 +3837,7 @@ https://optico.criticalhub.com/residential/acceptable-use
 	If you need further assistance, you can contact us at 787-728-9790.
 
 	Regards,
-	CHN Support Team
+	Support Team
 	
 # Averias
 ## Ticket de Cliente
@@ -3380,9 +3847,8 @@ https://optico.criticalhub.com/residential/acceptable-use
 
 	Tenemos reportada una avería la cual está afectando algunos de nuestros clientes, entendemos que su servicio se ve afectado por la misma. Nuestro personal estará trabajando en la reparación de la misma. A través de este correo electrónico le mantendremos al tanto de el proceso de reparación y le notificaremos cuando el servicio sea restablecido. De ser necesario nuestro personal se comunicará con usted para hacer pruebas de calidad y servicio garantizando que ya su servicio fue restablecido. 
 
+	Cordialmente,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9790
 
 ### ENG
 
@@ -3390,9 +3856,8 @@ https://optico.criticalhub.com/residential/acceptable-use
 	
 	We have reported an outage which is affecting some of our customers, we understand that your service is affected by it. Our staff will be working on repairing it. Through this email we will keep you updated on the repair process and will notify you when the service is restored. If necessary our staff will contact you to make quality and service tests to ensure that your service has been restored. 
 	
+	Regards,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9790
 	
 # Ticket de Averia Culminada
 ### SPA
@@ -3405,9 +3870,8 @@ https://optico.criticalhub.com/residential/acceptable-use
 
 	Disculpe los inconvenientes.
 
-	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790
+	Cordialmente,
+	Support Team
 
 ### ENG
 
@@ -3419,9 +3883,8 @@ https://optico.criticalhub.com/residential/acceptable-use
 	
 	We apologize for the inconvenience.
 	
+	Regards,
 	Support Team 
-	Critical Hub Networks Inc. 
-	787-728-9790
 
 # Ticket de Reparacion
 ### SPA
@@ -3434,9 +3897,9 @@ https://optico.criticalhub.com/residential/acceptable-use
 	
 	De tener dudas o preguntas sobre el evento reportado se puede comunicar con nosotros ya que estamos a su orden.
 
+
+	Cordialmente,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9000
 
 ### ENG
 
@@ -3448,9 +3911,8 @@ https://optico.criticalhub.com/residential/acceptable-use
 	
 	If you have any doubts or questions about the reported event, you can contact us as we are at your service.
 	
+	Regards,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9000
 	
 # Ticket de Notificación
 ### SPA
@@ -3461,20 +3923,21 @@ https://optico.criticalhub.com/residential/acceptable-use
 
 	Puede revisar si su "Network Box" esta encendido/conectado a la electricidad; de ser así puede reiniciar el mismo desconectando y reconectandolo de la corriente, luego de 5 minutos si el mismo muestra una luz roja "Alarm" es posible que sea algún problema de comunicación desde nuestra central hacia su equipo y por tal razón podremos proceder a asignar el boleto a el personal de despacho para que envíen personal técnico para solucionar el problema.
 
+
+	Cordialmente,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9790
 
 
 ### ENG
 
 	Greetings,
 	
-	We have detected an alarm in your Optical Fiber service. This alarm responds to a communications problem from our central to your equipment, and for this reason we would like to check the Zhone or DZS Gpon Router installed in your facilities. As soon as we have the data related to the status of the equipment, if it is on or if it has an alarm, we can proceed to assign the ticket to dispatch technical personnel to solve the problem.
+	Today we detected an alarm on your Optico Fiber service, and we need your assistance to help us repair it.
+
+	Please check whether your "Network Box" is turned on and connected to power. If it is, you can restart it by unplugging it and plugging it back in. If it shows a red "Alarm" light after 5 minutes, there may be a communication problem between our central office and your equipment. In that case, we can assign the ticket to our dispatch staff so they can send a technician to solve the problem.
 	
+	Regards,
 	Support Team
-	Critical Hub Networks Inc.
-	787-728-9790
 	
 	
 # Definitions
@@ -3527,6 +3990,26 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
 	Cordialmente,
 	Support Team
 
+## ENG
+
+	Greetings,
+
+	Here are some official links that can be used to report calls identified as spam or to register business phone numbers:
+
+	T-Mobile – Report calls incorrectly identified as spam:
+	https://callreporting.t-mobile.com/
+
+	T-Mobile – Branded Calling:
+	https://www.t-mobile.com/support/plans-features/consumer-versus-branded-calling
+
+	Free Caller Registry – Business phone number registration:
+	https://www.freecallerregistry.com/fcr/
+
+	These resources can help you register business numbers and report cases where a legitimate call is incorrectly identified as spam.
+
+	Regards,
+	Support Team
+
 # Workflows
 # Relocation
 
@@ -3550,6 +4033,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
      Each answer becomes a card with numbered steps. "Assign to: Name" is highlighted at the bottom.
      "Note: text" is a warning shown under the step before it.
    - SPA / ESP / ENG sub-headings are the two languages of one email. An untitled heading starts another email.
+   "Residential - Name" and "Comercial - Name" are the two versions of one email, shown with a switch.
    Every "# Heading" is a page, except the ones in PARENT, which are sections of another page. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -3644,6 +4128,13 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
           to[lang] = text; last = to;
         });
         if (ref.length) add(r.title, { ref: ref.join('\n').trim() });
+        var kind = /^(residential|comercial|commercial)\s*-\s*(.+)$/i.exec(r.title);
+        if (kind && mails.length === 1) {
+          var k = /^r/i.test(kind[1]) ? 'res' : 'com', both = p.sections.filter(function (s) { return s.kinds && s.title === kind[2]; })[0];
+          if (!both) { both = { kinds: {}, values: {} }; add(kind[2], both); }
+          both.kinds[k] = { es: mails[0].es || '', en: mails[0].en || '' };
+          return;
+        }
         mails.forEach(function (v, i) {
           add(i ? (SECOND[r.title] || r.title + ' (' + (i + 1) + ')') : r.title, { es: v.es || '', en: v.en || '', values: {} });
         });
@@ -3734,7 +4225,19 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
 
   // ---- placeholders in emails, e.g. (date and time) or (ADDRESS HERE) ----
   var PH = /\((date[^)]*|[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1][A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1 ]{2,}[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1])\)/g;
-  var LABELS = { 'date': 'Date', 'direcci\u00f3n incorrecta': 'Wrong address (as submitted)', 'direcci\u00f3n correcta': 'Correct address', 'n\u00famero de cuenta': 'Account number' };
+  var LABELS = { 'static ip': 'Static IP address', 'ported numbers': 'Ported numbers (one per line)', 'numbers to port': 'Numbers to port (one per line)', 'router guide': 'Customer\'s router', 'date': 'Date', 'direcci\u00f3n incorrecta': 'Wrong address (as submitted)', 'direcci\u00f3n correcta': 'Correct address', 'n\u00famero de cuenta': 'Account number' };
+  var MULTILINE = /^(ported numbers|numbers to port)$/;
+  // The router list comes from the Routers notes: a "Name as Mode:" line with its link on the next line.
+  function routers() {
+    var list = [];
+    pages.forEach(function (p) {
+      if (p.title !== 'Routers') return;
+      p.sections.forEach(function (s) {
+        (s.ref || '').replace(/^(.+):[ \t]*\n(https?:\/\/\S+)[ \t]*(\n[^\n]*\S)?/gm, function (_, name, url, note) { list.push({ name: name + (note ? ' (see the note in Routers)' : ''), url: url }); });
+      });
+    });
+    return list;
+  }
   function walk(text, fn) {
     var n = 0, last = 0;
     text.replace(PH, function (m, inner, at) {
@@ -3783,24 +4286,34 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
 
   function mailCard(sec) {
     var el = document.createElement('div');
+    // Always starts on Residential and is not remembered: the two versions quote different prices.
+    var kinds = sec.kinds || {}, kind = kinds.res ? 'res' : 'com';
+    function ver() { return kinds[kind] || sec; }
     el.className = 'mail';
     el.innerHTML = '<div class="mail-bar"><b></b>' +
-      (sec.es && sec.en ? '<button type="button" class="small" data-lang="es">Espa\u00f1ol</button><button type="button" class="small" data-lang="en">English</button>' : '') +
+      (kinds.res && kinds.com ? '<span class="mail-kind" role="group" aria-label="Customer type"><button type="button" class="small" data-kind="res">Residential</button><button type="button" class="small" data-kind="com">Commercial</button></span>' : '') +
+      (ver().es && ver().en ? '<button type="button" class="small" data-lang="es">Espa\u00f1ol</button><button type="button" class="small" data-lang="en">English</button>' : '') +
       '<button type="button" class="small primary">Copy email</button></div>' +
       '<div class="mail-fill"></div><div class="mail-text"></div><div class="status" role="status"></div>';
     var bar = el.querySelector('.mail-bar'), box = el.querySelector('.mail-fill'), body = el.querySelector('.mail-text'), st = el.querySelector('.status');
-    function cur() { return sec[lang] ? lang : (sec.es ? 'es' : 'en'); }
+    function cur() { var v = ver(); return v[lang] ? lang : (v.es ? 'es' : 'en'); }
     function draw() {
-      var l = cur(), text = sec[l], keys = keysOf(text);
-      bar.querySelector('b').textContent = sec.es && sec.en ? 'Email' : 'Email, ' + (/\bsaludos\b/i.test(text) && /\byour\b/i.test(text) ? 'Spanish and English together' : l === 'es' ? 'Spanish only' : 'English only');
+      var l = cur(), v = ver(), text = v[l], keys = keysOf(text);
+      bar.querySelector('b').textContent = v.es && v.en ? 'Email' : 'Email, ' + (/\bsaludos\b/i.test(text) && /\byour\b/i.test(text) ? 'Spanish and English together' : l === 'es' ? 'Spanish only' : 'English only');
       bar.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
+      bar.querySelectorAll('[data-kind]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.kind === kind ? 'true' : 'false'); });
       body.lang = l; body.innerHTML = fill(text, sec.values, true);
       st.textContent = '';
       box.hidden = !keys.length; box.textContent = '';
       keys.forEach(function (k) {
-        var lab = document.createElement('label'), inp = document.createElement('input');
+        var lab = document.createElement('label'), pickRouter = k === 'router guide';
+        var inp = document.createElement(pickRouter ? 'select' : MULTILINE.test(k) ? 'textarea' : 'input');
         lab.textContent = label(k);
-        inp.type = 'text'; inp.autocomplete = 'off'; inp.value = sec.values[k] || '';
+        if (pickRouter) {
+          inp.add(new Option('Choose a router', ''));
+          routers().forEach(function (r) { inp.add(new Option(r.name, r.url)); });
+        } else if (inp.tagName === 'INPUT') inp.type = 'text';
+        inp.autocomplete = 'off'; inp.value = sec.values[k] || '';
         inp.oninput = function () { sec.values[k] = inp.value.trim(); body.innerHTML = fill(text, sec.values, true); st.textContent = ''; };
         lab.appendChild(inp); box.appendChild(lab);
       });
@@ -3808,6 +4321,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (!b) return;
+      if (b.dataset.kind) { kind = b.dataset.kind; draw(); return; }
       if (b.dataset.lang) {
         var top = b.getBoundingClientRect().top;
         lang = b.dataset.lang;
@@ -3816,7 +4330,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
         window.scrollBy(0, b.getBoundingClientRect().top - top);   // keep the clicked email in place
         return;
       }
-      var text = sec[cur()], missing = keysOf(text).filter(function (k) { return !sec.values[k]; }).map(label);
+      var text = ver()[cur()], missing = keysOf(text).filter(function (k) { return !sec.values[k]; }).map(label);
       copyText(fill(text, sec.values, false)).then(function () {
         st.className = 'status ' + (missing.length ? 'err' : 'ok');
         st.textContent = missing.length ? 'Copied, but still blank: ' + missing.join(', ') + '.' : 'Copied.';
@@ -3951,8 +4465,9 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
   var index = [];
   pages.forEach(function (p) {
     p.sections.forEach(function (s) {
-      var body = (s.ref || [s.es, s.en].filter(Boolean).join('\n')).normalize('NFC').replace(/^>+ /gm, '').replace(/\s+/g, ' ');
-      index.push({ page: p, sec: s, body: body, title: norm(p.title + ' ' + s.title), hay: norm(body) });
+      var k = s.kinds || {}, texts = s.kinds ? [k.res, k.com].filter(Boolean) : [s];
+      var body = (s.ref || texts.map(function (v) { return [v.es, v.en].filter(Boolean).join('\n'); }).join('\n')).normalize('NFC').replace(/^>+ /gm, '').replace(/\s+/g, ' ');
+      index.push({ page: p, sec: s, body: body, title: norm(p.title + ' ' + s.title + (s.kinds ? ' residential residencial commercial comercial' : '')), hay: norm(body) });
     });
   });
   function search(text) {
