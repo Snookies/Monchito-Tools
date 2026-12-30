@@ -303,6 +303,15 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
 #notice-cards:empty { display: none; }
 #notice-cards .mail-text { display: block; min-height: 0; border: 0; border-radius: 0; resize: none; overflow: hidden; font-family: var(--font-body); font-size: 14px; }
 #notice-cards .mail-text:focus-visible { outline-offset: -2px; }
+/* Copy buttons: a clicked button changes color and says what happened, then goes back */
+button.copied, button.copied:hover { background: var(--ok) !important; border-color: var(--ok) !important; color: var(--surface) !important; }
+button.copy-warn, button.copy-warn:hover { background: var(--err) !important; border-color: var(--err) !important; color: var(--surface) !important; }
+@media (prefers-reduced-motion: no-preference) {
+  button.copied { animation: copy-pop .3s ease-out; }
+  button.copy-warn { animation: copy-shake .3s ease-in-out; }
+}
+@keyframes copy-pop { 0% { transform: scale(.92); } 55% { transform: scale(1.07); } 100% { transform: scale(1); } }
+@keyframes copy-shake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
 /* ---- Themes: default (above), Milkshake, Bliss ----
    Milkshake follows the device's light/dark setting (white base / navy base), like the default theme. */
 :root[data-theme="milkshake"] {
@@ -913,6 +922,27 @@ header h1 .home { color: inherit; text-decoration: none; }
 </div>
 
 <script>
+// Shows the result of a copy on the button itself. how: 'ok', 'warn' (copied, but something needs a look) or 'fail'.
+function flashCopy(btn, how) {
+  var ok = how === 'ok';
+  if (!btn.dataset.label) {
+    btn.dataset.label = btn.textContent;
+    btn.style.minWidth = btn.offsetWidth + 'px';   // the button does not shrink while the text changes
+  }
+  clearTimeout(btn.copyTimer);
+  btn.classList.remove('copied', 'copy-warn');
+  void btn.offsetWidth;   // restarts the animation when it is clicked again
+  btn.classList.add(ok ? 'copied' : 'copy-warn');
+  btn.textContent = ok ? '\u2713 Copied' : how === 'warn' ? '! Copied' : '\u2715 Not copied';
+  btn.copyTimer = setTimeout(function () {
+    btn.classList.remove('copied', 'copy-warn');
+    btn.textContent = btn.dataset.label;
+    btn.style.minWidth = '';
+    delete btn.dataset.label;
+  }, 1800);
+}
+</script>
+<script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var els = {
@@ -1003,7 +1033,7 @@ header h1 .home { color: inherit; text-decoration: none; }
       'Coordenadas: ' + (url || c);
   }
 
-  function copyText(text, okMsg, fallbackEl) {
+  function copyText(btn, text, okMsg, fallbackEl) {
     function fallback() {
       var ta = fallbackEl || document.createElement('textarea');
       if (!fallbackEl) { ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); }
@@ -1011,10 +1041,11 @@ header h1 .home { color: inherit; text-decoration: none; }
       var done = false;
       try { done = document.execCommand('copy'); } catch (e) {}
       if (!fallbackEl) document.body.removeChild(ta);
+      flashCopy(btn, done ? 'ok' : 'fail');
       setStatus(done ? okMsg : 'Copy was blocked. Select the text and copy it manually.', done ? 'ok' : 'err');
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { setStatus(okMsg, 'ok'); }, fallback);
+      navigator.clipboard.writeText(text).then(function () { flashCopy(btn, 'ok'); setStatus(okMsg, 'ok'); }, fallback);
     } else { fallback(); }
   }
 
@@ -1029,10 +1060,10 @@ header h1 .home { color: inherit; text-decoration: none; }
 
   $('btn-extract').addEventListener('click', extract);
   $('btn-clear').addEventListener('click', clearAll);
-  $('btn-copy').addEventListener('click', function () { copyText(buildSummary(), 'Copied all fields.'); });
+  $('btn-copy').addEventListener('click', function () { copyText(this, buildSummary(), 'Copied all fields.'); });
   $('btn-fsan').addEventListener('click', function () {
     if (!els.fsan.value) { setStatus('No FSAN to copy yet.', 'err'); return; }
-    copyText(els.fsan.value, 'FSAN copied.', els.fsan);
+    copyText(this, els.fsan.value, 'FSAN copied.', els.fsan);
   });
   els.input.addEventListener('paste', function () { setTimeout(function () { if (els.input.value.trim()) extract(); }, 0); });
   els.coords.addEventListener('input', renderCoords);
@@ -1305,6 +1336,7 @@ header h1 .home { color: inherit; text-decoration: none; }
     copy.addEventListener('click', function () {
       function done(ok) {
         var blank = ta.value.indexOf(NA) >= 0;
+        flashCopy(copy, !ok ? 'fail' : blank ? 'warn' : 'ok');
         st.className = 'status ' + (ok && !blank ? 'ok' : 'err');
         st.textContent = !ok ? 'Copy was blocked. Select the text and press Ctrl+C.' : blank ? 'Copied, but it still has ' + NA + '.' : 'Copied.';
       }
@@ -1480,14 +1512,14 @@ header h1 .home { color: inherit; text-decoration: none; }
       'Start Time: ' + output.start.textContent + '\n' +
       'End Time: ' + output.end.textContent + '\n' +
       'Down Time: ' + output.down.textContent;
-    function copied() { copyStatus.textContent = 'Result copied.'; copyStatus.className = 'status ok'; }
+    function copied() { flashCopy($('c-copy'), 'ok'); copyStatus.textContent = 'Result copied.'; copyStatus.className = 'status ok'; }
     function fallback() {
       var area = document.createElement('textarea');
       area.value = text; area.style.position = 'fixed'; area.style.opacity = '0';
       document.body.appendChild(area); area.focus(); area.select();
       var done = false; try { done = document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(area);
-      if (done) copied(); else { copyStatus.textContent = 'Copy was blocked. Select the result manually.'; copyStatus.className = 'status err'; }
+      if (done) copied(); else { flashCopy($('c-copy'), 'fail'); copyStatus.textContent = 'Copy was blocked. Select the result manually.'; copyStatus.className = 'status err'; }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(copied, fallback); else fallback();
   }
@@ -4332,9 +4364,10 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
       }
       var text = ver()[cur()], missing = keysOf(text).filter(function (k) { return !sec.values[k]; }).map(label);
       copyText(fill(text, sec.values, false)).then(function () {
+        flashCopy(b, missing.length ? 'warn' : 'ok');
         st.className = 'status ' + (missing.length ? 'err' : 'ok');
         st.textContent = missing.length ? 'Copied, but still blank: ' + missing.join(', ') + '.' : 'Copied.';
-      }, function () { st.className = 'status err'; st.textContent = 'Could not copy. Select the text and press Ctrl+C.'; });
+      }, function () { flashCopy(b, 'fail'); st.className = 'status err'; st.textContent = 'Could not copy. Select the text and press Ctrl+C.'; });
     });
     draw(); cards.push(draw);
     return el;
