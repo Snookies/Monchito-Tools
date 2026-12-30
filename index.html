@@ -259,6 +259,10 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
   .docs-ref > .docs-flow > .docs-ask.two + .docs-lanes::before { content: ""; position: absolute; left: calc(25% - 4px); right: calc(25% - 4px); top: -18px; height: 18px; border: 2px solid var(--muted); border-bottom: 0; border-radius: 8px 8px 0 0; }
 }
 .docs-codes td:first-child { font-family: var(--font-mono); padding-right: 24px; }
+.docs-files { list-style: none; }
+.docs-ref .docs-files { padding: 0; }
+.docs-ref .docs-files li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.docs-files b { flex: 1; min-width: 90px; font-weight: 600; font-size: 14px; }
 /* An email that can be copied */
 .mail { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .mail-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
@@ -710,6 +714,7 @@ header h1 .home { color: inherit; text-decoration: none; }
   <nav class="links" aria-label="Other tools">
     <a href="plan-checker/index.html"><b>Plan Change Checker</b><span>Check if a plan change needs new equipment</span></a>
     <a href="https://www.bentopdf.com/merge-pdf" target="_blank" rel="noopener"><b>BentoPDF Merge</b><span>Merge PDF files into one document (opens in a new tab)</span></a>
+    <a href="https://docs.opticofiber.com/" target="_blank" rel="noopener"><b>Optico Documents</b><span>Company forms and guides (opens in a new tab)</span></a>
   </nav>
 
   <div class="tabs" role="tablist" aria-label="Tools">
@@ -1901,6 +1906,26 @@ function flashCopy(btn, how) {
 | Eero 7                                                                  | $6.00 mensual                            | 
 | Eero Pro 7 															  | $10.00 mensual                           | 
 | Eero Max 7                                                              | $22.00 mensual                           |
+
+# Guides
+## Phone Menu (*12)
+Menu options and how to set up call forwarding. Menú telefónico, telefonía, voicemail.
+
+Español: assets/guides/phone-menu-es.pdf
+English: assets/guides/phone-menu-en.pdf
+
+## Fax Settings
+Recommended fax machine settings for VoIP: G711, 9600 bps, ECM off. Configuración de fax.
+
+Español: assets/guides/fax-settings-es.pdf
+English: assets/guides/fax-settings-en.pdf
+
+## Speed Test Guides
+Interactive step-by-step guides, not PDFs. Each one has an English / Español switch at the top. Prueba de velocidad.
+
+Computer (speedtest.net): https://claude.ai/artifact/5WrhRgFs2puf5AjWmrLCoV
+Phone (Speedtest app): https://claude.ai/artifact/75bXH3Gk1JYEuZa9LxGjwb
+eero App: https://claude.ai/artifact/K5HoogFsSfTiCyaQACdAEL
 
 # Customer Service Quick Links
 
@@ -3259,9 +3284,6 @@ C - Completada
 A - Aceptado
 R- Rechazada
 
-Liberty - 1 page
-Claro - 3 pages
-
 # Instruciones Portabilidad
 
 	Saludos, 
@@ -4061,6 +4083,10 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
    Reads the markdown notes embedded above and shows them as documentation pages.
    - Tab-indented text in the notes is an email: it gets a Copy button, a language switch and fill-in fields.
    - Text that is not indented is reference material and is shown as a normal page.
+   - "Name: assets/guides/file.pdf" is a PDF stored on the site. It gets Open and Download buttons.
+     There is no link to copy on purpose: this site is internal, so customers get the file as an attachment.
+     To add one, put the file in assets/guides and add its line under Guides.
+     "Name: https://claude.ai/artifact/..." is an online guide. It gets an Open button.
    - Lines starting with > are a workflow: the question first, then one more > for each step further.
      Each answer becomes a card with numbered steps. "Assign to: Name" is highlighted at the bottom.
      "Note: text" is a warning shown under the step before it.
@@ -4226,6 +4252,14 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
     }
     return top.next.map(ask).join('');
   }
+  var PDF = /^\s*(.+?):\s*(assets\/\S+\.pdf|https:\/\/claude\.ai\/artifact\/\w+)\s*$/i;
+  function files(rows) {
+    return '<ul class="docs-files">' + rows.map(function (r) {
+      var m = PDF.exec(r), name = esc(m[1]), url = esc(m[2]);
+      return '<li><b>' + name + '</b><a class="btn" href="' + url + '" target="_blank" rel="noopener" aria-label="Open ' + name + '">Open</a>' +
+        (/^assets/.test(url) ? '<a class="btn" href="' + url + '" download aria-label="Download ' + name + '">Download</a>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
   function refHtml(text) {
     var html = '', links = [];
     function flush() { if (links.length) html += '<ul>' + links.join('') + '</ul>'; links = []; }
@@ -4241,6 +4275,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
       }
       flush();
       if (l.length > 1 && l.every(function (x) { return /^\s*\|/.test(x); })) { html += table(l); return; }
+      if (l.every(function (x) { return PDF.test(x); })) { html += files(l); return; }
       if (l.every(function (x) { return /^>+\s/.test(x); })) { html += flow(l); return; }
       if (l.length > 1 && l.every(function (x) { return /^[A-Z]{1,3}\s*-\s/.test(x); })) {
         html += '<table class="docs-table docs-codes"><tbody>' + l.map(function (x) {
