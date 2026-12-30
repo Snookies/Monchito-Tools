@@ -1923,9 +1923,9 @@ English: assets/guides/fax-settings-en.pdf
 ## Speed Test Guides
 Interactive step-by-step guides, not PDFs. Each one has an English / Español switch at the top. Prueba de velocidad.
 
-Computer (speedtest.net): https://claude.ai/artifact/5WrhRgFs2puf5AjWmrLCoV
-Phone (Speedtest app): https://claude.ai/artifact/75bXH3Gk1JYEuZa9LxGjwb
-eero App: https://claude.ai/artifact/K5HoogFsSfTiCyaQACdAEL
+Computer (speedtest.net): assets/guides/speed-test-computer.html
+Phone (Speedtest app): assets/guides/speed-test-phone.html
+eero App: assets/guides/speed-test-eero.html
 
 # Customer Service Quick Links
 
@@ -4086,7 +4086,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
    - "Name: assets/guides/file.pdf" is a PDF stored on the site. It gets Open and Download buttons.
      There is no link to copy on purpose: this site is internal, so customers get the file as an attachment.
      To add one, put the file in assets/guides and add its line under Guides.
-     "Name: https://claude.ai/artifact/..." is an online guide. It gets an Open button.
+     "Name: assets/guides/file.html" is an interactive guide. It gets an Open button.
    - Lines starting with > are a workflow: the question first, then one more > for each step further.
      Each answer becomes a card with numbered steps. "Assign to: Name" is highlighted at the bottom.
      "Note: text" is a warning shown under the step before it.
@@ -4252,12 +4252,12 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
     }
     return top.next.map(ask).join('');
   }
-  var PDF = /^\s*(.+?):\s*(assets\/\S+\.pdf|https:\/\/claude\.ai\/artifact\/\w+)\s*$/i;
+  var PDF = /^\s*(.+?):\s*(assets\/\S+\.(?:pdf|html))\s*$/i;
   function files(rows) {
     return '<ul class="docs-files">' + rows.map(function (r) {
       var m = PDF.exec(r), name = esc(m[1]), url = esc(m[2]);
       return '<li><b>' + name + '</b><a class="btn" href="' + url + '" target="_blank" rel="noopener" aria-label="Open ' + name + '">Open</a>' +
-        (/^assets/.test(url) ? '<a class="btn" href="' + url + '" download aria-label="Download ' + name + '">Download</a>' : '') + '</li>';
+        (/\.pdf$/i.test(url) ? '<a class="btn" href="' + url + '" download aria-label="Download ' + name + '">Download</a>' : '') + '</li>';
     }).join('') + '</ul>';
   }
   function refHtml(text) {
