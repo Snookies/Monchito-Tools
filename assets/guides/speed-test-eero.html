@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eero App speed test guide</title>
+<meta name="claude:search" content="An interactive three-step guide that shows Optico Fiber customers how to run a speed test in the eero App. A practice phone spotlights where to tap: Internet, then Run speed test, then the results, and explains why a device can show a different result. Orange, black and white, in English and Spanish. Also called a stepper, walkthrough or tutorial.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap">
+<style>
+body{margin:0;background:#fff}
+.preview{display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:8px 16px;font:500 14px Montserrat,sans-serif;color:#555}
+.preview button{min-height:44px;padding:0 12px;border:0;background:none;font:inherit;color:#555;cursor:pointer}
+.preview button[aria-pressed=true]{color:#000;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:#f4481e}
+</style></head><body>
+<div class="preview" role="group" aria-label="Preview language"><button data-set="en" aria-pressed="true">English</button><button data-set="es" aria-pressed="false">Español</button></div>
+
+<!-- WIDGET START: copy from here to WIDGET END into the website. Set data-lang to "en" or "es". -->
+<section class="ofee" data-lang="en" aria-labelledby="ofee-title">
+<style>
+.ofee{--o:#f4481e;--ink:#000;--mute:#595959;--line:#d9d9d9;color-scheme:light;background:#fff;color:var(--ink);font:400 16px/1.55 Montserrat,"Segoe UI",sans-serif;max-width:1240px;margin:0 auto;padding:24px 24px 64px}
+.ofee *,.ofee *::before{box-sizing:border-box;min-width:0}
+.ofee h2{font:800 clamp(30px,4.6vw,50px)/1.05 Poppins,Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 12px;max-width:17ch;text-wrap:balance}
+.ofee .lead{margin:0 0 20px;max-width:58ch;color:#333}
+.ofee .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.ofee button,.ofee a{font:inherit;cursor:pointer}
+.ofee :focus-visible{outline:3px solid #000;outline-offset:3px}
+.ofee .wire{display:flex;align-items:center;gap:16px;max-width:660px;margin:0 0 36px}
+.ofee .wire svg{flex:none;width:52px;height:52px;padding:8px;border-radius:6px;background:var(--o);fill:none;stroke:#000;stroke-width:3.5;stroke-linejoin:round}
+.ofee .wire p{margin:0}.ofee .wire b{display:block;font-size:18px;line-height:1.3}
+/* steps */
+.ofee ol{list-style:none;margin:0;padding:0}
+.ofee li{position:relative;padding-bottom:12px}
+.ofee li::before{content:"";position:absolute;left:20px;top:22px;bottom:-22px;width:4px;background:var(--line)}
+.ofee li:last-child::before{display:none}
+.ofee li.done::before{background:var(--o)}
+.ofee .tab{position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;color:var(--mute);font-weight:600}
+.ofee .num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:4px solid var(--line);background:#fff;color:var(--mute);font:700 17px/1 Poppins,sans-serif;transition:background .3s,border-color .3s}
+.ofee .done .num{border-color:var(--o);color:#000}
+.ofee .on .num{border-color:var(--o);background:var(--o);color:#000}
+.ofee .on .tab{color:#000;font-size:19px;font-weight:700;line-height:1.25}
+.ofee .skip .num{border-style:dashed;border-color:#8c8c8c}
+.ofee .skip .tab .t::after{content:attr(data-skip);display:block;font-size:14px;font-weight:500}
+.ofee .body{display:none;padding:4px 0 16px 60px}
+.ofee .on .body{display:block}
+.ofee .body p{margin:0 0 16px}
+.ofee .mt{display:none}
+.ofee .acts{display:flex;flex-wrap:wrap;gap:12px}
+.ofee .btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:2px solid #000;border-radius:6px;background:#000;color:#fff;font-weight:700;text-decoration:none}
+.ofee .btn:hover{background:#333}
+.ofee .btn.alt{background:#fff;color:#000}.ofee .btn.alt:hover{background:#eee}
+.ofee .help{margin-top:16px;padding:14px 16px;background:#ffe9e1;border-radius:6px}
+.ofee .help p{margin:0 0 8px}.ofee .help p:last-child{margin:0}
+.ofee .help a{color:#000;font-weight:700}
+.ofee [hidden]{display:none!important}
+/* practice phone */
+.ofee .help ul{margin:0 0 8px;padding-left:20px;list-style:disc}.ofee .left .help li{display:list-item;padding:0 0 4px}.ofee .help li::before{display:none}
+.ofee .stage{display:flex;justify-content:center;background:var(--o);padding:clamp(18px,3vw,36px);border-radius:6px}
+.ofee .phone{width:290px;padding:9px;background:#000;border-radius:38px}
+.ofee .screen{position:relative;overflow:hidden;height:530px;border-radius:30px;background:#f1f1f1;color:#000;font-size:14px;line-height:1.35;user-select:none}
+.ofee .view{position:absolute;inset:0;display:flex;flex-direction:column;padding:26px 14px 0;transition:transform .4s}
+.ofee .home{background:#1c1c1c;color:#fff}.ofee .net{background:#f1f1f1;transform:translateX(100%)}
+.ofee .screen.in .net{transform:none}.ofee .screen.in .home{transform:translateX(-30%)}
+.ofee .hd{font-weight:700;font-size:17px;margin:0 0 14px}.ofee .hd i,.ofee .row i{display:block;font-style:normal;font-weight:500;font-size:13px;opacity:.72}
+.ofee .row{display:flex;align-items:center;gap:12px;padding:10px 12px;font-weight:600;background:#333;min-height:50px}
+.ofee .row::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
+.ofee .row svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ofee .row.a{border-radius:10px;margin-bottom:10px}.ofee .row.b{border-radius:10px 10px 0 0;border-bottom:1px solid #555}.ofee .row.c{border-radius:0 0 10px 10px}
+.ofee .sheet{flex:1;margin:18px -14px 0;padding:16px 14px;background:#f1f1f1;color:#000;border-radius:18px 18px 0 0}
+.ofee .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ofee .duo span{height:56px;padding:10px 12px;border-radius:10px;background:#fff;font-weight:600;font-size:13px}
+.ofee .tabs{display:flex;justify-content:space-around;margin:0 -14px;padding:10px 6px 16px;background:#fff;color:#666;font-size:13px;font-weight:500;border-top:1px solid #ddd}
+.ofee .tabs b{color:#000;box-shadow:0 3px var(--o)}
+.ofee .net .hd{text-align:center;margin:0}.ofee .net .hd svg{display:block;width:44px;height:44px;margin:14px auto 8px;fill:none;stroke:#000;stroke-width:1.4}
+.ofee .card{margin-top:14px;padding:4px 14px;background:#fff;border-radius:10px}
+.ofee .card div{padding:9px 0;font-weight:600}.ofee .card div+div{border-top:1px solid #e4e4e4}.ofee .card i{display:block;font-style:normal;font-weight:500;font-size:13px;color:#595959}
+.ofee .out{opacity:0;transition:opacity .4s}.ofee .out.show{opacity:1}
+.ofee .run{position:relative;overflow:hidden;margin:auto 0 14px;padding:13px;border-radius:8px;background:#000;color:#fff;text-align:center;font-weight:700}
+.ofee .run::before{content:"";position:absolute;inset:0;width:var(--p,0%);background:#5c5c5c}.ofee .run span{position:relative}
+.ofee .spot{position:absolute;padding:0;border:4px solid var(--o);border-radius:13px;background:none;box-shadow:0 0 0 1500px rgba(0,0,0,.6);transition:left .4s,top .4s,width .4s,height .4s,opacity .2s}
+.ofee .spot.off{opacity:0;pointer-events:none}
+.ofee .note{margin:10px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.ofee .phone{width:262px}.ofee .screen{height:440px}.ofee .sheet{margin-top:12px;padding-top:12px}.ofee .net .hd svg{width:34px;height:34px;margin:0 auto 4px}.ofee .card{margin-top:10px}.ofee .card div{padding:6px 0}}
+@media(max-width:860px){
+.ofee{padding:16px 16px 48px}.ofee .lead{margin-bottom:16px}.ofee .wire{margin-bottom:20px;gap:12px}
+.ofee .cols{display:flex;flex-direction:column;gap:20px;align-items:stretch}.ofee .right{display:contents}.ofee .stage{order:0}.ofee .left{order:1}.ofee .note{order:2;margin:0}
+.ofee ol{display:grid;grid-template-columns:repeat(2,1fr) 44px;row-gap:18px}
+.ofee li{display:contents}.ofee li::before{display:none}
+.ofee .tab{grid-row:1;gap:0;width:auto}.ofee .tab .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ofee .num{position:relative;z-index:1}
+.ofee li:not(:last-child) .tab::before{content:"";position:absolute;left:40px;right:0;top:20px;height:4px;background:var(--line)}
+.ofee li.done .tab::before{background:var(--o)}
+.ofee .body{grid-row:2;grid-column:1/-1;padding:0;min-height:190px}
+.ofee .mt{display:block;font-weight:700;font-size:20px;line-height:1.25;margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.ofee *{transition:none!important}}
+</style>
+<h2 id="ofee-title"></h2><p class="lead"></p>
+<div class="wire"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 22 24 8l17 14v18H7z"/><path d="M24 46V28M17 34l7-7 7 7"/></svg><p><b></b> <span></span></p></div>
+<div class="cols">
+ <div class="left"><ol></ol></div>
+ <div class="right"><div class="stage" aria-hidden="true"><div class="phone"><div class="screen">
+  <div class="view home"><p class="hd">My home<i>Online</i></p>
+   <div class="row a"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-7 6-7 13 0 19M12 2.5c7 6 7 13 0 19"/></svg>Internet</div>
+   <div class="row b"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="9" rx="4"/><path d="M11 12.5h2"/></svg><span>Living room<i>Gateway</i></span></div><div class="row c"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="9" rx="4"/><path d="M11 12.5h2"/></svg>Bedroom</div>
+   <div class="sheet"><b>Devices</b><div class="duo"><span>Online</span><span>Offline</span></div></div><div class="tabs"><b>Home</b><span>Devices</span><span>Activity</span><span>Settings</span></div></div>
+  <div class="view net"><p class="hd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-7 6-7 13 0 19M12 2.5c7 6 7 13 0 19"/></svg>Internet</p>
+   <div class="card"><div>Wired connection<i>Online</i></div></div>
+   <div class="card out"><div>Download<i class="r"></i></div><div>Upload<i class="r"></i></div></div>
+   <div class="run"><span>Run speed test</span></div><div class="tabs"><b>Home</b><span>Devices</span><span>Activity</span><span>Settings</span></div></div>
+  <button class="spot off" type="button" tabindex="-1"></button>
+ </div></div></div><p class="note"></p></div>
+</div>
+<script>
+(()=>{
+const T={
+en:{title:"How to run a speed test in the eero App",lead:"Use the eero App to see the speed Optico Fiber delivers to your gateway eero. Results appear in about a minute.",
+ wire:["This test measures your gateway eero","That's the eero connected to your Optico Fiber service. The result doesn't show the wifi speed of your devices, so it won't change as you move around your home."],
+ note:"Practice screen. Tap the highlighted area to continue. The real eero App may look slightly different.",
+ r:"Your result",run:"Running test",
+ s:[["Tap Internet","Open the eero App. On the Home tab, tap Internet."],
+ ["Tap Run speed test","The button is at the bottom of the screen."],
+ ["See your results","When the test finishes, your download and upload speeds appear. Compare them with the speed of your plan."]],
+ next:"Next step",low:"My speed looks low",diff:"My device shows less",
+ why:["It's normal for a device to show a different result. These can lower it:",["The device can't reach the full speed of your plan","It's far from the closest eero","Where your eeros are placed","Interference from other wifi devices or reflective surfaces"],"To test a device, use Speedtest.net. An Ethernet cable is the ideal connection."],again:"Start over",
+ help:"Pause downloads and streaming at home, then run the test again.",call:"Still low? Call tech support:"},
+es:{title:"Cómo hacer una prueba de velocidad en la eero App",lead:"Usa la eero App para ver la velocidad que Optico Fiber entrega a tu eero principal (gateway). Los resultados aparecen en cerca de un minuto.",
+ wire:["Esta prueba mide tu eero principal (gateway)","Es el eero conectado a tu servicio de Optico Fiber. El resultado no muestra la velocidad del wifi en tus equipos, así que no cambia si te mueves por tu hogar."],
+ note:"Pantalla de práctica. Toca el área resaltada para continuar. La eero App real puede verse un poco diferente.",
+ r:"Tu resultado",run:"Midiendo",
+ s:[["Toca Internet","Abre la eero App. En la pestaña Home (inicio), toca Internet."],
+ ["Toca Run speed test","El botón para hacer la prueba está en la parte de abajo de la pantalla."],
+ ["Mira tus resultados","Cuando termine la prueba, verás tus velocidades de bajada y subida. Compáralas con la velocidad de tu plan."]],
+ next:"Próximo paso",low:"Mi velocidad se ve baja",diff:"Mi equipo muestra menos",
+ why:["Es normal que un equipo muestre un resultado diferente. Esto puede bajarlo:",["El equipo no alcanza la velocidad completa de tu plan","Está lejos del eero más cercano","La ubicación de tus eeros","Interferencia de otros equipos wifi o superficies reflectantes"],"Para probar un equipo, usa Speedtest.net. Un cable Ethernet es la conexión ideal."],again:"Empezar de nuevo",
+ help:"Pausa las descargas y el streaming en tu hogar y vuelve a hacer la prueba.",call:"¿Sigue baja? Llama a soporte técnico:"}};
+const root=document.querySelector('.ofee'),$=s=>root.querySelector(s),ol=$('ol'),spot=$('.spot'),scr=$('.screen'),run=$('.run'),out=$('.out');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let L,cur=0,target=null,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,calm.matches?0:ms));
+function place(){
+ if(!target){spot.classList.add('off');return}
+ const a=scr.getBoundingClientRect(),b=target.getBoundingClientRect(),p=5;
+ Object.assign(spot.style,{left:b.left-a.left-p+'px',top:b.top-a.top-p+'px',width:b.width+2*p+'px',height:b.height+2*p+'px'});
+ spot.classList.remove('off');
+}
+const aim=el=>{target=el;place()};
+function show(n,focus){
+ timers.forEach(clearTimeout);timers=[];cur=n;
+ [...ol.children].forEach((li,i)=>{
+  li.classList.toggle('on',i===n);li.classList.toggle('done',i<n);
+  const b=li.querySelector('.tab');i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');
+ });
+ root.querySelectorAll('.help').forEach(h=>h.hidden=true);
+ if(focus)ol.children[n].querySelector('.tab').focus({preventScroll:true});
+ run.style.setProperty('--p','0%');run.firstChild.textContent='Run speed test';out.classList.remove('show');
+ aim(null);scr.classList.toggle('in',n>0);
+ if(n===0)later(()=>aim($('.row.a')),420);
+ if(n===1)later(()=>aim(run),450);
+ if(n===2){
+  run.firstChild.textContent=L.run;
+  for(let i=1;i<=50;i++)later(()=>run.style.setProperty('--p',i*2+'%'),300+i*40);
+  later(()=>{run.style.setProperty('--p','0%');run.firstChild.textContent='Run speed test';out.classList.add('show');aim(out)},2450);
+ }
+}
+const tip=n=>root.querySelectorAll('.help').forEach((h,i)=>h.hidden=i!==n);
+const act={next:()=>show(cur+1,1),again:()=>show(0,1),low:()=>tip(0),diff:()=>tip(1)};
+spot.addEventListener('click',()=>{if(cur<2)show(cur+1)});
+ol.addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]'),t=e.target.closest('.tab');
+ if(a)act[a.dataset.act]();else if(t)show(+t.dataset.n);
+});
+function setLang(l){
+ L=T[l]||T.en;root.lang=T[l]?l:'en';
+ $('h2').textContent=L.title;$('.lead').textContent=L.lead;$('.wire b').textContent=L.wire[0];$('.wire span').textContent=L.wire[1];$('.note').textContent=L.note;
+ root.querySelectorAll('.r').forEach(x=>x.textContent=L.r);
+ const b=(k,alt)=>`<button type="button" class="btn${alt?' alt':''}" data-act="${k}">${L[k]}</button>`;
+ const acts=[b('next'),b('next'),b('again')+b('low',1)+b('diff',1)];
+ ol.innerHTML=L.s.map(([t,d],i)=>`<li><button type="button" class="tab" data-n="${i}"><span class="num">${i+1}</span><span class="t">${t}</span></button><div class="body"><span class="mt" aria-hidden="true">${t}</span><p>${d}</p><div class="acts">${acts[i]}</div>${i===2?`<div class="help" role="status" hidden><p>${L.help}</p><p>${L.call} <a href="tel:+17877289790">787-728-9790</a></p></div><div class="help" role="status" hidden><p>${L.why[0]}</p><ul>${L.why[1].map(x=>`<li>${x}</li>`).join('')}</ul><p>${L.why[2]}</p></div>`:''}</div></li>`).join('');
+ show(cur);
+}
+new ResizeObserver(place).observe(scr);
+document.fonts&&document.fonts.ready.then(place);
+new MutationObserver(()=>setLang(root.dataset.lang)).observe(root,{attributes:true,attributeFilter:['data-lang']});
+setLang(root.dataset.lang);
+})();
+</script>
+</section>
+<!-- WIDGET END -->
+
+<script>
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{document.querySelector('.ofee').dataset.lang=b.dataset.set;document.documentElement.lang=b.dataset.set;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body></html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optico speed test guide</title>
+<meta name="claude:search" content="An interactive five-step guide that shows Optico Fiber customers how to run a correct speed test. A practice Speedtest screen spotlights where to look at each step, after a tip to use an Ethernet cable: the address, the provider name, the server, changing the server, and the Go button. Orange, black and white, in English and Spanish. Also called a stepper, walkthrough or tutorial.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap">
+<style>
+body{margin:0;background:#fff}
+.preview{display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:8px 16px;font:500 14px Montserrat,sans-serif;color:#555}
+.preview button{min-height:44px;padding:0 12px;border:0;background:none;font:inherit;color:#555;cursor:pointer}
+.preview button[aria-pressed=true]{color:#000;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:#f4481e}
+</style></head><body>
+<div class="preview" role="group" aria-label="Preview language"><button data-set="en" aria-pressed="true">English</button><button data-set="es" aria-pressed="false">Español</button></div>
+
+<!-- WIDGET START: copy from here to WIDGET END into the website. Set data-lang to "en" or "es". -->
+<section class="ofst" data-lang="en" aria-labelledby="ofst-title">
+<style>
+.ofst{--o:#f4481e;--ink:#000;--mute:#595959;--line:#d9d9d9;color-scheme:light;background:#fff;color:var(--ink);font:400 16px/1.55 Montserrat,"Segoe UI",sans-serif;max-width:1240px;margin:0 auto;padding:24px 24px 64px}
+.ofst *,.ofst *::before{box-sizing:border-box;min-width:0}
+.ofst h2{font:800 clamp(30px,4.6vw,50px)/1.05 Poppins,Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 12px;max-width:17ch;text-wrap:balance}
+.ofst .lead{margin:0 0 20px;max-width:58ch;color:#333}
+.ofst .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.ofst button,.ofst a{font:inherit;cursor:pointer}
+.ofst :focus-visible{outline:3px solid #000;outline-offset:3px}
+.ofst .wire{display:flex;align-items:center;gap:16px;max-width:660px;margin:0 0 36px}
+.ofst .wire svg{flex:none;width:52px;height:52px;padding:8px;border-radius:6px;background:var(--o);fill:none;stroke:#000;stroke-width:3.5;stroke-linejoin:round}
+.ofst .wire p{margin:0}.ofst .wire b{display:block;font-size:18px;line-height:1.3}
+/* steps */
+.ofst ol{list-style:none;margin:0;padding:0}
+.ofst li{position:relative;padding-bottom:12px}
+.ofst li::before{content:"";position:absolute;left:20px;top:22px;bottom:-22px;width:4px;background:var(--line)}
+.ofst li:last-child::before{display:none}
+.ofst li.done::before{background:var(--o)}
+.ofst .tab{position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;color:var(--mute);font-weight:600}
+.ofst .num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:4px solid var(--line);background:#fff;color:var(--mute);font:700 17px/1 Poppins,sans-serif;transition:background .3s,border-color .3s}
+.ofst .done .num{border-color:var(--o);color:#000}
+.ofst .on .num{border-color:var(--o);background:var(--o);color:#000}
+.ofst .on .tab{color:#000;font-size:19px;font-weight:700;line-height:1.25}
+.ofst .skip .num{border-style:dashed;border-color:#8c8c8c}
+.ofst .skip .tab .t::after{content:attr(data-skip);display:block;font-size:14px;font-weight:500}
+.ofst .body{display:none;padding:4px 0 16px 60px}
+.ofst .on .body{display:block}
+.ofst .body p{margin:0 0 16px}
+.ofst .mt{display:none}
+.ofst .acts{display:flex;flex-wrap:wrap;gap:12px}
+.ofst .btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:2px solid #000;border-radius:6px;background:#000;color:#fff;font-weight:700;text-decoration:none}
+.ofst .btn:hover{background:#333}
+.ofst .btn.alt{background:#fff;color:#000}.ofst .btn.alt:hover{background:#eee}
+.ofst .help{margin-top:16px;padding:14px 16px;background:#ffe9e1;border-radius:6px}
+.ofst .help p{margin:0 0 8px}.ofst .help p:last-child{margin:0}
+.ofst .help a{color:#000;font-weight:700}
+.ofst [hidden]{display:none!important}
+/* practice screen */
+.ofst .stage{background:var(--o);padding:clamp(14px,4vw,48px);border-radius:6px}
+.ofst .note{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.ofst .screen{container-type:inline-size;position:relative;overflow:hidden;border-radius:10px;background:#141414;color:#fff;user-select:none}
+.ofst .bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#e9e9e9}
+.ofst .dots{flex:none;width:38px;height:10px;background:radial-gradient(circle at 5px 5px,#a5a5a5 5px,transparent 5.5px) 0 0/14px 10px}
+.ofst .url{flex:1;height:34px;padding:0 14px;border-radius:17px;background:#fff;color:#000;font-weight:600;font-size:15px;line-height:34px}
+.ofst .pg{position:relative;height:340px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:12px}
+.ofst .go{position:relative;display:grid;place-items:center;width:138px;height:138px;border-radius:50%;font:700 38px/1 Poppins,sans-serif;background:conic-gradient(var(--o) var(--p,0%),#fff 0)}
+.ofst .go::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#141414}
+.ofst .go span{position:relative}
+.ofst .go.small{font-size:19px}
+.ofst .res{font-size:14px;color:#ddd;text-align:center;margin:0;max-width:34ch}
+.ofst .info{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:480px}
+.ofst .who{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35;justify-self:start;padding:4px}
+.ofst .who.l{justify-self:end;text-align:right}
+.ofst .who svg{flex:none;width:34px;height:34px;padding:8px;border:1px solid #888;border-radius:50%;fill:none;stroke:#ccc;stroke-width:2}
+.ofst .who b{display:block;font-weight:600}.ofst .who i{display:block;font-style:normal;color:#aaa;font-size:14px}
+.ofst .chg{display:inline-block;color:#3fa9f5;font-size:14px;padding:2px 0}
+.ofst .pick{position:absolute;inset:auto 0 0;height:210px;padding:18px;background:#2b2b2b;transform:translateY(105%);visibility:hidden;transition:transform .35s,visibility .35s}
+.ofst .pick.open{transform:none;visibility:visible}
+.ofst .q{display:flex;align-items:center;height:42px;padding:0 18px;border-radius:21px;background:#111;font-size:15px}
+.ofst .q::after{content:"";width:2px;height:18px;background:#fff;margin-left:2px}
+.ofst .hit{margin-top:14px;padding:12px 14px;background:#383838;font-weight:700;font-size:15px;opacity:0}
+.ofst .hit.show{opacity:1}
+.ofst .spot{position:absolute;padding:0;border:4px solid var(--o);border-radius:12px;background:none;box-shadow:0 0 0 1500px rgba(0,0,0,.62);transition:left .5s,top .5s,width .5s,height .5s,border-radius .5s,opacity .2s}
+.ofst .spot.round{border-radius:50%}.ofst .spot.off{opacity:0;pointer-events:none}
+@container (max-width:400px){.ofst .who{font-size:13px;gap:7px}.ofst .who i,.ofst .chg{font-size:13px}.ofst .who svg{width:26px;height:26px;padding:5px}.ofst .info{gap:4px}.ofst .pg{height:250px;padding:4px}.ofst .pick{height:180px}.ofst .go{width:100px;height:100px;font-size:30px}.ofst .hit{font-size:14px}}
+@media(max-width:860px){
+.ofst{padding:16px 16px 48px}.ofst .lead{margin-bottom:16px}.ofst .wire{margin-bottom:20px;gap:12px}
+.ofst .cols{display:flex;flex-direction:column;gap:20px;align-items:stretch}.ofst .right{display:contents}.ofst .stage{order:0}.ofst .left{order:1}.ofst .note{order:2;margin:0}
+.ofst ol{display:grid;grid-template-columns:repeat(4,1fr) 44px;row-gap:18px}
+.ofst li{display:contents}.ofst li::before{display:none}
+.ofst .tab{grid-row:1;gap:0;width:auto}.ofst .tab .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ofst .num{position:relative;z-index:1}
+.ofst li:not(:last-child) .tab::before{content:"";position:absolute;left:40px;right:0;top:20px;height:4px;background:var(--line)}
+.ofst li.done .tab::before{background:var(--o)}
+.ofst .body{grid-row:2;grid-column:1/-1;padding:0;min-height:190px}
+.ofst .mt{display:block;font-weight:700;font-size:20px;line-height:1.25;margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.ofst *{transition:none!important}}
+</style>
+<h2 id="ofst-title"></h2><p class="lead"></p>
+<div class="wire"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h28v24h-6v6H16v-6h-6z"/><path d="M16 6v9M21.3 6v9M26.7 6v9M32 6v9M24 36v10"/></svg><p><b></b> <span></span></p></div>
+<div class="cols">
+ <div class="left"><ol></ol></div>
+ <div class="right"><div class="stage"><div class="screen" aria-hidden="true">
+  <div class="bar"><span class="dots"></span><div class="url"></div></div>
+  <div class="pg">
+   <div class="go"><span>GO</span></div><p class="res" hidden></p>
+   <div class="info">
+    <div class="who l"><div><b>Optico Fiber</b><i class="ip"></i></div><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><path d="M2 23c0-6 4-9 10-9s10 3 10 9"/></svg></div>
+    <div class="who r"><svg viewBox="0 0 24 24"><path d="M3 2h18v6H3zM3 8h18v7H3zM3 15h18v7H3zM7 5h2M7 11.5h2M7 18.5h2"/></svg><div><b class="srv"></b><i class="city"></i><span class="chg">Change Server</span></div></div>
+   </div>
+   <div class="pick"><div class="q"></div><div class="hit">San Juan - Critical Hub Networks</div></div>
+  </div>
+  <button class="spot off" type="button" tabindex="-1"></button>
+ </div></div><p class="note"></p></div>
+</div>
+<script>
+(()=>{
+const T={
+en:{title:"How to run an accurate speed test",lead:"The server you test against changes your result. Follow these five steps to measure your Optico Fiber connection correctly.",
+ wire:["Use an Ethernet cable if you can","It's the ideal connection for this test. Plug your computer into your eero or router, because Wi-Fi can show lower speeds."],
+ note:"Practice screen. Click the highlighted area to continue. The real Speedtest page may look slightly different.",
+ ip:"Your IP address",other:"Another server",otherCity:"Another location",skip:"Not needed, your server is correct",testing:"Testing",done:"Done",res:"On the real page, your download and upload speeds appear here.",
+ s:[["Go to speedtest.net","Open it in your browser, on the device you want to test."],
+ ["Check that it says Optico Fiber","Look at the left side, below the Go button. This confirms that you're testing your Optico connection."],
+ ["Check the server","On the right side, it should say Critical Hub Networks. Does it?"],
+ ["Change the server","Click “Change Server”, search for “critical hub”, and select San Juan - Critical Hub Networks."],
+ ["Click Go","Wait for the test to finish. You'll see your download and upload speeds."]],
+ open:"Open speedtest.net",next:"Next step",yes2:"Yes, I see it",no2:"No, I don't",yes3:"Yes, it does",no3:"No, it's different",sel:"I selected it",again:"Start over",
+ help:"You may be on mobile data, a VPN or another network. Connect to your Optico router by cable or Wi-Fi, turn off any VPN, and reload the page.",call:"Still not there? Call tech support:"},
+es:{title:"Cómo hacer una prueba de velocidad correcta",lead:"El servidor que uses para la prueba cambia el resultado. Sigue estos cinco pasos para medir bien tu conexión de Optico Fiber.",
+ wire:["Usa un cable Ethernet si puedes","Es la conexión ideal para esta prueba. Conecta tu computadora al eero o router, porque el Wi-Fi puede mostrar velocidades más bajas."],
+ note:"Pantalla de práctica. Haz clic en el área resaltada para continuar. La página real de Speedtest puede verse un poco diferente.",
+ ip:"Tu dirección IP",other:"Otro servidor",otherCity:"Otra ubicación",skip:"No hace falta, tu servidor es el correcto",testing:"Midiendo",done:"Listo",res:"En la página real, aquí verás tus velocidades de bajada y subida.",
+ s:[["Entra a speedtest.net","Ábrelo en tu navegador, en el equipo que quieres probar."],
+ ["Verifica que diga Optico Fiber","Mira el lado izquierdo, debajo del botón Go. Esto confirma que estás probando tu conexión de Optico."],
+ ["Verifica el servidor","En el lado derecho debe decir Critical Hub Networks. ¿Lo dice?"],
+ ["Cambia el servidor","Haz clic en “Change Server” (cambiar servidor), busca “critical hub” y selecciona San Juan - Critical Hub Networks."],
+ ["Haz clic en Go","Espera a que termine la prueba. Verás tus velocidades de bajada y subida."]],
+ open:"Abrir speedtest.net",next:"Próximo paso",yes2:"Sí, lo veo",no2:"No lo veo",yes3:"Sí, lo dice",no3:"No, dice otro",sel:"Ya lo seleccioné",again:"Empezar de nuevo",
+ help:"Puede que estés usando datos móviles, una VPN u otra red. Conéctate a tu router de Optico por cable o Wi-Fi, apaga la VPN y vuelve a cargar la página.",call:"¿Todavía no aparece? Llama a soporte técnico:"}};
+const root=document.querySelector('.ofst'),$=s=>root.querySelector(s),ol=$('ol'),spot=$('.spot'),scr=$('.screen'),go=$('.go'),pick=$('.pick'),hit=$('.hit');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let L,cur=0,skipped=false,target=null,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,calm.matches?0:ms));
+const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+function place(){
+ if(!target){spot.classList.add('off');return}
+ const a=scr.getBoundingClientRect(),b=target.getBoundingClientRect(),p=target===go?8:5;
+ Object.assign(spot.style,{left:b.left-a.left-p+'px',top:b.top-a.top-p+'px',width:b.width+2*p+'px',height:b.height+2*p+'px'});
+ spot.classList.toggle('round',target===go);spot.classList.remove('off');
+}
+const aim=el=>{target=el;place()};
+function type(el,txt,then){
+ if(calm.matches){el.textContent=txt;then&&then();return}
+ el.textContent='';[...txt].forEach((c,i)=>later(()=>{el.textContent+=c;if(i===txt.length-1&&then)then()},60*(i+1)));
+}
+function server(ok){$('.srv').textContent=ok?'Critical Hub Networks':L.other;$('.city').textContent=ok?'San Juan':L.otherCity}
+function show(n,focus){
+ stop();cur=n;
+ [...ol.children].forEach((li,i)=>{
+  li.classList.toggle('on',i===n);li.classList.toggle('done',i<n);
+  li.classList.toggle('skip',i===3&&skipped&&n===4);
+  const b=li.querySelector('.tab');i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');
+ });
+ const h=$('.help');if(h)h.hidden=true;
+ if(focus)ol.children[n].querySelector('.tab').focus({preventScroll:true});
+ pick.classList.remove('open');hit.classList.remove('show');
+ go.style.setProperty('--p','0%');go.classList.remove('small');go.firstChild.textContent='GO';$('.res').hidden=true;
+ $('.url').textContent='speedtest.net';server(n!==3);
+ if(n===0){aim($('.url'));type($('.url'),'speedtest.net')}
+ if(n===1)aim($('.who.l'));
+ if(n===2)aim($('.who.r'));
+ if(n===3){aim($('.chg'));$('.q').textContent='';later(search,1500)}
+ if(n===4)aim(go);
+}
+function search(){
+ stop();aim(null);pick.classList.add('open');
+ later(()=>{aim($('.q'));type($('.q'),'critical hub',()=>{hit.classList.add('show');later(()=>aim(hit),500)})},400);
+}
+function run(){
+ stop();aim(null);go.classList.add('small');go.firstChild.textContent=L.testing;
+ for(let i=1;i<=50;i++)later(()=>go.style.setProperty('--p',i*2+'%'),i*45);
+ later(()=>{go.firstChild.textContent=L.done;$('.res').hidden=false},2400);
+}
+const act={next:()=>show(Math.min(cur+1,4),1),yes3:()=>{skipped=true;show(4,1)},no3:()=>{skipped=false;show(3,1)},sel:()=>{skipped=false;show(4,1)},again:()=>{skipped=false;show(0,1)},no2:()=>{$('.help').hidden=false}};
+spot.addEventListener('click',()=>{
+ if(cur===2)act.yes3();else if(cur===3){if(target===hit)act.sel();else if(target===$('.chg'))search()}else if(cur===4)run();else show(cur+1);
+});
+ol.addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]'),t=e.target.closest('.tab');
+ if(a)act[a.dataset.act]();else if(t){const n=+t.dataset.n;if(n===3)skipped=false;show(n)}
+});
+function setLang(l){
+ L=T[l]||T.en;root.lang=T[l]?l:'en';
+ $('h2').textContent=L.title;$('.lead').textContent=L.lead;$('.wire b').textContent=L.wire[0];$('.wire span').textContent=L.wire[1];$('.note').textContent=L.note;$('.ip').textContent=L.ip;$('.res').textContent=L.res;
+ const b=(k,alt)=>`<button type="button" class="btn${alt?' alt':''}" data-act="${k==='yes2'?'next':k}">${L[k]}</button>`;
+ const open=alt=>`<a class="btn${alt?' alt':''}" href="https://www.speedtest.net/" target="_blank" rel="noopener">${L.open}</a>`;
+ const acts=[b('next')+open(1),b('yes2')+b('no2',1),b('yes3')+b('no3',1),b('sel'),open()+b('again',1)];
+ ol.innerHTML=L.s.map(([t,d],i)=>`<li><button type="button" class="tab" data-n="${i}"><span class="num">${i+1}</span><span class="t" data-skip="${L.skip}">${t}</span></button><div class="body"><span class="mt" aria-hidden="true">${t}</span><p>${d}</p><div class="acts">${acts[i]}</div>${i===1?`<div class="help" role="status" hidden><p>${L.help}</p><p>${L.call} <a href="tel:+17877289790">787-728-9790</a></p></div>`:''}</div></li>`).join('');
+ show(cur);
+}
+new ResizeObserver(place).observe(scr);
+pick.addEventListener('transitionend',place);
+document.fonts&&document.fonts.ready.then(place);
+new MutationObserver(()=>setLang(root.dataset.lang)).observe(root,{attributes:true,attributeFilter:['data-lang']});
+setLang(root.dataset.lang);
+})();
+</script>
+</section>
+<!-- WIDGET END -->
+
+<script>
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{document.querySelector('.ofst').dataset.lang=b.dataset.set;document.documentElement.lang=b.dataset.set;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body></html>

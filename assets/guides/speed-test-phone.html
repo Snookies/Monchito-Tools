@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speedtest app guide</title>
+<meta name="claude:search" content="An interactive five-step guide that shows Optico Fiber customers how to test a phone with the Speedtest mobile app. A practice phone spotlights where to tap: the provider name, the panel to swipe up, the server, changing the server, and the GO button. Orange, black and white, in English and Spanish. Also called a stepper, walkthrough or tutorial.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap">
+<style>
+body{margin:0;background:#fff}
+.preview{display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:8px 16px;font:500 14px Montserrat,sans-serif;color:#555}
+.preview button{min-height:44px;padding:0 12px;border:0;background:none;font:inherit;color:#555;cursor:pointer}
+.preview button[aria-pressed=true]{color:#000;font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:#f4481e}
+</style></head><body>
+<div class="preview" role="group" aria-label="Preview language"><button data-set="en" aria-pressed="true">English</button><button data-set="es" aria-pressed="false">Español</button></div>
+
+<!-- WIDGET START: copy from here to WIDGET END into the website. Set data-lang to "en" or "es". -->
+<section class="ofsa" data-lang="en" aria-labelledby="ofsa-title">
+<style>
+.ofsa{--o:#f4481e;--ink:#000;--mute:#595959;--line:#d9d9d9;color-scheme:light;background:#fff;color:var(--ink);font:400 16px/1.55 Montserrat,"Segoe UI",sans-serif;max-width:1240px;margin:0 auto;padding:24px 24px 64px}
+.ofsa *,.ofsa *::before{box-sizing:border-box;min-width:0}
+.ofsa h2{font:800 clamp(30px,4.6vw,50px)/1.05 Poppins,Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 12px;max-width:20ch;text-wrap:balance}
+.ofsa .lead{margin:0 0 20px;max-width:58ch;color:#333}
+.ofsa .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.ofsa button,.ofsa a{font:inherit;cursor:pointer}
+.ofsa :focus-visible{outline:3px solid #000;outline-offset:3px}
+.ofsa .wire{display:flex;align-items:center;gap:16px;max-width:660px;margin:0 0 36px}
+.ofsa .wire svg{flex:none;width:52px;height:52px;padding:8px;border-radius:6px;background:var(--o);fill:none;stroke:#000;stroke-width:3.5;stroke-linejoin:round}
+.ofsa .wire p{margin:0}.ofsa .wire b{display:block;font-size:18px;line-height:1.3}
+/* steps */
+.ofsa ol{list-style:none;margin:0;padding:0}
+.ofsa li{position:relative;padding-bottom:12px}
+.ofsa li::before{content:"";position:absolute;left:20px;top:22px;bottom:-22px;width:4px;background:var(--line)}
+.ofsa li:last-child::before{display:none}
+.ofsa li.done::before{background:var(--o)}
+.ofsa .tab{position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;color:var(--mute);font-weight:600}
+.ofsa .num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:4px solid var(--line);background:#fff;color:var(--mute);font:700 17px/1 Poppins,sans-serif;transition:background .3s,border-color .3s}
+.ofsa .done .num{border-color:var(--o);color:#000}
+.ofsa .on .num{border-color:var(--o);background:var(--o);color:#000}
+.ofsa .on .tab{color:#000;font-size:19px;font-weight:700;line-height:1.25}
+.ofsa .skip .num{border-style:dashed;border-color:#8c8c8c}
+.ofsa .skip .tab .t::after{content:attr(data-skip);display:block;font-size:14px;font-weight:500}
+.ofsa .body{display:none;padding:4px 0 16px 60px}
+.ofsa .on .body{display:block}
+.ofsa .body p{margin:0 0 16px}
+.ofsa .mt{display:none}
+.ofsa .acts{display:flex;flex-wrap:wrap;gap:12px}
+.ofsa .btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:2px solid #000;border-radius:6px;background:#000;color:#fff;font-weight:700;text-decoration:none}
+.ofsa .btn:hover{background:#333}
+.ofsa .btn.alt{background:#fff;color:#000}.ofsa .btn.alt:hover{background:#eee}
+.ofsa .help{margin-top:16px;padding:14px 16px;background:#ffe9e1;border-radius:6px}
+.ofsa .help p{margin:0 0 8px}.ofsa .help p:last-child{margin:0}
+.ofsa .help a{color:#000;font-weight:700}
+.ofsa [hidden]{display:none!important}
+/* practice phone */
+.ofsa .stage{display:flex;justify-content:center;background:var(--o);padding:clamp(18px,3vw,36px);border-radius:6px}
+.ofsa .phone{width:290px;padding:9px;background:#000;border-radius:38px}
+.ofsa .screen{position:relative;overflow:hidden;height:550px;border-radius:30px;background:#141414;color:#fff;font-size:15px;line-height:1.35;user-select:none}
+.ofsa .mid{position:absolute;inset:0 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.ofsa .go{position:relative;display:grid;place-items:center;flex:none;width:138px;height:138px;border-radius:50%;font:700 36px/1 Poppins,sans-serif;background:conic-gradient(var(--o) var(--p,0%),#fff 0)}
+.ofsa .go::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#141414}.ofsa .go span{position:relative}.ofsa .go.small{font-size:19px}
+.ofsa .res{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;padding:0 20px;text-align:center;font-weight:600}
+.ofsa .res i,.ofsa .who i{display:block;font-style:normal;font-weight:500;font-size:13px;color:#b5b5b5}
+.ofsa .panel{position:absolute;left:0;right:0;bottom:52px;height:262px;padding:22px 16px 0;background:#2b2b2b;border-radius:22px 22px 0 0;transform:translateY(178px);transition:transform .4s}
+.ofsa .panel::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#8a8a8a}
+.ofsa .panel.up{transform:none}
+.ofsa .who{display:flex;gap:11px;align-items:flex-start;font-weight:600;padding:4px 0}
+.ofsa .who svg{flex:none;width:34px;height:34px;padding:8px;border:1px solid #888;border-radius:50%;fill:none;stroke:#ccc;stroke-width:2}
+.ofsa .who.r{margin-top:14px}
+.ofsa .chg{display:inline-block;color:#4fb4fa;font-size:14px;margin:5px 0 0 -5px;padding:2px 5px}
+.ofsa .opt{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #4a4a4a;font-size:14px;color:#ccc}
+.ofsa .tabs{position:absolute;inset:auto 0 0;height:52px;display:flex;justify-content:space-around;align-items:center;padding-bottom:4px;background:#0c0c0c;color:#9a9a9a;font-size:13px}
+.ofsa .tabs b{color:#fff}
+.ofsa .pick{position:absolute;inset:0;padding:26px 14px;background:#2b2b2b;transform:translateX(100%);visibility:hidden;transition:transform .35s,visibility .35s}
+.ofsa .pick.open{transform:none;visibility:visible}
+.ofsa .pick p{margin:0 0 14px;text-align:center;font-weight:700;font-size:16px}
+.ofsa .q{display:flex;align-items:center;height:42px;padding:0 16px;border-radius:14px;background:#0f0f0f}
+.ofsa .q::after{content:"";width:2px;height:18px;background:#fff;margin-left:2px}
+.ofsa .hit{margin-top:18px;padding:10px 12px;background:#3a3a3a;font-weight:600;opacity:0}.ofsa .hit.show{opacity:1}
+.ofsa .hit i{display:block;font-style:normal;font-weight:500;font-size:13px;color:#b5b5b5}
+.ofsa .spot{position:absolute;padding:0;border:4px solid var(--o);border-radius:13px;background:none;box-shadow:0 0 0 1500px rgba(0,0,0,.6);transition:left .4s,top .4s,width .4s,height .4s,border-radius .4s,opacity .2s}
+.ofsa .spot.round{border-radius:50%}.ofsa .spot.off{opacity:0;pointer-events:none}
+.ofsa .note{margin:10px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.ofsa .phone{width:270px}.ofsa .screen{height:450px}}
+@media(max-width:860px){
+.ofsa{padding:16px 16px 48px}.ofsa .lead{margin-bottom:16px}.ofsa .wire{margin-bottom:20px;gap:12px}
+.ofsa .cols{display:flex;flex-direction:column;gap:20px;align-items:stretch}.ofsa .right{display:contents}.ofsa .stage{order:0}.ofsa .left{order:1}.ofsa .note{order:2;margin:0}
+.ofsa ol{display:grid;grid-template-columns:repeat(4,1fr) 44px;row-gap:18px}
+.ofsa li{display:contents}.ofsa li::before{display:none}
+.ofsa .tab{grid-row:1;gap:0;width:auto}.ofsa .tab .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ofsa .num{position:relative;z-index:1}
+.ofsa li:not(:last-child) .tab::before{content:"";position:absolute;left:40px;right:0;top:20px;height:4px;background:var(--line)}
+.ofsa li.done .tab::before{background:var(--o)}
+.ofsa .body{grid-row:2;grid-column:1/-1;padding:0;min-height:190px}
+.ofsa .mt{display:block;font-weight:700;font-size:20px;line-height:1.25;margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.ofsa *{transition:none!important}}
+</style>
+<h2 id="ofsa-title"></h2><p class="lead"></p>
+<div class="wire"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18c12-12 28-12 40 0M11 27c8-8 18-8 26 0M18 35c4-3.5 8-3.5 12 0"/><path d="M23 42h2"/></svg><p><b></b> <span></span></p></div>
+<div class="cols">
+ <div class="left"><ol></ol></div>
+ <div class="right"><div class="stage" aria-hidden="true"><div class="phone"><div class="screen">
+  <div class="mid"><div class="go"><span>GO</span></div><div class="res" hidden><div>Download<i class="rv"></i></div><div>Upload<i class="rv"></i></div></div></div>
+  <div class="panel">
+   <div class="who l"><svg viewBox="0 0 24 24"><path d="M2 9c6-6 14-6 20 0M6 14c3.5-3.5 8.5-3.5 12 0M11 19h2"/></svg><div>Optico Fiber<i class="ph"></i></div></div>
+   <div class="who r"><svg viewBox="0 0 24 24"><path d="M3 2h18v6H3zM3 8h18v7H3zM3 15h18v7H3zM7 5h2M7 11.5h2M7 18.5h2"/></svg><div><span class="srv"></span><i class="city"></i><span class="chg">Change Test Server</span></div></div>
+   <div class="opt"><span>Units</span><b>Mbps</b></div>
+  </div>
+  <div class="tabs"><b>Speed</b><span>Video</span><span>Downdetector</span><span>Map</span></div>
+  <div class="pick"><p>Change server</p><div class="q"></div><div class="hit">Critical Hub Networks<i>San Juan</i></div></div>
+  <button class="spot off" type="button" tabindex="-1"></button>
+ </div></div></div><p class="note"></p></div>
+</div>
+<script>
+(()=>{
+const T={
+en:{title:"How to test your phone's speed with the Speedtest app",lead:"The app may choose a different server for you, and that changes your result. Follow these five steps to test your phone correctly.",
+ wire:["Connect to your Optico Wi-Fi and stay near your eero","This test measures the speed your phone gets over Wi-Fi. To measure your full connection, the ideal way is a computer connected with an Ethernet cable."],
+ note:"Practice screen. Tap the highlighted area to continue. The real app may look slightly different.",
+ ph:"Your phone",other:"Another server",otherCity:"Another location",rv:"Your result",skip:"Not needed, your server is correct",testing:"Testing",done:"Done",
+ s:[["Open the app and check for Optico Fiber","Open the Speedtest app. At the bottom, it should say Optico Fiber. Does it?"],
+ ["Swipe up on the bottom panel","This opens the panel and shows the server you'll test against."],
+ ["Check the server","Under Optico Fiber, it should say Critical Hub Networks. Does it?"],
+ ["Change the server","Tap “Change Test Server”, search for “critical hub”, and select Critical Hub Networks, San Juan."],
+ ["Tap GO","Swipe the panel down, then tap GO. Keep the app open until you see your download and upload speeds."]],
+ get:"Get the app",next:"Next step",yes1:"Yes, I see it",no1:"No, I don't",yes3:"Yes, it does",no3:"No, it's different",sel:"I selected it",low:"My speed looks low",again:"Start over",
+ h1:"Your phone may be using mobile data, a VPN or another network. Connect to your Optico Wi-Fi, turn off any VPN, and reopen the app.",c1:"Still not there? Call tech support:",
+ h2:"Move closer to your eero, pause downloads and streaming, and test again. Some phones can't reach the full speed of your plan over Wi-Fi.",c2:"Still low? Call tech support:"},
+es:{title:"Cómo probar la velocidad de tu celular con la app de Speedtest",lead:"La app puede escoger otro servidor, y eso cambia el resultado. Sigue estos cinco pasos para probar bien tu celular.",
+ wire:["Conéctate al Wi-Fi de Optico y quédate cerca de tu eero","Esta prueba mide la velocidad que recibe tu celular por Wi-Fi. Para medir tu conexión completa, lo ideal es una computadora conectada con un cable Ethernet."],
+ note:"Pantalla de práctica. Toca el área resaltada para continuar. La app real puede verse un poco diferente.",
+ ph:"Tu celular",other:"Otro servidor",otherCity:"Otra ubicación",rv:"Tu resultado",skip:"No hace falta, tu servidor es el correcto",testing:"Midiendo",done:"Listo",
+ s:[["Abre la app y busca Optico Fiber","Abre la app de Speedtest. En la parte de abajo debe decir Optico Fiber. ¿Lo dice?"],
+ ["Desliza hacia arriba el panel de abajo","Así se abre el panel y ves el servidor que usará la prueba."],
+ ["Verifica el servidor","Debajo de Optico Fiber debe decir Critical Hub Networks. ¿Lo dice?"],
+ ["Cambia el servidor","Toca “Change Test Server” (cambiar servidor), busca “critical hub” y selecciona Critical Hub Networks, San Juan."],
+ ["Toca GO","Desliza el panel hacia abajo y toca GO. Deja la app abierta hasta que veas tus velocidades de bajada y subida."]],
+ get:"Descargar la app",next:"Próximo paso",yes1:"Sí, lo veo",no1:"No lo veo",yes3:"Sí, lo dice",no3:"No, dice otro",sel:"Ya lo seleccioné",low:"Mi velocidad se ve baja",again:"Empezar de nuevo",
+ h1:"Puede que tu celular esté usando datos móviles, una VPN u otra red. Conéctate al Wi-Fi de Optico, apaga la VPN y vuelve a abrir la app.",c1:"¿Todavía no aparece? Llama a soporte técnico:",
+ h2:"Acércate a tu eero, pausa las descargas y el streaming, y repite la prueba. Algunos celulares no alcanzan la velocidad completa de tu plan por Wi-Fi.",c2:"¿Sigue baja? Llama a soporte técnico:"}};
+const root=document.querySelector('.ofsa'),$=s=>root.querySelector(s),ol=$('ol'),spot=$('.spot'),scr=$('.screen'),go=$('.go'),panel=$('.panel'),pick=$('.pick'),hit=$('.hit');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let L,cur=0,skipped=false,target=null,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,calm.matches?0:ms));
+const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+function place(){
+ if(!target){spot.classList.add('off');return}
+ const a=scr.getBoundingClientRect(),b=target.getBoundingClientRect(),p=target===go?8:target===panel?-2:5;
+ const bottom=target===panel?$('.tabs').getBoundingClientRect().top:b.bottom;
+ Object.assign(spot.style,{left:b.left-a.left-p+'px',top:b.top-a.top-p+'px',width:b.width+2*p+'px',height:bottom-b.top+2*p+'px'});
+ spot.classList.toggle('round',target===go);spot.classList.remove('off');
+}
+const aim=el=>{target=el;place()};
+function type(el,txt,then){
+ if(calm.matches){el.textContent=txt;then();return}
+ el.textContent='';[...txt].forEach((c,i)=>later(()=>{el.textContent+=c;if(i===txt.length-1)then()},60*(i+1)));
+}
+const tip=n=>root.querySelectorAll('.help').forEach((h,i)=>h.hidden=i!==n);
+function show(n,focus){
+ stop();cur=n;tip(-1);
+ [...ol.children].forEach((li,i)=>{
+  li.classList.toggle('on',i===n);li.classList.toggle('done',i<n);li.classList.toggle('skip',i===3&&skipped&&n===4);
+  const b=li.querySelector('.tab');i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');
+ });
+ if(focus)ol.children[n].querySelector('.tab').focus({preventScroll:true});
+ pick.classList.remove('open');hit.classList.remove('show');
+ go.style.setProperty('--p','0%');go.classList.remove('small');go.firstChild.textContent='GO';$('.res').hidden=true;
+ $('.srv').textContent=n===3?L.other:'Critical Hub Networks';$('.city').textContent=n===3?L.otherCity:'San Juan';
+ aim(null);panel.classList.toggle('up',n===2||n===3);
+ later(()=>aim([$('.who.l'),panel,$('.who.r'),$('.chg'),go][n]),450);
+ if(n===3)later(search,2000);
+}
+function search(){
+ stop();aim(null);pick.classList.add('open');$('.q').textContent='';
+ later(()=>{aim($('.q'));type($('.q'),'critical hub',()=>{hit.classList.add('show');later(()=>aim(hit),500)})},400);
+}
+function run(){
+ stop();aim(null);go.classList.add('small');go.firstChild.textContent=L.testing;$('.res').hidden=true;
+ for(let i=1;i<=50;i++)later(()=>go.style.setProperty('--p',i*2+'%'),i*45);
+ later(()=>{go.firstChild.textContent=L.done;$('.res').hidden=false},2400);
+}
+const act={next:()=>show(cur+1,1),no1:()=>tip(0),low:()=>tip(1),yes3:()=>{skipped=true;show(4,1)},no3:()=>{skipped=false;show(3,1)},sel:()=>{skipped=false;show(4,1)},again:()=>{skipped=false;show(0,1)}};
+spot.addEventListener('click',()=>{
+ if(cur===2)act.yes3();else if(cur===3){if(target===hit)act.sel();else if(target===$('.chg'))search()}else if(cur===4)run();else show(cur+1);
+});
+ol.addEventListener('click',e=>{
+ const a=e.target.closest('[data-act]'),t=e.target.closest('.tab');
+ if(a)act[a.dataset.act]();else if(t){const n=+t.dataset.n;if(n===3)skipped=false;show(n)}
+});
+function setLang(l){
+ L=T[l]||T.en;root.lang=T[l]?l:'en';
+ $('h2').textContent=L.title;$('.lead').textContent=L.lead;$('.wire b').textContent=L.wire[0];$('.wire span').textContent=L.wire[1];$('.note').textContent=L.note;$('.ph').textContent=L.ph;
+ root.querySelectorAll('.rv').forEach(x=>x.textContent=L.rv);
+ const b=(k,alt)=>`<button type="button" class="btn${alt?' alt':''}" data-act="${k==='yes1'?'next':k}">${L[k]}</button>`;
+ const get=`<a class="btn alt" href="https://www.speedtest.net/apps" target="_blank" rel="noopener">${L.get}</a>`;
+ const acts=[b('yes1')+b('no1',1)+get,b('next'),b('yes3')+b('no3',1),b('sel'),b('again')+b('low',1)];
+ const help=(h,c)=>`<div class="help" role="status" hidden><p>${h}</p><p>${c} <a href="tel:+17877289790">787-728-9790</a></p></div>`;
+ ol.innerHTML=L.s.map(([t,d],i)=>`<li><button type="button" class="tab" data-n="${i}"><span class="num">${i+1}</span><span class="t" data-skip="${L.skip}">${t}</span></button><div class="body"><span class="mt" aria-hidden="true">${t}</span><p>${d}</p><div class="acts">${acts[i]}</div>${i===0?help(L.h1,L.c1):i===4?help(L.h2,L.c2):''}</div></li>`).join('');
+ show(cur);
+}
+new ResizeObserver(place).observe(scr);
+document.fonts&&document.fonts.ready.then(place);
+new MutationObserver(()=>setLang(root.dataset.lang)).observe(root,{attributes:true,attributeFilter:['data-lang']});
+setLang(root.dataset.lang);
+})();
+</script>
+</section>
+<!-- WIDGET END -->
+
+<script>
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{document.querySelector('.ofsa').dataset.lang=b.dataset.set;document.documentElement.lang=b.dataset.set;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body></html>
