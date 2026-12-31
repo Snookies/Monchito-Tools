@@ -713,8 +713,8 @@ header h1 .home { color: inherit; text-decoration: none; }
 
   <nav class="links" aria-label="Other tools">
     <a href="plan-checker/index.html"><b>Plan Change Checker</b><span>Check if a plan change needs new equipment</span></a>
-    <a href="https://www.bentopdf.com/merge-pdf" target="_blank" rel="noopener"><b>BentoPDF Merge</b><span>Merge PDF files into one document (opens in a new tab)</span></a>
-    <a href="https://docs.opticofiber.com/" target="_blank" rel="noopener"><b>Optico Documents</b><span>Company forms and guides (opens in a new tab)</span></a>
+    <a href="https://www.bentopdf.com/merge-pdf" target="_blank" rel="noopener"><b>BentoPDF Merge</b><span>Merge PDF files into one document</span></a>
+    <a href="https://docs.opticofiber.com/" target="_blank" rel="noopener"><b>Optico Documents</b><span>Company forms and guides</span></a>
   </nav>
 
   <div class="tabs" role="tablist" aria-label="Tools">
@@ -1878,7 +1878,11 @@ function flashCopy(btn, how) {
 
 ## https://snookies.github.io/Monchito-Tools/
 
-## Fees (Updated 12/04/26)
+# Manual Operacional - Apoyo Tecnico
+Manual Operacional - Apoyo Tecnico:
+http://10.1.1.99:8888/manual
+
+# Fees (Updated 12/04/26)
 | Service                                                                 | Fee                                      |
 | ----------------------------------------------------------------------- | -----------------------------------------|
 | Visita de Tecnico - Residencial                                         | $45.00 por fraccion de hora + materiales |
@@ -1909,23 +1913,20 @@ function flashCopy(btn, how) {
 
 # Guides
 ## Phone Menu (*12)
-Menu options and how to set up call forwarding. Menú telefónico, telefonía, voicemail.
-
 Español: assets/guides/phone-menu-es.pdf
 English: assets/guides/phone-menu-en.pdf
 
 ## Fax Settings
-Recommended fax machine settings for VoIP: G711, 9600 bps, ECM off. Configuración de fax.
-
 Español: assets/guides/fax-settings-es.pdf
 English: assets/guides/fax-settings-en.pdf
 
 ## Speed Test Guides
-Interactive step-by-step guides, not PDFs. Each one has an English / Español switch at the top. Prueba de velocidad.
-
 Computer (speedtest.net): assets/guides/speed-test-computer.html
 Phone (Speedtest app): assets/guides/speed-test-phone.html
 eero App: assets/guides/speed-test-eero.html
+
+## How Torrents Work
+How torrents work: assets/guides/how-torrents-work.html
 
 # Customer Service Quick Links
 
@@ -1945,7 +1946,7 @@ eero App: assets/guides/speed-test-eero.html
 | [Gigabit Test](#Gigabit-Test) | [Service Check](#Service-Check) | [Port Forward](#Port-Forward) | [Static IP](#Static-IP) | [Network Box Access](#Network-Box-Access) |
 | [Portabilidad](#Portabilidad) | [DHCP](#DHCP) | [Telefonia](#Telefonia) | [Copyright Infringement Notice](#Copyright-Infringement-Notice) | [Double NAT](#Double-NAT) |
 | [Malicious Activity](#Malicious-Activity) | [Field Service](#Field-Service) | [Averias](#Averias) | [Definitions](#Definitions) | [MAC Flap](#MAC-Flap) | 
-| [Max Wireless Devices](#Max-Wireless-Devices) | [IP Geolocation](#IP-Geolocation) | [Excessive BIPs](#Excessive-BIPs) | [Routers](#Routers) | [FlashWriteFailed](#FlashWriteFailed)
+| [IP Geolocation](#IP-Geolocation) | [Excessive BIPs](#Excessive-BIPs) | [Routers](#Routers) | [FlashWriteFailed](#FlashWriteFailed)
 | [Spam Calls](#Spam-Calls) | 
 
 
@@ -3735,30 +3736,6 @@ R- Rechazada
 	Regards,
 	Support Team
 
-# Max Wireless Devices
-## SPA
-
-	Saludos,
-	
-	Según la Comisión Federal de Comunicaciones (FCC), el número máximo de dispositivos inalámbricos que se pueden conectar por frecuencia (2.4ghz o 5ghz) es 16, que ya es la configuración predeterminada en el Network Box.
-	
-	Encontrará esta información en Configuration -> Wireless -> Basic -> wl0 (2.4G) / wl1 (5G) -> Max Clients
-	
-	Cordialmente,
-	Support Team
-
-## ENG
-
-	Greetings,
-	
-	Per the Federal Communications Commission (FCC), the max number of wireless devices you can connect per frequency (2.4ghz or 5ghz) is 16, which is already the default setting on the Network Box.
-	
-	You find this info under Configuration -> Wireless -> Basic -> wl0 (2.4G) / wl1 (5G) -> Max Clients
-	
-	Regards,
-	Support Team
-	
-	
 ## IP Geolocation
 ## ENG
 
@@ -4083,7 +4060,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
    Reads the markdown notes embedded above and shows them as documentation pages.
    - Tab-indented text in the notes is an email: it gets a Copy button, a language switch and fill-in fields.
    - Text that is not indented is reference material and is shown as a normal page.
-   - "Name: assets/guides/file.pdf" is a PDF stored on the site. It gets Open and Download buttons.
+   - "Name: assets/guides/file.pdf" is a PDF stored on the site. It gets an Open button.
      There is no link to copy on purpose: this site is internal, so customers get the file as an attachment.
      To add one, put the file in assets/guides and add its line under Guides.
      "Name: assets/guides/file.html" is an interactive guide. It gets an Open button.
@@ -4110,6 +4087,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
     'instruciones portabilidad': 'Portabilidad', 'fecha completacion': 'Portabilidad',
     'portabilidad completada': 'Portabilidad', 'portabilidad incompleta': 'Portabilidad',
     'servicio avanzado de telefonia': 'Telefonia',
+    'malicious activity - scraping': 'Malicious Activity',
     'residential - down/service check': 'Field Service', 'comercial - down/service check': 'Field Service',
     'ticket de averia culminada': 'Averias', 'ticket de reparacion': 'Averias', 'ticket de notificaci\u00f3n': 'Averias'
   };
@@ -4256,8 +4234,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
   function files(rows) {
     return '<ul class="docs-files">' + rows.map(function (r) {
       var m = PDF.exec(r), name = esc(m[1]), url = esc(m[2]);
-      return '<li><b>' + name + '</b><a class="btn" href="' + url + '" target="_blank" rel="noopener" aria-label="Open ' + name + '">Open</a>' +
-        (/\.pdf$/i.test(url) ? '<a class="btn" href="' + url + '" download aria-label="Download ' + name + '">Download</a>' : '') + '</li>';
+      return '<li><b>' + name + '</b><a class="btn" href="' + url + '" target="_blank" rel="noopener" aria-label="Open ' + name + '">Open</a></li>';
     }).join('') + '</ul>';
   }
   function refHtml(text) {
@@ -4420,6 +4397,14 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
     return a;
   }
 
+  // A page that holds nothing but one "Name:" line and its address opens that address directly.
+  function pageLink(p) {
+    var m = p.sections.length === 1 && /^[^\n]+:\s*\n(https?:\/\/\S+)$/.exec(p.sections[0].ref || '');
+    var a = link(m ? m[1] : href(p), p.title);
+    if (m) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+
   function drawSide() {
     side.textContent = '';
     var home = link(href(), 'Overview');
@@ -4433,7 +4418,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
       b.onclick = function () { open[g] = !open[g]; box.hidden = !open[g]; b.setAttribute('aria-expanded', open[g] ? 'true' : 'false'); };
       pages.forEach(function (p) {
         if (p.group !== g) return;
-        var a = link(href(p), p.title);
+        var a = pageLink(p);
         if (p === current) a.setAttribute('aria-current', 'page');
         box.appendChild(a);
       });
@@ -4449,7 +4434,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
       pages.forEach(function (p) {
         if (p.group !== g) return;
         var li = document.createElement('li');
-        li.appendChild(link(href(p), p.title)); ul.appendChild(li);
+        li.appendChild(pageLink(p)); ul.appendChild(li);
       });
       main.appendChild(h); main.appendChild(ul);
     });
