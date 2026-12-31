@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How torrents work guide</title>
+<meta name="claude:search" content="Interactive five-step stepper explaining how torrents work: pieces, tracker, peers, seeding. Companion to the 3D printed tabletop torrent model. English and Spanish.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap">
+<style>
+body{margin:0;background:#fff}
+.preview{display:flex;justify-content:flex-end;gap:4px;padding:8px 16px}
+.preview button{min-height:44px;padding:0 12px;border:0;background:none;font:500 14px Montserrat,sans-serif;color:#555;cursor:pointer}
+.preview button[aria-pressed=true]{color:#000;font-weight:700;text-decoration:underline 3px #f4481e;text-underline-offset:6px}
+</style></head><body>
+<div class="preview" role="group" aria-label="Preview language"><button data-set="en" aria-pressed="true">English</button><button data-set="es" aria-pressed="false">Español</button></div>
+
+<!-- WIDGET START: copy from here to WIDGET END into the website. Set data-lang to "en" or "es". -->
+<section class="tor" data-lang="en" aria-labelledby="tor-title">
+<style>
+.tor{--o:#f4481e;--line:#d9d9d9;color-scheme:light;background:#fff;color:#000;font:400 16px/1.55 Montserrat,"Segoe UI",sans-serif;max-width:1240px;margin:0 auto;padding:24px 24px 64px}
+.tor *,.tor *::before{box-sizing:border-box;min-width:0}
+.tor h2{font:800 clamp(30px,4.6vw,50px)/1.05 Poppins,Montserrat,sans-serif;letter-spacing:-.02em;margin:0 0 12px;max-width:20ch;text-wrap:balance}
+.tor .lead{margin:0 0 32px;max-width:58ch;color:#333}
+.tor .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.tor button{font:inherit;cursor:pointer}
+.tor :focus-visible{outline:3px solid #000;outline-offset:3px}
+.tor ol{list-style:none;margin:0;padding:0}
+.tor li{position:relative;padding-bottom:12px}
+.tor li::before{content:"";position:absolute;left:20px;top:22px;bottom:-22px;width:4px;background:var(--line)}
+.tor li:last-child::before{display:none}.tor li.done::before{background:var(--o)}
+.tor .tab{position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;color:#595959;font-weight:600}
+.tor .num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:4px solid var(--line);background:#fff;font:700 17px/1 Poppins,sans-serif}
+.tor .done .num{border-color:var(--o);color:#000}
+.tor .on .num{border-color:var(--o);background:var(--o);color:#000}
+.tor .on .tab{color:#000;font-size:19px;font-weight:700;line-height:1.25}
+.tor .body{display:none;padding:4px 0 16px 60px}.tor .on .body{display:block}
+.tor .body p{margin:0 0 16px}.tor .mt{display:none}
+.tor .btn{min-height:46px;padding:8px 20px;border:2px solid #000;border-radius:6px;background:#000;color:#fff;font-weight:700}
+.tor .btn:hover{background:#333}
+.tor .stage{background:var(--o);padding:clamp(12px,3vw,32px);border-radius:6px}
+.tor .table{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1;background:#141414;border-radius:24px;color:#fff;user-select:none}
+.tor svg.wires{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#555;stroke-width:.6;stroke-dasharray:2 2}
+.tor svg.wires.live{stroke:var(--o);stroke-width:1}
+.tor .peer,.tor .hub{position:absolute;transform:translate(-50%,-50%);border:3px solid transparent;background:#2b2b2b;color:#fff;border-radius:14px;padding:8px;text-align:center}
+.tor .peer{width:32%;font-weight:700;font-size:14px;line-height:1.2;transition:opacity .6s}
+.tor .peer small{display:block;font-weight:500;font-size:12px;color:#c4c4c4;margin-bottom:6px}
+.tor .hub{left:50%;top:50%;width:21%;aspect-ratio:1;border-radius:50%;padding:2px;font-weight:700;font-size:13px}
+.tor .peer.gone{opacity:.25}
+.tor .hot{border-color:var(--o);animation:tor-pulse 1.2s infinite alternate}
+@keyframes tor-pulse{to{box-shadow:0 0 0 9px rgba(244,72,30,.4)}}
+.tor .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tor .slot{aspect-ratio:1;border:2px dashed #666;border-radius:5px}
+.tor .pc{display:grid;place-items:center;aspect-ratio:1;border-radius:5px;color:#000;font:700 14px/1 Poppins,sans-serif}
+.tor .slot.full{border:0}.tor .slot .pc{width:100%;height:100%}
+.tor .fly{position:absolute;width:26px;pointer-events:none;z-index:3}
+.tor .say{margin:12px 0 0;font-weight:600;text-align:center;min-height:3.1em}
+@media(max-width:860px){
+.tor{padding:16px 16px 48px}
+.tor .cols{display:flex;flex-direction:column;gap:20px;align-items:stretch}.tor .right{order:-1}
+.tor ol{display:grid;grid-template-columns:repeat(4,1fr) 44px;row-gap:18px}
+.tor li{display:contents}.tor li::before{display:none}
+.tor .tab{grid-row:1;gap:0;width:auto}.tor .tab .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tor .body{grid-row:2;grid-column:1/-1;padding:0;min-height:170px}
+.tor .mt{display:block;font-weight:700;font-size:20px;line-height:1.25;margin-bottom:8px}
+.tor .peer{width:36%;font-size:12px;padding:5px}.tor .peer small{font-size:10px;margin-bottom:3px}
+.tor .pc{font-size:11px}.tor .fly{width:18px}.tor .hub{font-size:10px;width:23%}
+}
+@media(prefers-reduced-motion:reduce){.tor *{transition:none!important;animation:none!important}}
+</style>
+<h2 id="tor-title"></h2><p class="lead"></p>
+<div class="cols">
+ <div class="left"><ol></ol></div>
+ <div class="right"><div class="stage"><div class="table">
+  <svg class="wires" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50V16M50 50V84M50 50H18M50 50H82"/></svg>
+  <button type="button" class="peer" data-p="0" style="left:50%;top:16%"></button>
+  <button type="button" class="peer" data-p="1" style="left:19%;top:50%"></button>
+  <button type="button" class="peer" data-p="2" style="left:81%;top:50%"></button>
+  <button type="button" class="peer" data-p="3" style="left:50%;top:84%"></button>
+  <button type="button" class="hub"></button>
+ </div></div><p class="say" role="status"></p></div>
+</div>
+<script>
+(()=>{
+const T={
+en:{title:"How torrents work",lead:"Instead of everyone downloading from one computer, people share a file by trading small pieces of it. Follow five steps. Tap the glowing spot or use the button.",
+ names:["Maria","Ana","Ben","You"],seed:"Seeder",peer:"Peer",left:"Left",hub:"Tracker",next:"Next step",again:"Start over",
+ s:[["The file is cut into pieces","Maria has the whole file, so she is a seeder. The torrent cuts it into numbered pieces. Ours has 6; real files have many more.","Cut the file","Six numbered pieces. Each one can travel on its own."],
+ ["The tracker makes introductions","The tracker tells each computer who else is sharing this file. It never holds any of the file. Many torrents can also find peers without one.","Ask the tracker","Now everyone knows who to talk to."],
+ ["Everyone gets different pieces","Maria sends different pieces to different people, so she doesn't have to send the whole file three times.","Send pieces","Nobody has it all yet, but together they do."],
+ ["Peers trade with each other","You upload what you have while you download what you're missing. Each piece is checked so a damaged one gets fetched again.","Trade pieces","Everyone has all 6. Maria was not needed for the trades."],
+ ["Keep sharing","Maria can leave and the file is still available, because now you have all of it. You are a seeder too.","Maria leaves","The swarm keeps the file alive."]],
+ end:"Tip: torrents are a normal way to share free software such as Linux. Only share files you have the right to share."},
+es:{title:"Cómo funcionan los torrents",lead:"En vez de que todos descarguen de una sola computadora, las personas comparten un archivo intercambiando pedazos pequeños. Sigue cinco pasos. Toca el punto que brilla o usa el botón.",
+ names:["María","Ana","Beto","Tú"],seed:"Semilla",peer:"Par",left:"Se fue",hub:"Rastreador",next:"Próximo paso",again:"Empezar de nuevo",
+ s:[["El archivo se corta en pedazos","María tiene el archivo completo, así que es una semilla (seeder). El torrent lo corta en pedazos numerados. El nuestro tiene 6; los archivos reales tienen muchos más.","Cortar el archivo","Seis pedazos numerados. Cada uno puede viajar por separado."],
+ ["El rastreador los presenta","El rastreador (tracker) le dice a cada computadora quién más está compartiendo este archivo. Nunca guarda nada del archivo. Muchos torrents también encuentran pares sin él.","Preguntar al rastreador","Ahora todos saben con quién hablar."],
+ ["Cada uno recibe pedazos distintos","María envía pedazos distintos a personas distintas, así no tiene que enviar el archivo completo tres veces.","Enviar pedazos","Nadie lo tiene completo todavía, pero entre todos sí."],
+ ["Los pares intercambian","Subes lo que tienes mientras bajas lo que te falta. Cada pedazo se verifica, y si llega dañado se vuelve a pedir.","Intercambiar","Todos tienen los 6. María no hizo falta para los intercambios."],
+ ["Sigue compartiendo","María puede irse y el archivo sigue disponible, porque ahora tú lo tienes completo. Tú también eres semilla.","María se va","El enjambre mantiene vivo el archivo."]],
+ end:"Consejo: los torrents son una forma normal de compartir software libre como Linux. Comparte solo archivos que tengas derecho a compartir."}};
+const C=['#ff6b4a','#ffc43d','#9be15d','#4fd1c5','#6fb1ff','#e59bff'],ALL=[0,1,2,3,4,5];
+const root=document.querySelector('.tor'),$=s=>root.querySelector(s),ol=$('ol'),table=$('.table'),peers=[...root.querySelectorAll('.peer')],hub=$('.hub'),say=$('.say');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let L,cur=0,ran=false,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,calm.matches?0:ms));
+/* what each peer holds before (a) and after (b) each step */
+const before=[[ALL,[],[],[]],[ALL,[],[],[]],[ALL,[],[],[]],[ALL,[0,1],[2,3],[4,5]],[ALL,ALL,ALL,ALL]];
+const after=[before[0],before[1],before[3],before[4],before[4]];
+function draw(have){
+ peers.forEach((el,i)=>{
+  const gone=cur===4&&ran&&i===0,seeding=have[i].length===6;
+  el.classList.toggle('gone',gone);
+  const whole=cur===0&&!ran&&i===0;
+  el.innerHTML=`${L.names[i]}<small>${gone?L.left:seeding?L.seed:L.peer} · ${have[i].length}/6</small>`+
+   `<div class="slots" style="${whole?'gap:0':''}">${ALL.map(n=>have[i].includes(n)?`<span class="slot full"><span class="pc" style="background:${whole?'#fff':C[n]};${whole?'border-radius:0':''}">${whole?'':n+1}</span></span>`:'<span class="slot"></span>').join('')}</div>`;
+ });
+}
+function fly(from,to,n,delay){
+ later(()=>{
+  const t=table.getBoundingClientRect(),a=peers[from].getBoundingClientRect(),b=peers[to].getBoundingClientRect();
+  const d=document.createElement('span');d.className='pc fly';d.textContent=n+1;d.style.background=C[n];table.append(d);
+  const at=r=>`${r.left-t.left+r.width/2-13}px,${r.top-t.top+r.height/2-13}px`;
+  d.style.left=d.style.top='0';
+  d.animate([{transform:`translate(${at(a)})`},{transform:`translate(${at(b)})`}],{duration:700,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>d.remove();
+ },delay);
+}
+function hot(){
+ peers.forEach(p=>p.classList.remove('hot'));hub.classList.remove('hot');
+ if(!ran)(cur===1?hub:peers[cur===3?3:0]).classList.add('hot');
+}
+function run(){
+ if(ran)return;ran=true;hot();
+ let wait=0;
+ if(cur===1)$('.wires').classList.add('live');
+ if(!calm.matches&&cur===2)[1,2,3].forEach((p,i)=>after[2][p].forEach((n,j)=>{fly(0,p,n,(i*2+j)*180);wait=1800}));
+ if(!calm.matches&&cur===3){let k=0;[1,2,3].forEach(p=>[1,2,3].forEach(q=>{if(p!==q)before[3][p].forEach(n=>fly(p,q,n,k++*130))}));wait=2400}
+ later(()=>{draw(after[cur]);say.textContent=L.s[cur][3]+(cur===4?' '+L.end:'')},wait);
+}
+function show(n){
+ timers.forEach(clearTimeout);timers=[];root.querySelectorAll('.fly').forEach(x=>x.remove());
+ cur=n;ran=false;
+ [...ol.children].forEach((li,i)=>{li.classList.toggle('on',i===n);li.classList.toggle('done',i<n);const b=li.querySelector('.tab');i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+ $('.wires').classList.toggle('live',n>1);say.textContent='';draw(before[n]);hot();
+}
+peers.forEach((p,i)=>p.onclick=()=>{if(cur!==1&&i===(cur===3?3:0))run()});
+hub.onclick=()=>{if(cur===1)run()};
+ol.addEventListener('click',e=>{
+ const t=e.target.closest('.tab'),a=e.target.closest('[data-act]');
+ if(t)show(+t.dataset.n);
+ else if(a){if(!ran){run();label()}else{show(cur===4?0:cur+1);ol.children[cur].querySelector('.tab').focus({preventScroll:true})}}
+});
+function label(){const b=ol.children[cur].querySelector('[data-act]');b.textContent=ran?(cur===4?L.again:L.next):L.s[cur][2]}
+table.addEventListener('click',()=>label());
+function setLang(l){
+ L=T[l]||T.en;root.lang=T[l]?l:'en';$('h2').textContent=L.title;$('.lead').textContent=L.lead;hub.textContent=L.hub;
+ ol.innerHTML=L.s.map(([t,d,a],i)=>`<li><button type="button" class="tab" data-n="${i}"><span class="num">${i+1}</span><span class="t">${t}</span></button><div class="body"><span class="mt" aria-hidden="true">${t}</span><p>${d}</p><button type="button" class="btn" data-act>${a}</button></div></li>`).join('');
+ show(cur);
+}
+ol.addEventListener('click',e=>{if(e.target.closest('.tab'))label()});
+new MutationObserver(()=>setLang(root.dataset.lang)).observe(root,{attributes:true,attributeFilter:['data-lang']});
+setLang(root.dataset.lang);
+})();
+</script>
+</section>
+<!-- WIDGET END -->
+<script>
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{document.querySelector('.tor').dataset.lang=b.dataset.set;document.documentElement.lang=b.dataset.set;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body></html>
