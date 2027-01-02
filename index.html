@@ -232,7 +232,7 @@ h2:hover .docs-hash, .docs-hash:focus-visible { opacity: 1; }
 .docs-ref { font-size: 14.5px; line-height: 1.65; }
 .docs-ref p { margin: 0 0 14px; overflow-wrap: anywhere; }
 .docs-ref a { color: var(--accent); }
-.docs-ref ul { margin: 0 0 14px; padding-left: 20px; }
+.docs-ref ul, .docs-ref ol { margin: 0 0 14px; padding-left: 20px; }
 .docs-ref li { margin-bottom: 4px; }
 .docs-ref li span { color: var(--muted); font-size: 12.5px; }
 .docs-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 14px; }
@@ -1939,13 +1939,70 @@ eero App: assets/guides/speed-test-eero.html
 ## How Torrents Work
 How torrents work: assets/guides/how-torrents-work.html
 
+# eero
+## eero 7 reset button
+
+- Soft reset: press and hold for 7 seconds.
+- Hard reset: press and hold for 15 seconds.
+
+## Customer locked out of their eero account
+
+Email eero at opticofiber@eero.com
+
+## Account unlock email to eero
+
+	Hi,
+
+	Can we reset the verification/login attempts for this customer?
+
+	Name: (NAME)
+	Phone: (PHONE)
+	Email: (EMAIL)
+	Network ID: (NETWORK ID)
+
+## eero Support Contact
+
+### SPA
+
+	Saludos,
+
+	Adjunto la información para comunicarse con el soporte de eero:
+
+	Soporte en español (EE. UU.): 877-685-6037
+	Lunes a domingo, 6:00 am a 7:00 pm (hora del Pacífico)
+
+	Soporte en inglés (EE. UU. y Canadá): 877-659-2347
+	Lunes a domingo, 6:00 am a 8:00 pm (hora del Pacífico)
+
+	https://eero.com/support/contact-us
+
+	Cordialmente,
+	Support Team
+
+### ENG
+
+	Greetings,
+
+	Here is the contact information for eero support:
+
+	English support (US and Canada): 877-659-2347
+	Monday to Sunday, 6:00 am to 8:00 pm Pacific Time
+
+	Spanish support (US): 877-685-6037
+	Monday to Sunday, 6:00 am to 7:00 pm Pacific Time
+
+	https://eero.com/support/contact-us
+
+	Regards,
+	Support Team
+
 # Customer Service Quick Links
 
 
 |               |               |                |               |              |
 | ------------- | ------------- | -------------- | ------------- | ------------ |
 | [Orientacion](#orientacion) | [Send2Contractor](#Send2Contractor) | [Citas](#citas) | [Cobertura](#cobertura) | [Quality Control](#quality-control) |
-| [Estimado](#estimado) | [Reminder](#reminder) | [Speed Test](#speed-test) | [Email Not Valid](#email-not-valid) | [Credito](#Credito) |
+| [Estimado](#estimado) | [Reminder](#reminder) | [Speed Test](#speed-test) | [Email Not Valid](#email-not-valid) |
 | [Payment](#Payment) | [Soterrado](#Soterrado) | [Transfers](#Transfers) | [Cancel](#Cancel) | [Telephone Not Valid](#Telephone-Not-Valid) |  
 | [Condominios](#Condominios) |	[Baterias](#Baterias) | [XGS Upgrade](#xgs-upgrade) | [Cancel XGS Upgrade](#cancel-xgs-upgrade) | 
 
@@ -1955,10 +2012,10 @@ How torrents work: assets/guides/how-torrents-work.html
 |               |               |                |               |              |
 | ------------- | ------------- | -------------- | ------------- | ------------ |
 | [Gigabit Test](#Gigabit-Test) | [Service Check](#Service-Check) | [Port Forward](#Port-Forward) | [Static IP](#Static-IP) | [Network Box Access](#Network-Box-Access) |
-| [Portabilidad](#Portabilidad) | [DHCP](#DHCP) | [Telefonia](#Telefonia) | [Copyright Infringement Notice](#Copyright-Infringement-Notice) | [Double NAT](#Double-NAT) |
-| [Malicious Activity](#Malicious-Activity) | [Field Service](#Field-Service) | [Averias](#Averias) | [Definitions](#Definitions) | [MAC Flap](#MAC-Flap) | 
-| [IP Geolocation](#IP-Geolocation) | [Excessive BIPs](#Excessive-BIPs) | [Routers](#Routers) | [FlashWriteFailed](#FlashWriteFailed)
-| [Spam Calls](#Spam-Calls) | 
+| [Credito](#Credito) | [DHCP](#DHCP) | [Telefonia](#Telefonia) | [Copyright Infringement Notice](#Copyright-Infringement-Notice) | [Double NAT](#Double-NAT) |
+| [Malicious Activity](#Malicious-Activity) | [Field Service](#Field-Service) | [Outages](#Outages) | [Definitions](#Definitions) | [MAC Flap](#MAC-Flap) | 
+| [IP Geolocation](#IP-Geolocation) | [Excessive BIPs](#Excessive-BIPs) | [FlashWriteFailed](#FlashWriteFailed)
+| [Bridge Mode](#Bridge-Mode) | [Bridge Loop](#Bridge-Loop) | [MobaXterm](#MobaXterm) | 
 
 
 
@@ -2616,24 +2673,6 @@ How torrents work: assets/guides/how-torrents-work.html
 	Regards,  
 	CHN Support Team
 
-# Credito
-
-	Saludos,
-
-	Puede solicitar su credito por el tiempo sin servicio enviando un correo electronico a billing@criticalhub.com.
-
-	Cordialmente,
-	CHN Customer Service
-
-## ENG
-
-	Greetings,
-
-	You can request your credit for the time without service by sending an email to billing@criticalhub.com.
-
-	Regards,
-	CHN Customer Service
-
 # Soterrado
 
 	Desafortunadamente por el momento no contamos con facilidades para esta área ya que la distribución es soterrada. Gracias por su interés y esperamos en un futuro poder brindarle servicio. 
@@ -3041,49 +3080,14 @@ How torrents work: assets/guides/how-torrents-work.html
 	
 # Tech Support
 
-# Routers
+# Gigabit Test
+## Speed Test Guides
 
-Asus as AP:
-https://www.asus.com/us/support/faq/1015009/
+Computer (speedtest.net): assets/guides/speed-test-computer.html
+Phone (Speedtest app): assets/guides/speed-test-phone.html
+eero App: assets/guides/speed-test-eero.html
 
-eero as Bridge:
-https://support.eero.com/hc/en-us/articles/208276903-How-do-I-bridge-my-eeros
-
-TP-Link as AP:
-https://www.tp-link.com/us/support/faq/1842/
-
-gNest as Bridge:
-https://support.google.com/googlenest/answer/6277579?hl=en-CA&sjid=200380340713181000-NA#zippy=%2Cnot-recommended-enable-bridge-mode-on-your-wifi-router-device
-
-Linksys as Bridge:
-https://www.linksys.com/support-article?articleNum=50264
-
-NETGEAR as AP:
-https://kb.netgear.com/20927/How-do-I-change-my-NETGEAR-router-to-AP-mode
-
-Orbi as AP:
-https://kb.netgear.com/31218/How-do-I-configure-my-Orbi-router-to-act-as-an-access-point
-
-Juplink as Bridge:
-https://www.manualslib.com/manual/2120988/Juplink-Rx4-1800.html?page=17#manual
-
-Tenda as Bridge:
-https://www.tendacn.com/faq/3218.html
-
-Pix-Link as AP:
-https://www.pix-link.com/wp-content/uploads/2024/03/AC06QuickInstallationGuide.pdf
-
-Wyze as Bridge:
-https://support.wyze.com/hc/en-us/articles/10574588332955-What-is-Bridge-Mode
-
-UniFi as AP [?]:
-https://help.ui.com/hc/en-us/articles/12594679474071-Standalone-Access-Points-without-UniFi
-
-Nokia as Bridge:
-https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-networking-modes
-[not explained, but: Nokia Wifi (App) > Advanced Settings > DHCP > change to Bridge > press Save > approve Reboot
-
-# Gigabit Test    
+## Gigabit Test
 ### SPA
 
 	Saludos,
@@ -3141,6 +3145,128 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 	Support Team
 	
 	
+## Ethernet Cable Limiting Speed
+
+### SPA
+
+	Saludos,
+
+	Hemos revisado su caso e identificamos que la conexión entre su router y el Network Box está limitada a 100 Mbps, por debajo de la velocidad de su plan.
+
+	Lo más probable es que se deba al cable Ethernet, ya sea porque es de una categoría baja, está suelto o está dañado. Le recomendamos reemplazarlo por un cable Cat 6.
+
+	Una vez lo reemplace, favor de realizar otra prueba de velocidad y compartir los resultados con nosotros.
+
+	Cordialmente,
+	Support Team
+
+### ENG
+
+	Greetings,
+
+	We have reviewed your case and found that the connection between your router and the Network Box is limited to 100 Mbps, below the speed of your plan.
+
+	The most likely cause is the Ethernet cable, either because it is a low category, is loose or is damaged. We recommend replacing it with a Cat 6 cable.
+
+	Once you replace it, please run another speed test and share the results with us.
+
+	Regards,
+	Support Team
+
+## Router Limiting Speed
+
+### SPA
+
+	Saludos,
+
+	Su servicio está activo y funcionando correctamente. Su plan es de (PLAN SPEED) y su Network Box puede entregar esa velocidad por el puerto de 2.5 Gbps.
+
+	Sin embargo, el router que utiliza, (ROUTER MODEL), tiene puertos Ethernet de 1 Gbps. Por eso, la velocidad máxima que puede recibir es de aproximadamente 1,000 Mbps.
+
+	Para aprovechar su plan, necesitaría un router o sistema mesh con un puerto de 2.5 Gbps o más.
+
+	Cordialmente,
+	Support Team
+
+### ENG
+
+	Greetings,
+
+	Your service is active and working properly. Your plan is (PLAN SPEED) and your Network Box can deliver that speed through its 2.5 Gbps port.
+
+	However, the router you are using, (ROUTER MODEL), has 1 Gbps Ethernet ports. Because of this, the maximum speed it can receive is approximately 1,000 Mbps.
+
+	To take full advantage of your plan, you would need a router or mesh system with a port of 2.5 Gbps or higher.
+
+	Regards,
+	Support Team
+
+# Credito
+
+	Saludos,
+
+	Puede solicitar su credito por el tiempo sin servicio enviando un correo electronico a billing@criticalhub.com.
+
+	Cordialmente,
+	CHN Customer Service
+
+
+## Residential - Credit Denied
+
+### SPA
+
+	Saludos,
+
+	Hemos revisado su solicitud de crédito y comprendemos su preocupación. De acuerdo con nuestra política, los créditos aplican únicamente cuando la interrupción supera las 8 horas continuas.
+
+	En este caso, la interrupción no cumple con ese mínimo, por lo que no podemos aplicar un crédito.
+
+	Gracias por su comprensión.
+
+	Cordialmente,
+	Support Team
+
+### ENG
+
+	Greetings,
+
+	We have reviewed your credit request and understand your concern. Under our policy, credits apply only when an interruption lasts more than 8 continuous hours.
+
+	In this case, the interruption does not meet that minimum, so we are unable to apply a credit.
+
+	Thank you for your understanding.
+
+	Regards,
+	Support Team
+
+## Comercial - Credit Denied
+
+### SPA
+
+	Saludos,
+
+	Hemos revisado su solicitud de crédito y comprendemos su preocupación. De acuerdo con nuestra política, los créditos aplican únicamente cuando la interrupción supera las 4 horas continuas.
+
+	En este caso, la interrupción no cumple con ese mínimo, por lo que no podemos aplicar un crédito.
+
+	Gracias por su comprensión.
+
+	Cordialmente,
+	Support Team
+
+### ENG
+
+	Greetings,
+
+	We have reviewed your credit request and understand your concern. Under our policy, credits apply only when an interruption lasts more than 4 continuous hours.
+
+	In this case, the interruption does not meet that minimum, so we are unable to apply a credit.
+
+	Thank you for your understanding.
+
+	Regards,
+	Support Team
+
 # Service Check
 ### SPA
 
@@ -3281,6 +3407,201 @@ https://wifi-helpcenter.nokia.com/hc/en-us/articles/4421210042263-Overview-of-ne
 	Greetings,
 
 	Attached is the information to customize your wireless network.
+
+	Regards,
+	Support Team
+
+# DHCP
+### SPA
+
+	Saludos,
+
+	Nuestro equipo está configurado permanentemente con el DHCP y NAT y la configuración de red interna (Gateway) 192.168.1.1 que no puede ser alterada o cambiada.
+
+	Alternativamente, puede asignar manualmente las direcciones IP en los rangos de 192.168.1.2 - 192.168.1.9 y 192.168.1.101 - 192.168.1.254 a los dispositivos de su red.
+
+	Cordialmente,
+	Support Team 
+	
+### ENG
+
+	Greetings,
+
+	Our equipment is permanently configured with the DHCP and NAT and internal network configuration (Gateway) 192.168.1.1 which cannot be altered or changed.
+
+	Alternatively, you can manually assign the IP addresses in the ranges of 192.168.1.2 - 192.168.1.9 and 192.168.1.101 - 192.168.1.254 to devices on your network.
+
+	Regards,
+	Support Team 
+	
+# Phone Troubleshooting
+
+1. When did the problem start? Today, yesterday, weeks ago? Get an approximate date.
+2. Which line or lines have the problem? Write down each number.
+3. Does it happen on incoming calls, outgoing calls, or both?
+4. Does it happen with every number or one in particular? Either way, get one example call: number, date and time.
+5. Is there a phone system (cuadro)? If so, ask them to connect a phone directly to our equipment and test line by line.
+6. If they can't do that test, write it in the ticket.
+7. Do they use a cordless phone? It can cause interference that we can't see. Test with a corded phone.
+8. Write down the result of each test: date, time, number that called and number that received.
+9. If they can't do the tests, offer a technician visit. If the technician finds no problem on our side, the visit is billable.
+10. With all of this in the ticket, escalate it.
+
+## Check the line status
+
+- The line should show Online in the SIP section of the account.
+- If it shows Offline, do a resync. If it stays Offline or the SIP section is blank, the line needs its configuration sent again.
+- Show Configuration -> Copy and Paste the command in MobaXterm
+
+## Hunting, Call Waiting and Call Forward
+
+- Call Waiting and Hunting can't be active on the same line.
+- Call Waiting is included at no charge.
+- Call Forward can't be set on the hunting number or on the numbers inside the hunting group.
+- Hunting is set in the contract. Changes go through corporate sales and have a reprogramming charge.
+- Commercial Call Forward programming is $25.00 when it isn't an emergency.
+- A fax number must be on a line outside the hunting group.
+
+## Record a voicemail greeting
+
+- Free: dial *98 from a phone connected directly to our equipment (not through a phone system) and follow the menu.
+- With a charge ($25.00): the customer sends the recording as WAV or MP3 and we upload it.
+
+## Phone adapters (ATA)
+
+- Do not reset them. To restart, unplug the power. Some Linksys SPA-8000 units have an on/off switch.
+- Sipura 2100: the 4 lights should be green. They blink while a line is in use. The cable goes from the blue Internet port to port 4 of the Network Box.
+- Linksys SPA-8000: the cable goes from the Ethernet port to port 4 of the Network Box.
+
+# Telefonia
+## Menu Telefonia
+### SPA
+
+	Saludos,
+	
+	Adjunto intrucciones para activar función de call forward.
+	
+	Marque *12 para acceder al menú
+	
+	Menu
+	
+	1 - Ring/Forward then voicemail
+	2 - Ring then forward
+	3 - Ring then voicemail
+	4 - Forward then voicemail
+	5 - Ring only
+	6 - Forward only
+	7 - Voicemail only
+	8 - Reject mode
+	0 - Enter number to forward to
+	* - Exit
+	
+	- Marcar "0" e ingrese el numero a recibir las llamadas
+	- Marcar "6" para redirigir las llamadas al numero anteriormente ingresado
+	- Marcar "5" para retornar a la función original
+	
+	Cordialmente,
+	Support Team 
+
+## ENG
+
+	Greetings,
+
+	Here are the instructions to activate the call forward feature.
+
+	Dial *12 to access the menu
+
+	Menu
+
+	1 - Ring/Forward then voicemail
+	2 - Ring then forward
+	3 - Ring then voicemail
+	4 - Forward then voicemail
+	5 - Ring only
+	6 - Forward only
+	7 - Voicemail only
+	8 - Reject mode
+	0 - Enter number to forward to
+	* - Exit
+
+	- Dial "0" and enter the number that will receive the calls
+	- Dial "6" to forward calls to the number you entered
+	- Dial "5" to return to the original setting
+
+	Regards,
+	Support Team
+
+## Phone Number Activation
+
+	Saludos, 
+	 
+	Por este medio le notificamos que su solicitud para activar su servicio telefónico ha sido completado
+	
+	Su numero es (NEW PHONE NUMBER), puede conectar su equipo telefónico en el puerto color gris "pots1".
+	
+	Si desea realizar el proceso de portabilidad numérico, le incuimos las instrucciones y documento a completar.
+	
+	De tener dudas o preguntas sobre este particular se puede comunicar con nosotros ya que estamos a su orden.
+	 
+	Cordialmente,
+	Support Team 
+
+## ENG
+
+	Greetings,
+
+	We are notifying you that your request to activate your telephone service has been completed.
+
+	Your number is (NEW PHONE NUMBER). You can connect your telephone equipment to the gray port labeled "pots1".
+
+	If you would like to port an existing number, we are including the instructions and the document to complete.
+
+	If you have any questions about this, please contact us. We are at your service.
+
+	Regards,
+	Support Team
+
+# Servicio Avanzado de Telefonia
+## 
+
+	Saludos,
+
+	El servicio de Call Forward y Voice Mail tiene un cargo de $2.00 mensuales para ser añadido a su cuenta. 
+
+	Favor de confirmar si desea el mismo.
+
+	Cordialmente,
+	Support Team
+
+## ENG
+
+	Greetings,
+
+	The Call Forward and Voice Mail service has a charge of $2.00 per month, to be added to your account.
+
+	Please confirm if you would like this service.
+
+	Regards,
+	Support Team
+
+## 
+
+	Saludos,
+
+	Su servicio de Call Forward y Voice Mail ha sido procesado.
+
+	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.  
+
+	Cordialmente,
+	Support Team
+
+## ENG
+
+	Greetings,
+
+	Your Call Forward and Voice Mail service has been processed.
+
+	If you have any further questions, please do not hesitate to contact us.
 
 	Regards,
 	Support Team
@@ -3428,113 +3749,42 @@ R- Rechazada
 	Regards,
 	Support Team
 
-# DHCP
-### SPA
+# Spam Calls
 
 	Saludos,
 
-	Nuestro equipo está configurado permanentemente con el DHCP y NAT y la configuración de red interna (Gateway) 192.168.1.1 que no puede ser alterada o cambiada.
+	Adjunto algunos enlaces oficiales que pueden ser utilizados para reportar llamadas identificadas como spam o para registrar números telefónicos comerciales:
 
-	Alternativamente, puede asignar manualmente las direcciones IP en los rangos de 192.168.1.2 - 192.168.1.9 y 192.168.1.101 - 192.168.1.254 a los dispositivos de su red.
+	T-Mobile – Reportar llamadas identificadas incorrectamente como spam:
+	https://callreporting.t-mobile.com/
+
+	T-Mobile – Branded Calling:
+	https://www.t-mobile.com/support/plans-features/consumer-versus-branded-calling
+
+	Free Caller Registry – Registro de números telefónicos comerciales:
+	https://www.freecallerregistry.com/fcr/
+
+	Estos recursos pueden ayudar a registrar los números comerciales y a reportar casos en los que una llamada legítima sea identificada incorrectamente como spam.
 
 	Cordialmente,
-	Support Team 
-	
-### ENG
-
-	Greetings,
-
-	Our equipment is permanently configured with the DHCP and NAT and internal network configuration (Gateway) 192.168.1.1 which cannot be altered or changed.
-
-	Alternatively, you can manually assign the IP addresses in the ranges of 192.168.1.2 - 192.168.1.9 and 192.168.1.101 - 192.168.1.254 to devices on your network.
-
-	Regards,
-	Support Team 
-	
-# Telefonia
-## Menu Telefonia
-### SPA
-
-	Saludos,
-	
-	Adjunto intrucciones para activar función de call forward.
-	
-	Marque *12 para acceder al menú
-	
-	Menu
-	
-	1 - Ring/Forward then voicemail
-	2 - Ring then forward
-	3 - Ring then voicemail
-	4 - Forward then voicemail
-	5 - Ring only
-	6 - Forward only
-	7 - Voicemail only
-	8 - Reject mode
-	0 - Enter number to forward to
-	* - Exit
-	
-	- Marcar "0" e ingrese el numero a recibir las llamadas
-	- Marcar "6" para redirigir las llamadas al numero anteriormente ingresado
-	- Marcar "5" para retornar a la función original
-	
-	Cordialmente,
-	Support Team 
-
-## ENG
-
-	Greetings,
-
-	Here are the instructions to activate the call forward feature.
-
-	Dial *12 to access the menu
-
-	Menu
-
-	1 - Ring/Forward then voicemail
-	2 - Ring then forward
-	3 - Ring then voicemail
-	4 - Forward then voicemail
-	5 - Ring only
-	6 - Forward only
-	7 - Voicemail only
-	8 - Reject mode
-	0 - Enter number to forward to
-	* - Exit
-
-	- Dial "0" and enter the number that will receive the calls
-	- Dial "6" to forward calls to the number you entered
-	- Dial "5" to return to the original setting
-
-	Regards,
 	Support Team
 
-## Phone Number Activation
-
-	Saludos, 
-	 
-	Por este medio le notificamos que su solicitud para activar su servicio telefónico ha sido completado
-	
-	Su numero es (NEW PHONE NUMBER), puede conectar su equipo telefónico en el puerto color gris "pots1".
-	
-	Si desea realizar el proceso de portabilidad numérico, le incuimos las instrucciones y documento a completar.
-	
-	De tener dudas o preguntas sobre este particular se puede comunicar con nosotros ya que estamos a su orden.
-	 
-	Cordialmente,
-	Support Team 
-
 ## ENG
 
 	Greetings,
 
-	We are notifying you that your request to activate your telephone service has been completed.
+	Here are some official links that can be used to report calls identified as spam or to register business phone numbers:
 
-	Your number is (NEW PHONE NUMBER). You can connect your telephone equipment to the gray port labeled "pots1".
+	T-Mobile – Report calls incorrectly identified as spam:
+	https://callreporting.t-mobile.com/
 
-	If you would like to port an existing number, we are including the instructions and the document to complete.
+	T-Mobile – Branded Calling:
+	https://www.t-mobile.com/support/plans-features/consumer-versus-branded-calling
 
-	If you have any questions about this, please contact us. We are at your service.
+	Free Caller Registry – Business phone number registration:
+	https://www.freecallerregistry.com/fcr/
+
+	These resources can help you register business numbers and report cases where a legitimate call is incorrectly identified as spam.
 
 	Regards,
 	Support Team
@@ -3557,6 +3807,69 @@ R- Rechazada
 	This is a notification we received regarding the ip address assigned to your connection, in the notification received we are notified that copyrighted material has been downloaded without proper consent. Please check your network and please verify our company's acceptance and use policy as this may directly affect your internet service.
 
 	https://optico.criticalhub.com/residential/acceptable-use
+
+	Regards,
+	Support Team
+
+# Bridge Mode
+## Bridge Mode Request Denied
+### SPA
+
+	Saludos,
+
+	En cuanto a su solicitud de activar el modo Bridge en el Network Box, lamentamos informarle que nuestra política no lo permite. El equipo está configurado para garantizar el rendimiento, la seguridad y la compatibilidad con nuestra red.
+
+	Si utiliza su propio router, le recomendamos configurarlo en modo Access Point o Bridge para evitar un doble NAT.
+
+	Cordialmente,
+	Support Team
+
+### ENG
+
+	Greetings,
+
+	Regarding your request to enable Bridge mode on the Network Box, we regret to inform you that our policy does not allow it. The equipment is configured to ensure performance, security and compatibility with our network.
+
+	If you use your own router, we recommend setting it to Access Point or Bridge mode to avoid a double NAT.
+
+	Regards,
+	Support Team
+
+# Bridge Loop
+You can also disable/enable the port in Configuration -> Interfaces -> Ethernet
+
+### SPA
+
+	Saludos,
+
+	Detectamos un posible "bridge loop" en el puerto (PORT NUMBER) de su Network Box. Esto ocurre cuando los dos extremos de un cable Ethernet, o dos conexiones del mismo equipo, terminan conectados al Network Box, y puede interrumpir su servicio.
+
+	Para corregirlo:
+
+	1. Verifique si hay un cable con ambos extremos conectados al Network Box, o un router o switch conectado a este con dos cables.
+	2. Desconecte uno de los dos.
+	3. Reinicie el Network Box desconectándolo de la corriente por 30 segundos.
+	4. Verifique si el servicio se restableció.
+
+	Si el problema continúa, favor de enviarnos una foto de las conexiones del Network Box.
+
+	Cordialmente,
+	Support Team
+
+### ENG
+
+	Greetings,
+
+	We detected a possible bridge loop on port (PORT NUMBER) of your Network Box. This happens when both ends of an Ethernet cable, or two connections from the same device, are plugged into the Network Box, and it can interrupt your service.
+
+	To fix it:
+
+	1. Check for a cable with both ends plugged into the Network Box, or a router or switch connected to it with two cables.
+	2. Unplug one of the two.
+	3. Restart the Network Box by unplugging it from power for 30 seconds.
+	4. Check whether the service is back.
+
+	If the problem continues, please send us a photo of the Network Box connections.
 
 	Regards,
 	Support Team
@@ -3597,6 +3910,53 @@ R- Rechazada
 	Support Team
 	
 	
+## Router guides
+
+Asus as AP:
+https://www.asus.com/us/support/faq/1015009/
+
+eero as Bridge:
+https://support.eero.com/hc/en-us/articles/208276903-How-do-I-bridge-my-eeros
+
+TP-Link as AP:
+https://www.tp-link.com/us/support/faq/1842/
+
+gNest as Bridge:
+https://support.google.com/googlenest/answer/6277579?hl=en-CA&sjid=200380340713181000-NA#zippy=%2Cnot-recommended-enable-bridge-mode-on-your-wifi-router-device
+
+Linksys as Bridge:
+https://www.linksys.com/support-article?articleNum=50264
+
+NETGEAR as AP:
+https://kb.netgear.com/20927/How-do-I-change-my-NETGEAR-router-to-AP-mode
+
+Orbi as AP:
+https://kb.netgear.com/31218/How-do-I-configure-my-Orbi-router-to-act-as-an-access-point
+
+# MobaXterm
+## Commands
+
+x/x/x is the position: slot / OLT / ONU.
+
+| Command | What it does |
+| --- | --- |
+| onu status x/x/x | Shows the status of the ONU |
+| onu show x/x/x | Shows the ONU information |
+| onu recover x/x/x | Try it when nothing gets an IP on the Ethernet ports |
+| onu resync x/x/x | Sends the configuration to the ONU again |
+| onu reboot x/x/x | Restarts the ONU |
+| onu set2default x/x/x | Returns the ONU to its default settings |
+| onu delete x/x/x | Deletes the ONU configuration. Push the configuration afterwards |
+| cpe show x/x/x | Shows the CPE configuration |
+| cpe image show x/x/x | Shows the firmware update status |
+| bridge show x/x/x/x/gpononu | Shows the bridges on that position |
+| bridge show ACCOUNT-PPPoE | Shows the bridge of one account |
+
+## Before you run them
+
+- onu reboot, onu resync, onu set2default and onu delete can interrupt the customer's service. Check the position first.
+- After onu delete, if the push fails, run Show Configuration and enter it line by line.
+
 # MAC Flap
 ## SPA
 
@@ -3702,51 +4062,6 @@ R- Rechazada
 	Regards,
 	Support Team
 	
-# Servicio Avanzado de Telefonia
-## 
-
-	Saludos,
-
-	El servicio de Call Forward y Voice Mail tiene un cargo de $2.00 mensuales para ser añadido a su cuenta. 
-
-	Favor de confirmar si desea el mismo.
-
-	Cordialmente,
-	Support Team
-
-## ENG
-
-	Greetings,
-
-	The Call Forward and Voice Mail service has a charge of $2.00 per month, to be added to your account.
-
-	Please confirm if you would like this service.
-
-	Regards,
-	Support Team
-
-## 
-
-	Saludos,
-
-	Su servicio de Call Forward y Voice Mail ha sido procesado.
-
-	Cualquier duda o pregunta adicional, por favor no dude en contactarnos.  
-
-	Cordialmente,
-	Support Team
-
-## ENG
-
-	Greetings,
-
-	Your Call Forward and Voice Mail service has been processed.
-
-	If you have any further questions, please do not hesitate to contact us.
-
-	Regards,
-	Support Team
-
 ## IP Geolocation
 ## ENG
 
@@ -3881,7 +4196,125 @@ R- Rechazada
 	Regards,
 	Support Team
 	
-# Averias
+## Residential - Tech Visit Offer
+
+### SPA
+
+	Saludos,
+
+	Podemos ofrecerle una visita técnica para verificar el funcionamiento del servicio en su ubicación.
+
+	La visita tiene un costo de $45.00 por hora o fracción, más materiales. Este cargo aplica únicamente si se determina que el problema no está relacionado con nuestra red.
+
+	Si desea coordinar la visita, favor de responder a este correo indicando que acepta estos términos y su disponibilidad.
+
+	Cordialmente,
+	Support Team
+
+### ENG
+
+	Greetings,
+
+	We can offer you a technical visit to check the service at your location.
+
+	The visit costs $45.00 per hour or fraction thereof, plus materials. This charge only applies if the problem is found not to be related to our network.
+
+	If you would like to schedule the visit, please reply to this email confirming that you accept these terms and letting us know your availability.
+
+	Regards,
+	Support Team
+
+## Comercial - Tech Visit Offer
+
+### SPA
+
+	Saludos,
+
+	Podemos ofrecerle una visita técnica para verificar el funcionamiento del servicio en su ubicación.
+
+	La visita tiene un costo de $85.00 por hora o fracción, más materiales. Este cargo aplica únicamente si se determina que el problema no está relacionado con nuestra red.
+
+	Si desea coordinar la visita, favor de responder a este correo indicando que acepta estos términos y su disponibilidad.
+
+	Cordialmente,
+	Support Team
+
+### ENG
+
+	Greetings,
+
+	We can offer you a technical visit to check the service at your location.
+
+	The visit costs $85.00 per hour or fraction thereof, plus materials. This charge only applies if the problem is found not to be related to our network.
+
+	If you would like to schedule the visit, please reply to this email confirming that you accept these terms and letting us know your availability.
+
+	Regards,
+	Support Team
+
+# Outages
+## Residential - Red Alarm
+### SPA
+
+	Saludos,
+	
+	Su caso ha sido asignado a nuestro departamento de Field Services, que designará un técnico para visitar su localidad y verificar su servicio de Optico Fiber.
+	
+	El tiempo estimado de respuesta para casos de esta índole es de 1 a 3 días laborables.
+	
+	**Toda visita técnica podría tener un costo de $45 dólares por hora o fracción más materiales, en caso de que el evento reportado no sea un problema de nuestra distribución**
+	
+	De tener algún reclamo o duda con el evento reportado, puede comunicarse con nosotros al 787-728-9790 para asistencia adicional.
+	
+	Cordialmente,
+	Tech Support
+
+### ENG
+
+	Greetings,
+	
+	Your case has been assigned to our Field Service department, which will designate a technician to visit your location and troubleshoot your Optico Fiber service.
+	
+	The estimated response time for such cases is 1 to 3 business days.
+	
+	**Any technical visit is subject to a $45 p/h or fraction charge, plus any additional materials needed, if the reported event or issue is not directly related to a problem within our distribution**
+	
+	Should you have any questions or concerns regarding this report, please do not hesitate to contact us on 787-728-9790 for additional assistance.
+	
+	Regards,
+	Tech Support
+
+## Comercial - Red Alarm
+### SPA
+
+	Saludos,
+	
+	Su caso ha sido asignado a nuestro departamento de Field Services, que designará un técnico para visitar su localidad y verificar su servicio de Optico Fiber.
+	
+	El tiempo estimado de respuesta para casos de esta índole es de 24 horas.
+	
+	**Toda visita técnica podría tener un costo de $85 dólares por hora o fracción más materiales, en caso de que el evento reportado no sea un problema de nuestra distribución**
+	
+	De tener algún reclamo o duda con el evento reportado, puede comunicarse con nosotros al 787-728-9790 para asistencia adicional.
+	
+	Cordialmente,
+	Tech Support
+
+### ENG
+
+	Greetings,
+	
+	Your case has been assigned to our Field Service department, which will designate a technician to visit your location and troubleshoot your Optico Fiber service.
+	
+	The estimated response time for such cases is 24 hours.
+	
+	**Any technical visit is subject to a $85 p/h or fraction charge, plus any additional materials needed, if the reported event or issue is not directly related to a problem within our distribution**
+	
+	Should you have any questions or concerns regarding this report, please do not hesitate to contact us on 787-728-9790 for additional assistance.
+	
+	Regards,
+	Tech Support
+
 ## Ticket de Cliente
 ### SPA
 
@@ -4012,46 +4445,6 @@ A wireless access point connects users to a network by creating a wireless signa
 
 A DHCP lease is a temporary assignment of an IP address to a device on the network. When using DHCP to manage a pool of IP addresses, each client served on the network is only “renting” its IP address. Thus, IP addresses managed by a DHCP server are only assigned for a limited period of time.
 
-# Spam Calls
-
-	Saludos,
-
-	Adjunto algunos enlaces oficiales que pueden ser utilizados para reportar llamadas identificadas como spam o para registrar números telefónicos comerciales:
-
-	T-Mobile – Reportar llamadas identificadas incorrectamente como spam:
-	https://callreporting.t-mobile.com/
-
-	T-Mobile – Branded Calling:
-	https://www.t-mobile.com/support/plans-features/consumer-versus-branded-calling
-
-	Free Caller Registry – Registro de números telefónicos comerciales:
-	https://www.freecallerregistry.com/fcr/
-
-	Estos recursos pueden ayudar a registrar los números comerciales y a reportar casos en los que una llamada legítima sea identificada incorrectamente como spam.
-
-	Cordialmente,
-	Support Team
-
-## ENG
-
-	Greetings,
-
-	Here are some official links that can be used to report calls identified as spam or to register business phone numbers:
-
-	T-Mobile – Report calls incorrectly identified as spam:
-	https://callreporting.t-mobile.com/
-
-	T-Mobile – Branded Calling:
-	https://www.t-mobile.com/support/plans-features/consumer-versus-branded-calling
-
-	Free Caller Registry – Business phone number registration:
-	https://www.freecallerregistry.com/fcr/
-
-	These resources can help you register business numbers and report cases where a legitimate call is incorrectly identified as spam.
-
-	Regards,
-	Support Team
-
 # Workflows
 # Relocation
 
@@ -4095,12 +4488,12 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
     'no answer': 'Citas', 'reminder': 'Citas',
     'cancel xgs upgrade': 'XGS Upgrade',
     'subscription': 'Transfers', 'confirm': 'Transfers', 'wrong address': 'Transfers',
-    'instruciones portabilidad': 'Portabilidad', 'fecha completacion': 'Portabilidad',
-    'portabilidad completada': 'Portabilidad', 'portabilidad incompleta': 'Portabilidad',
-    'servicio avanzado de telefonia': 'Telefonia',
+    'instruciones portabilidad': 'Telefonia', 'fecha completacion': 'Telefonia',
+    'portabilidad completada': 'Telefonia', 'portabilidad incompleta': 'Telefonia',
+    'servicio avanzado de telefonia': 'Telefonia', 'phone troubleshooting': 'Telefonia', 'portabilidad': 'Telefonia', 'spam calls': 'Telefonia',
     'malicious activity - scraping': 'Malicious Activity',
     'residential - down/service check': 'Field Service', 'comercial - down/service check': 'Field Service',
-    'ticket de averia culminada': 'Averias', 'ticket de reparacion': 'Averias', 'ticket de notificaci\u00f3n': 'Averias'
+    'ticket de averia culminada': 'Outages', 'ticket de reparacion': 'Outages', 'ticket de notificaci\u00f3n': 'Outages'
   };
   // Names for the second, untitled email under a heading.
   var SECOND = {
@@ -4189,7 +4582,7 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
       delete p.raw;
     });
     pages = pages.filter(function (p) { return p.sections.length; });
-    pages.sort(function (a, b) { return ORDER.indexOf(a.group) - ORDER.indexOf(b.group); });
+    pages.sort(function (a, b) { return ORDER.indexOf(a.group) - ORDER.indexOf(b.group) || a.title.localeCompare(b.title, 'es', { sensitivity: 'base' }); });
     var seen = {};
     pages.forEach(function (p) {
       p.slug = slug(p.title);
@@ -4265,6 +4658,8 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
       if (l.length > 1 && l.every(function (x) { return /^\s*\|/.test(x); })) { html += table(l); return; }
       if (l.every(function (x) { return PDF.test(x); })) { html += files(l); return; }
       if (l.every(function (x) { return /^>+\s/.test(x); })) { html += flow(l); return; }
+      var tag = l.every(function (x) { return /^- /.test(x); }) ? 'ul' : l.every(function (x) { return /^\d+\. /.test(x); }) ? 'ol' : '';
+      if (tag) { html += '<' + tag + '>' + l.map(function (x) { return '<li>' + inline(x.replace(/^(-|\d+\.) /, '')) + '</li>'; }).join('') + '</' + tag + '>'; return; }
       if (l.length > 1 && l.every(function (x) { return /^[A-Z]{1,3}\s*-\s/.test(x); })) {
         html += '<table class="docs-table docs-codes"><tbody>' + l.map(function (x) {
           var m = /^([A-Z]+)\s*-\s*(.*)$/.exec(x);
@@ -4280,15 +4675,15 @@ A DHCP lease is a temporary assignment of an IP address to a device on the netwo
 
   // ---- placeholders in emails, e.g. (date and time) or (ADDRESS HERE) ----
   var PH = /\((date[^)]*|[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1][A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1 ]{2,}[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1])\)/g;
-  var LABELS = { 'static ip': 'Static IP address', 'ported numbers': 'Ported numbers (one per line)', 'numbers to port': 'Numbers to port (one per line)', 'router guide': 'Customer\'s router', 'date': 'Date', 'direcci\u00f3n incorrecta': 'Wrong address (as submitted)', 'direcci\u00f3n correcta': 'Correct address', 'n\u00famero de cuenta': 'Account number' };
+  var LABELS = { 'static ip': 'Static IP address', 'ported numbers': 'Ported numbers (one per line)', 'numbers to port': 'Numbers to port (one per line)', 'router guide': 'Customer\'s router', 'date': 'Date', 'network id': 'Network ID', 'direcci\u00f3n incorrecta': 'Wrong address (as submitted)', 'direcci\u00f3n correcta': 'Correct address', 'n\u00famero de cuenta': 'Account number' };
   var MULTILINE = /^(ported numbers|numbers to port)$/;
-  // The router list comes from the Routers notes: a "Name as Mode:" line with its link on the next line.
+  // The router list comes from the router guides in Double NAT: a "Name as Mode:" line with its link on the next line.
   function routers() {
     var list = [];
     pages.forEach(function (p) {
-      if (p.title !== 'Routers') return;
+      if (p.title !== 'Double NAT') return;
       p.sections.forEach(function (s) {
-        (s.ref || '').replace(/^(.+):[ \t]*\n(https?:\/\/\S+)[ \t]*(\n[^\n]*\S)?/gm, function (_, name, url, note) { list.push({ name: name + (note ? ' (see the note in Routers)' : ''), url: url }); });
+        (s.ref || '').replace(/^(.+):[ \t]*\n(https?:\/\/\S+)[ \t]*(\n[^\n]*\S)?/gm, function (_, name, url, note) { list.push({ name: name + (note ? ' (see the note in Double NAT)' : ''), url: url }); });
       });
     });
     return list;
